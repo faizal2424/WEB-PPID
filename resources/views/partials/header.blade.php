@@ -17,7 +17,7 @@
 </script>
 
 <header role="banner">
-    <div class="logo" style="margin-left: 3%;">
+    <div class="logo" style="margin-left: 2%;">
         <img src="{{ asset('img/ppid_semarang.png') }}" alt="Logo PPID Kabupaten Semarang">
     </div>
     <nav role="navigation" aria-label="Navigasi utama">
@@ -57,7 +57,7 @@
             <li><a href="#">Kontak</a></li>
         </ul>
     </nav>
-    <div class="language-toggle" role="region" aria-label="Pilih bahasa" style="margin-right: 10%;">
+    <div class="language-toggle" role="region" aria-label="Pilih bahasa" style="margin-right: 3%;">
         <button onclick="changeLanguage('id')" aria-label="Bahasa Indonesia">ID</button>
         <button onclick="changeLanguage('en')" aria-label="English">EN</button>
     </div>
