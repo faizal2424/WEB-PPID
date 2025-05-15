@@ -1,0 +1,64 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PPID Kabupaten Semarang</title>
+<link rel="icon" type="image/x-icon" href="{{ asset('assets/favicon_io/favicon.ico') }}">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
+
+<script src="https://cdn.userway.org/widget.js" data-account="0DTAPuWwiZ"></script>
+<script>
+(function(d){
+  var s = d.createElement("script");
+  s.setAttribute("data-widget_layout", "undefined")
+  s.setAttribute("data-account", "0DTAPuWwiZ");
+  s.setAttribute("src", "https://cdn.userway.org/widget.js");
+  (d.body || d.head).appendChild(s);
+})(document)
+</script>
+
+<header role="banner">
+    <div class="logo" style="margin-left: 3%;">
+        <img src="{{ asset('img/ppid_semarang.png') }}" alt="Logo PPID Kabupaten Semarang">
+    </div>
+    <nav role="navigation" aria-label="Navigasi utama">
+        <button id="menu-toggle" aria-label="Toggle Menu">☰</button>
+        <ul id="main-menu">
+            <li><a href="#">Beranda</a></li>
+            <li>
+                <a href="#" class="has-submenu">Profil</a>
+                <ul>
+                    <li>
+                        <a href="#">Pemerintah Kabupaten Semarang</a>
+                        <ul>
+                            <li><a href="#">Visi & Misi</a></li>
+                            <li><a href="#">Sejarah</a></li>
+                            <li><a href="#">Lambang Daerah</a></li>
+                            <li><a href="#">Profil Pimpinan</a></li>
+                            <li><a href="#">Daftar OPD</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#">PPID Pemkab Semarang</a>
+                        <ul>
+                            <li><a href="#">Profil PPID</a></li>
+                            <li><a href="#">Visi & Misi</a></li>
+                            <li><a href="#">Tugas & Fungsi</a></li>
+                            <li><a href="#">Dasar Hukum PPID</a></li>
+                            <li><a href="#">Struktur Organisasi</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="#">Informasi Publik</a></li>
+            <li><a href="#">Standar Layanan</a></li>
+            <li><a href="#">Berita</a></li>
+            <li><a href="#">Laporan</a></li>
+            <li><a href="#">Galeri</a></li>
+            <li><a href="#">Kontak</a></li>
+        </ul>
+    </nav>
+    <div class="language-toggle" role="region" aria-label="Pilih bahasa" style="margin-right: 10%;">
+        <button onclick="changeLanguage('id')" aria-label="Bahasa Indonesia">ID</button>
+        <button onclick="changeLanguage('en')" aria-label="English">EN</button>
+    </div>
+</header>
