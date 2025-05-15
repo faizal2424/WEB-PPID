@@ -222,7 +222,7 @@ nav ul li ul li ul {
 }
 
 /* Judul Tengah */
-.judul-visi-misi {
+.judul {
   text-align: center;
   margin: 40px 0 30px;
   font-size: 22px;
@@ -232,14 +232,14 @@ nav ul li ul li ul {
 }
 
 /* Grid Konten Utama */
-.container-visi-misi {
+.container-section {
   display: flex;
   gap: 50px;
   flex-wrap: wrap;
 }
 
 /* Konten Visi Misi */
-.visi-misi {
+.isi-section {
   flex: 3;
   background: #fff;
   padding: 20px 40px 20px 40px;
@@ -248,8 +248,8 @@ nav ul li ul li ul {
   min-height: 600px;
 }
 
-.visi-misi h2 {
-  font-size: 1.6rem;
+.isi-section h2 {
+  font-size: 24px;
   color: #800000;
   margin-top: 25px;
   border-bottom: 3px solid #c50a0a;
@@ -257,20 +257,20 @@ nav ul li ul li ul {
   font-weight: 600;
 }
 
-.visi-misi p,
-.visi-misi ol {
-  font-size: 1.1rem;
+.isi-section p,
+.isi-section ol {
+  font-size: 16px;
   line-height: 1.7;
   color: #333;
   text-align: justify;
   margin-top: 16px;
 }
 
-.visi-misi ol {
+.isi-section ol {
   padding-left: 20px;
 }
 
-.visi-misi li {
+.isi-section li {
   margin-bottom: 12px;
 }
 

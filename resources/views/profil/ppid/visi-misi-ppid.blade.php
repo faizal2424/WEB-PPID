@@ -2,15 +2,12 @@
 
 @section('content')
 <main class="container-ppid">
-    <!-- Judul Tengah Full Lebar -->
-    <div class="judul-visi-misi">
+    <div class="judul">
         <h1>Visi dan Misi PPID</h1>
     </div>
 
-    <!-- Konten Visi Misi & Sidebar -->
-    <div class="container-visi-misi">
-        <!-- Visi Misi -->
-        <section class="visi-misi">
+    <div class="container-section">
+        <section class="isi-section">
             <h2>Visi</h2>
             <p>
                 “Bersatu, Berdaulat, Berkepribadian, Sejahtera dan Mandiri (BERDIKARI), dengan Semangat Gotong Royong,

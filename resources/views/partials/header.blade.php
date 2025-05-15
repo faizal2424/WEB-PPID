@@ -40,11 +40,10 @@
                     <li>
                         <a href="#">PPID Pemkab Semarang</a>
                         <ul>
-                            <li><a href="#">Profil PPID</a></li>
-                            <li><a href="{{ url('/visi-misi-ppid') }}">Visi & Misi</a></li>
-                            <li><a href="#">Tugas & Fungsi</a></li>
+                            <li><a href="{{ url('/visi-misi-ppid') }}">Visi & Misi PPID</a></li>
+                            <li><a href="{{ url('/tugas-wewenang-ppid') }}">Tugas & Wewenang PPID</a></li>
                             <li><a href="#">Dasar Hukum PPID</a></li>
-                            <li><a href="#">Struktur Organisasi</a></li>
+                            <li><a href="#">Struktur Organisasi PPID</a></li>
                         </ul>
                     </li>
                 </ul>
