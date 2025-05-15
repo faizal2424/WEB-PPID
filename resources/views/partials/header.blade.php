@@ -42,8 +42,7 @@
                         <ul>
                             <li><a href="{{ url('/visi-misi-ppid') }}">Visi & Misi PPID</a></li>
                             <li><a href="{{ url('/tugas-wewenang-ppid') }}">Tugas & Wewenang PPID</a></li>
-                            <li><a href="#">Dasar Hukum PPID</a></li>
-                            <li><a href="#">Struktur Organisasi PPID</a></li>
+                            <li><a href="{{ url('/struktur-organisasi-ppid') }}">Struktur Organisasi PPID</a></li>
                         </ul>
                     </li>
                 </ul>
