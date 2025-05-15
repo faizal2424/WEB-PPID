@@ -23,7 +23,7 @@
     <nav role="navigation" aria-label="Navigasi utama">
         <button id="menu-toggle" aria-label="Toggle Menu">☰</button>
         <ul id="main-menu">
-            <li><a href="#">Beranda</a></li>
+            <li><a href="{{ route("home") }}">Beranda</a></li>
             <li>
                 <a href="#" class="has-submenu">Profil</a>
                 <ul>
@@ -41,7 +41,7 @@
                         <a href="#">PPID Pemkab Semarang</a>
                         <ul>
                             <li><a href="#">Profil PPID</a></li>
-                            <li><a href="#">Visi & Misi</a></li>
+                            <li><a href="{{ url('/visi-misi-ppid') }}">Visi & Misi</a></li>
                             <li><a href="#">Tugas & Fungsi</a></li>
                             <li><a href="#">Dasar Hukum PPID</a></li>
                             <li><a href="#">Struktur Organisasi</a></li>
@@ -49,11 +49,26 @@
                     </li>
                 </ul>
             </li>
-            <li><a href="#">Informasi Publik</a></li>
+            <li>
+                <a href="#" class="has-submenu">Informasi Publik</a>
+                    <ul>
+                    <li>
+                        <a href="#">Daftar Informasi Berkala</a>
+                    </li>
+                    <li>
+                        <a href="#">Informasi Serta Merta</a>
+                    </li>
+                    <li>
+                        <a href="#">Informasi Setiap Saat</a>
+                    </li>
+                    <li>
+                        <a href="#">Informasi Dikecualikan</a>
+                    </li>
+                </ul>
+            </li>
             <li><a href="#">Standar Layanan</a></li>
             <li><a href="#">Berita</a></li>
             <li><a href="#">Laporan</a></li>
-            <li><a href="#">Galeri</a></li>
             <li><a href="#">Kontak</a></li>
         </ul>
     </nav>
