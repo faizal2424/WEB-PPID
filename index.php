@@ -95,7 +95,8 @@
         <section class="hero" role="region" aria-label="Informasi utama">
             <div class="slider">
                 <div class="slides">
-                    <div class="slide"><img src="img/slider/slider1.png" alt="Slider Image 1"></div>
+                    <div class="slide"><img src="img/slider/2.png" alt="Slider Image 1"></div>
+                    <!-- <div class="slide"><img src="img/slider/1.png" alt="Slider Image 2"></div>
                     <!-- <div class="slide"><img src="https://ppid.jakarta.go.id/show-file/banner/banner-selamat-datang-di-202520250206_9CQd.jpg" alt="Slider Image 1"></div> -->
                     <!-- <div class="slide"><img src="https://ppid.jakarta.go.id/show-file/banner/banner-kua-ppas-202420240904_yvQF.jpg" alt="Slider Image 2"></div> -->
                     <!-- <div class="slide"><img src="https://ppid.jakarta.go.id/show-file/banner/banner-apps-ppid20240801_rzcK.jpg" alt="Slider Image 3"></div> -->
