@@ -17,13 +17,13 @@
 </script>
 
 <header role="banner">
-    <div class="logo" style="margin-left: 3%;">
+    <div class="logo" style="margin-left: 2%;">
         <img src="{{ asset('img/ppid_semarang.png') }}" alt="Logo PPID Kabupaten Semarang">
     </div>
     <nav role="navigation" aria-label="Navigasi utama">
         <button id="menu-toggle" aria-label="Toggle Menu">☰</button>
         <ul id="main-menu">
-            <li><a href="#">Beranda</a></li>
+            <li><a href="{{ route("home") }}">Beranda</a></li>
             <li>
                 <a href="#" class="has-submenu">Profil</a>
                 <ul>
@@ -40,24 +40,37 @@
                     <li>
                         <a href="#">PPID Pemkab Semarang</a>
                         <ul>
-                            <li><a href="#">Profil PPID</a></li>
-                            <li><a href="#">Visi & Misi</a></li>
-                            <li><a href="#">Tugas & Fungsi</a></li>
-                            <li><a href="#">Dasar Hukum PPID</a></li>
-                            <li><a href="#">Struktur Organisasi</a></li>
+                            <li><a href="{{ url('/visi-misi-ppid') }}">Visi & Misi PPID</a></li>
+                            <li><a href="{{ url('/tugas-wewenang-ppid') }}">Tugas & Wewenang PPID</a></li>
+                            <li><a href="{{ url('/struktur-organisasi-ppid') }}">Struktur Organisasi PPID</a></li>
                         </ul>
                     </li>
                 </ul>
             </li>
-            <li><a href="#">Informasi Publik</a></li>
+            <li>
+                <a href="#" class="has-submenu">Informasi Publik</a>
+                    <ul>
+                    <li>
+                        <a href="#">Daftar Informasi Berkala</a>
+                    </li>
+                    <li>
+                        <a href="#">Informasi Serta Merta</a>
+                    </li>
+                    <li>
+                        <a href="#">Informasi Setiap Saat</a>
+                    </li>
+                    <li>
+                        <a href="#">Informasi Dikecualikan</a>
+                    </li>
+                </ul>
+            </li>
             <li><a href="#">Standar Layanan</a></li>
             <li><a href="#">Berita</a></li>
             <li><a href="#">Laporan</a></li>
-            <li><a href="#">Galeri</a></li>
             <li><a href="#">Kontak</a></li>
         </ul>
     </nav>
-    <div class="language-toggle" role="region" aria-label="Pilih bahasa" style="margin-right: 10%;">
+    <div class="language-toggle" role="region" aria-label="Pilih bahasa" style="margin-right: 3%;">
         <button onclick="changeLanguage('id')" aria-label="Bahasa Indonesia">ID</button>
         <button onclick="changeLanguage('en')" aria-label="English">EN</button>
     </div>
