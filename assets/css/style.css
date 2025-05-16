@@ -85,7 +85,7 @@ header {
         max-width: 80%; /* Supaya tidak terlalu besar di layar kecil */
         height: 60px;
     }
-    
+
 
 }
 nav {
@@ -98,7 +98,7 @@ nav {
     nav {
         padding: 0; /* Hilangkan padding saat layar kecil */
     }
- 
+
 }
 
 .has-submenu::after {
@@ -1018,3 +1018,36 @@ body.high-contrast .footer-social img {
     box-shadow: 0 4px 10px rgba(0,0,0,0.2);
 }
 
+.container-ppid {
+    max-width: 80%;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.container-section {
+    display: flex;
+    flex-wrap: wrap; /* Agar kolom bisa turun ke bawah di layar kecil */
+    gap: 20px;
+}
+
+.isi-section {
+    flex: 3;
+    min-width: 250px;
+}
+
+.sidebar-kanan {
+    flex: 1;
+    min-width: 250px;
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 768px) {
+    .container-section {
+        flex-direction: column;
+    }
+
+    .isi-section,
+    .sidebar-kanan {
+        width: 100%;
+    }
+}

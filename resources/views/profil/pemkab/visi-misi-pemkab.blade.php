@@ -10,7 +10,7 @@
         <section class="isi-section">
             <h2>Visi</h2>
             <p>
-                “Bersatu, Berdaulat, Berkepribadian, Sejahtera dan Mandiri (BERDIKARI), dengan Semangat Gotong Royong, berdasarkab Pancasila dalam Bingkai Negara Kesatuan Republik Indonesia yang ber-Bhinneka tunggal Ika “
+                “Bersatu, Berdaulat, Berkepribadian, Sejahtera dan Mandiri (BERDIKARI), dengan Semangat Gotong Royong, berdasarkan Pancasila dalam Bingkai Negara Kesatuan Republik Indonesia yang ber-Bhinneka tunggal Ika “
             </p>
 
             <h2>Misi</h2>
