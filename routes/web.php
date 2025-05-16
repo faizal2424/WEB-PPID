@@ -1,5 +1,11 @@
 <?php
 
+use App\Http\Controllers\Profil\Pemkab\BupatiPemkabController;
+use App\Http\Controllers\Profil\Pemkab\DaftarOpdPemkabController;
+use App\Http\Controllers\Profil\Pemkab\LambangDaerahPemkabController;
+use App\Http\Controllers\Profil\Pemkab\SejarahPemkabController;
+use App\Http\Controllers\Profil\Pemkab\VisiMisiPemkabController;
+use App\Http\Controllers\Profil\Pemkab\WakilBupatiPemkabController;
 use App\Http\Controllers\Profil\PPID\StrukturOrganisasiPpidController;
 use App\Http\Controllers\Profil\PPID\TugasWewenangPpidController;
 use App\Http\Controllers\Profil\PPID\VisiMisiPpidController;
@@ -16,6 +22,14 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // Route untuk Menu Profil
+// Route untuk Sub Menu Pemkab
+Route::get('/visi-misi-pemkab', [VisiMisiPemkabController::class, 'index'])->name('visi-misi-pemkab');
+Route::get('/sejarah-pemkab', [SejarahPemkabController::class, 'index'])->name('sejarah-pemkab');
+Route::get('/lambang-daerah-pemkab', [LambangDaerahPemkabController::class, 'index'])->name('lambang-daerah-pemkab');
+Route::get('/daftar-opd-pemkab', [DaftarOpdPemkabController::class, 'index'])->name('daftar-opd-pemkab');
+Route::get('/bupati-pemkab', [BupatiPemkabController::class, 'index'])->name('bupati-pemkab');
+Route::get('/wakil-bupati-pemkab', [WakilBupatiPemkabController::class, 'index'])->name('wakil-bupati-pemkab');
+
 // Route untuk Sub Menu PPID
 Route::get('/visi-misi-ppid', [VisiMisiPpidController::class, 'index'])->name('visi-misi-ppid');
 Route::get('/tugas-wewenang-ppid', [TugasWewenangPpidController::class, 'index'])->name('tugas-wewenang-ppid');

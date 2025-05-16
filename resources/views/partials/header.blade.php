@@ -30,11 +30,17 @@
                     <li>
                         <a href="#">Pemerintah Kabupaten Semarang</a>
                         <ul>
-                            <li><a href="#">Visi & Misi</a></li>
-                            <li><a href="#">Sejarah</a></li>
-                            <li><a href="#">Lambang Daerah</a></li>
-                            <li><a href="#">Profil Pimpinan</a></li>
-                            <li><a href="#">Daftar OPD</a></li>
+                            <li><a href="{{ url('/visi-misi-pemkab') }}">Visi & Misi</a></li>
+                            <li><a href="{{ url('/sejarah-pemkab') }}">Sejarah</a></li>
+                            <li><a href="{{ url('/lambang-daerah-pemkab') }}">Lambang Daerah</a></li>
+                            <li>
+                                <a href="{{ url('/profil-pimpinan-pemkab') }}" class="has-submenu">Profil Pimpinan</a>
+                                <ul>
+                                    <li><a href="{{ url('/bupati-pemkab') }}">Bupati</a></li>
+                                    <li><a href="{{ url('/wakil-bupati-pemkab') }}">Wakil Bupati</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="{{ url('/daftar-opd-pemkab') }}">Daftar OPD</a></li>
                         </ul>
                     </li>
                     <li>

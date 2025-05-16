@@ -215,46 +215,48 @@ nav ul li ul li ul {
 
 /* Container utama */
 .container-ppid {
-  max-width: 100%;
-  margin: 0 auto;
-  padding: 20px 20px 40px;
-  box-sizing: border-box;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 20px 20px 40px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    box-sizing: border-box;
 }
 
 /* Judul Tengah */
 .judul {
-  text-align: center;
-  margin: 40px 0 30px;
-  font-size: 22px;
-  font-weight: 700;
-  color: #800000;
-  letter-spacing: 2px;
+    text-align: center;
+    margin: 40px 0 30px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #800000;
+    letter-spacing: 2px;
 }
 
 /* Grid Konten Utama */
 .container-section {
-  display: flex;
-  gap: 50px;
-  flex-wrap: wrap;
+    display: flex;
+    gap: 50px;
+    flex-wrap: wrap;
 }
 
 /* Konten Visi Misi */
 .isi-section {
-  flex: 3;
-  background: #fff;
-  padding: 20px 40px 20px 40px;
-  border-radius: 12px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
-  min-height: 600px;
+    flex: 3;
+    background: #fff;
+    padding: 20px 40px 20px 40px;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    min-height: 600px;
 }
 
 .isi-section h2 {
-  font-size: 24px;
-  color: #800000;
-  margin-top: 25px;
-  border-bottom: 3px solid #c50a0a;
-  padding-bottom: 6px;
-  font-weight: 600;
+    font-size: 24px;
+    color: #800000;
+    margin-top: 25px;
+    border-bottom: 3px solid #c50a0a;
+    padding-bottom: 6px;
+    font-weight: 600;
 }
 
 .isi-section img {
@@ -282,6 +284,49 @@ nav ul li ul li ul {
 .isi-section li {
   margin-bottom: 12px;
 }
+
+.riwayat-hidup, .riwayat-pendidikan, .riwayat-kerja, .riwayat-organisasi {
+    margin-bottom: 35px;
+}
+
+.riwayat-hidup h3,
+.riwayat-pendidikan h3,
+.riwayat-kerja h3,
+.riwayat-organisasi h3 {
+    color: #800000; /* merah tua */
+    border-bottom: 2px solid #800000; /* garis bawah merah tua */
+    padding-bottom: 6px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.riwayat-hidup p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 6px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+table thead tr {
+    background-color: #800000; /* header tabel warna merah tua */
+    color: white;
+}
+
+table th, table td {
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+table tbody tr:nth-child(even) {
+    background-color: #fcf7f7;
+}
+
 
 /* Sidebar Kanan */
 .sidebar-kanan {
