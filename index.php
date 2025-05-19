@@ -7,43 +7,14 @@
     <link rel="icon" type="image/x-icon" href="assets/favicon_io/favicon.ico">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
-    
+
     <script src="https://cdn.userway.org/widget.js" data-account="0DTAPuWwiZ"></script>
-     <script>
-    (function(d){
-      var s = d.createElement("script");
-      /* uncomment the following line to override default position*/
-      /* s.setAttribute("data-position", 3);*/
-      /* uncomment the following line to override default size (values: small, large)*/
-      /* s.setAttribute("data-size", "small");*/
-      /* uncomment the following line to override default language (e.g., fr, de, es, he, nl, etc.)*/
-      /* s.setAttribute("data-language", "language");*/
-      /* uncomment the following line to override color set via widget (e.g., #053f67)*/
-      /* s.setAttribute("data-color", "#053e67");*/
-      /* uncomment the following line to override type set via widget (1=person, 2=chair, 3=eye, 4=text)*/
-      /* s.setAttribute("data-type", "1");*/
-      /* s.setAttribute("data-statement_text:", "Our Accessibility Statement");*/
-      /* s.setAttribute("data-statement_url", "http://www.example.com/accessibility")";*/
-      /* uncomment the following line to override support on mobile devices*/
-      /* s.setAttribute("data-mobile", true);*/
-      /* uncomment the following line to set custom trigger action for accessibility menu*/
-      /* s.setAttribute("data-trigger", "triggerId")*/
-      /* uncomment the following line to override widget's z-index property*/
-      /* s.setAttribute("data-z-index", 10001);*/
-      /* uncomment the following line to enable Live site translations (e.g., fr, de, es, he, nl, etc.)*/
-      /* s.setAttribute("data-site-language", "null");*/
-      s.setAttribute("data-widget_layout", "undefined")
-      s.setAttribute("data-account", "0DTAPuWwiZ");
-      s.setAttribute("src", "https://cdn.userway.org/widget.js");
-      (d.body || d.head).appendChild(s);
-    })(document)
-    </script>
-   
+
 </head>
 <body>
     <header role="banner">
             <div class="logo" style="margin-left: 3%;">
-                <img src="img/ppid_semarang.png" alt="Logo PPID Kabupaten Semarang">
+                <img src="public/img/ppid_semarang.png" alt="Logo PPID Kabupaten Semarang">
             </div>
             <nav role="navigation" aria-label="Navigasi utama">
                 <button id="menu-toggle" aria-label="Toggle Menu">☰</button>
@@ -89,7 +60,7 @@
                 <button onclick="changeLanguage('en')" aria-label="English">EN</button>
             </div>
     </header>
-       
+
 
     <main>
         <section class="hero" role="region" aria-label="Informasi utama">
@@ -262,7 +233,7 @@
                 <p data-lang-id="footer-contact">Telp: (024) 76901553</p>
                 <p data-lang-id="footer-email">Email: ppid@semarangkab.go.id</p>
             </div>
-        
+
             <div class="footer-social">
                 <p data-lang-id="footer-visitors">Kunjungan Bulan Ini: 49,746</p>
                 <h4 data-lang-id="footer-social">Media Sosial</h4>
@@ -280,7 +251,7 @@
             <div id="speech-controls" style="display: none;">
                 <button onclick="startSpeech()">Mulai Semua</button>
                 <button onclick="pauseSpeech()">Jeda</button>
-                <button onclick="stopSpeech()">Hentikan</button> 
+                <button onclick="stopSpeech()">Hentikan</button>
                 <select id="speech-voice" onchange="changeVoice()">
                     <option value="">Pilih Suara</option>
                 </select>

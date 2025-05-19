@@ -6,24 +6,15 @@
 <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
 
 <script src="https://cdn.userway.org/widget.js" data-account="0DTAPuWwiZ"></script>
-<script>
-(function(d){
-  var s = d.createElement("script");
-  s.setAttribute("data-widget_layout", "undefined")
-  s.setAttribute("data-account", "0DTAPuWwiZ");
-  s.setAttribute("src", "https://cdn.userway.org/widget.js");
-  (d.body || d.head).appendChild(s);
-})(document)
-</script>
 
 <header role="banner">
-    <div class="logo" style="margin-left: 2%;">
+    <div class="logo">
         <img src="{{ asset('img/ppid_semarang.png') }}" alt="Logo PPID Kabupaten Semarang">
     </div>
     <nav role="navigation" aria-label="Navigasi utama">
         <button id="menu-toggle" aria-label="Toggle Menu">☰</button>
         <ul id="main-menu">
-            <li><a href="{{ route("home") }}">Beranda</a></li>
+            <li><a href="{{ route('home') }}">Beranda</a></li>
             <li>
                 <a href="#" class="has-submenu">Profil</a>
                 <ul>
@@ -55,7 +46,7 @@
             </li>
             <li>
                 <a href="#" class="has-submenu">Informasi Publik</a>
-                    <ul>
+                <ul>
                     <li>
                         <a href="#">Daftar Informasi Berkala</a>
                     </li>
