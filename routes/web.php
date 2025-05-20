@@ -14,6 +14,7 @@ use App\Http\Controllers\StandarLayanan\ProsedurPenangananSengketaController;
 use App\Http\Controllers\StandarLayanan\ProsedurPengajuanKeberatanController;
 use App\Http\Controllers\StandarLayanan\ProsedurPenyelesaianSengketaController;
 use App\Http\Controllers\StandarLayanan\ProsedurPermohonanInformasiController;
+use App\Http\Controllers\StandarLayanan\SopPpidController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -24,6 +25,7 @@ use Illuminate\Support\Facades\Route;
 
 // Route untuk Beranda (gunakan controller agar lebih fleksibel)
 Route::get('/', [HomeController::class, 'index'])->name('home');
+
 
 // Route untuk Menu Profil
 // Route untuk Sub Menu Pemkab
@@ -39,8 +41,10 @@ Route::get('/visi-misi-ppid', [VisiMisiPpidController::class, 'index'])->name('v
 Route::get('/tugas-wewenang-ppid', [TugasWewenangPpidController::class, 'index'])->name('tugas-wewenang-ppid');
 Route::get('/struktur-organisasi-ppid', [StrukturOrganisasiPpidController::class, 'index'])->name('struktur-organisasi-ppid');
 
+
 // Route untuk Menu Standar Layanan
 Route::get('/prosedur-permohonan-informasi', [ProsedurPermohonanInformasiController::class, 'index'])->name('prosedur-permohonan-informasi');
 Route::get('/prosedur-pengajuan-keberatan', [ProsedurPengajuanKeberatanController::class, 'index'])->name('prosedur-pengajuan-keberatan');
 Route::get('/prosedur-penyelesaian-sengketa', [ProsedurPenyelesaianSengketaController::class, 'index'])->name('prosedur-penyelesaian-sengketa');
 Route::get('/prosedur-penanganan-sengketa', [ProsedurPenangananSengketaController::class, 'index'])->name('prosedur-penanganan-sengketa');
+Route::get('/sop-ppid', [SopPpidController::class, 'index'])->name('sop-ppid');

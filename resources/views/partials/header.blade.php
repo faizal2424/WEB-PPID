@@ -80,19 +80,19 @@
                         <a href="prosedur-penanganan-sengketa">Prosedur Penanganan Sengketa Informasi</a>
                     </li>
                     <li>
-                        <a href="#">SOP PPID</a>
+                        <a href="sop-ppid">SOP PPID</a>
                     </li>
                     <li>
-                        <a href="#">Kanal Layanan Informasi</a>
+                        <a href="kanal-layanan-informasi">Kanal Layanan Informasi</a>
                     </li>
                     <li>
-                        <a href="#">Waktu dan Biaya Layanan</a>
+                        <a href="waktu-biaya-layanan">Waktu dan Biaya Layanan</a>
                     </li>
                     <li>
-                        <a href="#">Maklumat Pelayanan Informasi Publik</a>
+                        <a href="maklumat-pelayanan-informasi">Maklumat Pelayanan Informasi Publik</a>
                     </li>
                     <li>
-                        <a href="#">Libur Nasional dan Cuti Bersama</a>
+                        <a href="libur-cuti-bersama">Libur Nasional dan Cuti Bersama</a>
                     </li>
                 </ul>
             </li>
