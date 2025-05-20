@@ -16,6 +16,7 @@ use App\Http\Controllers\StandarLayanan\ProsedurPengajuanKeberatanController;
 use App\Http\Controllers\StandarLayanan\ProsedurPenyelesaianSengketaController;
 use App\Http\Controllers\StandarLayanan\ProsedurPermohonanInformasiController;
 use App\Http\Controllers\StandarLayanan\SopPpidController;
+use App\Http\Controllers\StandarLayanan\WaktuBiayaLayananController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -50,3 +51,4 @@ Route::get('/prosedur-penyelesaian-sengketa', [ProsedurPenyelesaianSengketaContr
 Route::get('/prosedur-penanganan-sengketa', [ProsedurPenangananSengketaController::class, 'index'])->name('prosedur-penanganan-sengketa');
 Route::get('/sop-ppid', [SopPpidController::class, 'index'])->name('sop-ppid');
 Route::get('/kanal-layanan-informasi', [KanalLayananInformasiController::class, 'index'])->name('kanal-layanan-informasi');
+Route::get('/waktu-biaya-layanan', [WaktuBiayaLayananController::class, 'index'])->name('waktu-biaya-layanan');
