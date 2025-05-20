@@ -10,6 +10,7 @@ use App\Http\Controllers\Profil\PPID\StrukturOrganisasiPpidController;
 use App\Http\Controllers\Profil\PPID\TugasWewenangPpidController;
 use App\Http\Controllers\Profil\PPID\VisiMisiPpidController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\StandarLayanan\KanalLayananInformasiController;
 use App\Http\Controllers\StandarLayanan\ProsedurPenangananSengketaController;
 use App\Http\Controllers\StandarLayanan\ProsedurPengajuanKeberatanController;
 use App\Http\Controllers\StandarLayanan\ProsedurPenyelesaianSengketaController;
@@ -48,3 +49,4 @@ Route::get('/prosedur-pengajuan-keberatan', [ProsedurPengajuanKeberatanControlle
 Route::get('/prosedur-penyelesaian-sengketa', [ProsedurPenyelesaianSengketaController::class, 'index'])->name('prosedur-penyelesaian-sengketa');
 Route::get('/prosedur-penanganan-sengketa', [ProsedurPenangananSengketaController::class, 'index'])->name('prosedur-penanganan-sengketa');
 Route::get('/sop-ppid', [SopPpidController::class, 'index'])->name('sop-ppid');
+Route::get('/kanal-layanan-informasi', [KanalLayananInformasiController::class, 'index'])->name('kanal-layanan-informasi');
