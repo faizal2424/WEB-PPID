@@ -3,13 +3,13 @@
 @section('content')
 <main class="container-ppid">
     <div class="judul">
-        <h1>Prosedur Permohonan Informasi</h1>
+        <h1>Prosedur Pengajuan Keberatan</h1>
     </div>
 
     <div class="container-section">
         <section class="isi-section">
-            <h2>Prosedur Permohonan Informasi</h2>
-            <img src="{{ asset($gambar) }}" alt="Prosedur Permohonan Informasi">
+            <h2>Prosedur Pengajuan Keberatan</h2>
+            <img src="{{ asset($gambar) }}" alt="Prosedur Pengajuan Keberatan">
         </section>
 
         <!-- Sidebar Berita -->

@@ -10,7 +10,9 @@ use App\Http\Controllers\Profil\PPID\StrukturOrganisasiPpidController;
 use App\Http\Controllers\Profil\PPID\TugasWewenangPpidController;
 use App\Http\Controllers\Profil\PPID\VisiMisiPpidController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\StandarLayanan\ProsedurPenangananSengketaController;
 use App\Http\Controllers\StandarLayanan\ProsedurPengajuanKeberatanController;
+use App\Http\Controllers\StandarLayanan\ProsedurPenyelesaianSengketaController;
 use App\Http\Controllers\StandarLayanan\ProsedurPermohonanInformasiController;
 use Illuminate\Support\Facades\Route;
 
@@ -40,3 +42,5 @@ Route::get('/struktur-organisasi-ppid', [StrukturOrganisasiPpidController::class
 // Route untuk Menu Standar Layanan
 Route::get('/prosedur-permohonan-informasi', [ProsedurPermohonanInformasiController::class, 'index'])->name('prosedur-permohonan-informasi');
 Route::get('/prosedur-pengajuan-keberatan', [ProsedurPengajuanKeberatanController::class, 'index'])->name('prosedur-pengajuan-keberatan');
+Route::get('/prosedur-penyelesaian-sengketa', [ProsedurPenyelesaianSengketaController::class, 'index'])->name('prosedur-penyelesaian-sengketa');
+Route::get('/prosedur-penanganan-sengketa', [ProsedurPenangananSengketaController::class, 'index'])->name('prosedur-penanganan-sengketa');
