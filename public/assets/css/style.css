@@ -1175,3 +1175,11 @@ body.high-contrast .footer-social img {
     box-shadow: 0 4px 10px rgba(0,0,0,0.2);
 }
 
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_filter {
+    margin-bottom: 1rem; 
+}
+
+table.dataTable {
+    margin-top: 1rem; 
+}

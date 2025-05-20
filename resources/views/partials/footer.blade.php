@@ -58,3 +58,15 @@
     aria-label="Hubungi PPID via WhatsApp">
     <img src="https://img.icons8.com/ios-filled/50/ffffff/whatsapp.png" alt="WhatsApp">
 </a>
+
+<script>
+    $(document).ready(function () {
+        $('.datatable, #myTable').DataTable({
+            responsive: true,
+            paging: true,
+            searching: true,
+            ordering: true,
+            info: true
+        });
+    });
+</script>
