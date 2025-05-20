@@ -61,7 +61,38 @@
                     </li>
                 </ul>
             </li>
-            <li><a href="#">Standar Layanan</a></li>
+            <li>
+                <a href="#" class="has-submenu">Standar Layanan</a>
+                <ul>
+                    <li>
+                        <a href="prosedur-permohonan-informasi">Prosedur Permohonan Informasi Publik</a>
+                    </li>
+                    <li>
+                        <a href="prosedur-pengajuan-keberatan">Prosedur Pengajuan Keberatan</a>
+                    </li>
+                    <li>
+                        <a href="prosedur-penyelesaian-sengketa">Prosedur Permohonan Penyelesaian Sengketa Informasi</a>
+                    </li>
+                    <li>
+                        <a href="prosedur-penanganan-sengketa">Prosedur Penanganan Sengketa Informasi</a>
+                    </li>
+                    <li>
+                        <a href="#">SOP PPID</a>
+                    </li>
+                    <li>
+                        <a href="#">Kanal Layanan Informasi</a>
+                    </li>
+                    <li>
+                        <a href="#">Waktu dan Biaya Layanan</a>
+                    </li>
+                    <li>
+                        <a href="#">Maklumat Pelayanan Informasi Publik</a>
+                    </li>
+                    <li>
+                        <a href="#">Libur Nasional dan Cuti Bersama</a>
+                    </li>
+                </ul>
+            </li>
             <li><a href="#">Berita</a></li>
             <li><a href="#">Laporan</a></li>
             <li><a href="#">Kontak</a></li>
