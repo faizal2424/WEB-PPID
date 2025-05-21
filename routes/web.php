@@ -30,6 +30,7 @@ use App\Http\Controllers\PageController;
 // Route dinamis untuk semua halaman
 // Route untuk Beranda (gunakan controller agar lebih fleksibel)
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/data/opd', [PageController::class, 'getDataOpd'])->name('opd.data');
 Route::get('/{slug?}', [PageController::class, 'show'])->where('slug', '.*');
 
 

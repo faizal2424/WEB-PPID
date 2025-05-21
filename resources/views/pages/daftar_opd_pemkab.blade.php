@@ -8,7 +8,6 @@
 
         <div class="container-section">
             <section class="isi-section">
-                {{-- <h2>Daftar OPD</h2> --}}
                 <table id="opd-table" class="display" width="100%">
                     <thead>
                         <tr>
@@ -29,14 +28,16 @@
 @endsection
 
 @push('scripts')
-    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
     <script>
         $(document).ready(function() {
             $('#opd-table').DataTable({
-                ajax: {
-                    url: 'http://128.199.68.132:8097/api/opd',
-                    dataSrc: 'data'
-                },
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('opd.data') }}',
+                // ajax: {
+                //     url: {{ route('opd.data') }},
+                //     dataSrc: 'data'
+                // },
                 columns: [{
                         data: null,
                         render: function(data, type, row, meta) {
@@ -54,16 +55,16 @@
                     },
                     {
                         data: 'kontak',
-                        render: function(data, type, row) {
+                        name: 'kontak',
+                        render: function(data) {
                             return `
-                                <div>
-                                    📞 ${data.telepon || '-'}<br>
-                                    📱 ${data.whatsapp || '-'}<br>
-                                    📧 <a href="mailto:${data.email}">${data.email}</a><br>
-                                    🌐 <a href="${data.website}" target="_blank">${data.website}</a>
-                                </div>
-                            `;
-                        }
+                        📞 ${data.telepon ?? '-'}<br>
+                        📱 ${data.whatsapp ?? '-'}<br>
+                        📧 <a href="mailto:${data.email}">${data.email}</a><br>
+                        🌐 <a href="${data.website}" target="_blank">${data.website}</a>
+                    `;
+                        },
+                        orderable: false,
                     }
                 ]
             });
