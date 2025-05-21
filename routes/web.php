@@ -40,8 +40,8 @@ Route::get('/{slug?}', [PageController::class, 'show'])->where('slug', '.*');
 // Route::get('/sejarah-pemkab', [SejarahPemkabController::class, 'index'])->name('sejarah-pemkab');
 // Route::get('/lambang-daerah-pemkab', [LambangDaerahPemkabController::class, 'index'])->name('lambang-daerah-pemkab');
 // Route::get('/daftar-opd-pemkab', [DaftarOpdPemkabController::class, 'index'])->name('daftar-opd-pemkab');
-Route::get('/bupati-pemkab', [BupatiPemkabController::class, 'index'])->name('bupati-pemkab');
-Route::get('/wakil-bupati-pemkab', [WakilBupatiPemkabController::class, 'index'])->name('wakil-bupati-pemkab');
+// Route::get('/bupati-pemkab', [BupatiPemkabController::class, 'index'])->name('bupati-pemkab');
+// Route::get('/wakil-bupati-pemkab', [WakilBupatiPemkabController::class, 'index'])->name('wakil-bupati-pemkab');
 
 // // Route untuk Sub Menu PPID
 // Route::get('/visi-misi-ppid', [VisiMisiPpidController::class, 'index'])->name('visi-misi-ppid');

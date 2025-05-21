@@ -1,73 +1,72 @@
 @extends('layouts.app')
 
 @section('content')
-<main class="container-ppid">
-    <div class="judul">
-        <h1>Daftar Organisasi Perangkat Daerah (OPD)</h1>
-    </div>
+    <main class="container-ppid">
+        <div class="judul">
+            <h1>Daftar Organisasi Perangkat Daerah (OPD)</h1>
+        </div>
 
-    <div class="container-section">
-        <section class="isi-section">
-            <h2>Daftar OPD</h2>
-            <ol>
-                <li>SEKRETARIAT</li>
-                <li>SEKRETARIAT DAERAH</li>
-                <li>SEKRETARIAT DPRD</li>
-                <li>BADAN</li>
-                <li>BARENLITBANGDA</li>
-                <li>BADAN KEPEGAWAIAN DAN PENGEMBANGAN SDM</li>
-                <li>BADAN PENANGGULANGAN BENCANA DAERAH</li>
-                <li>BLU RSUD dr. GUNAWAN MANGUNKUSUMO</li>
-                <li>BLU RSUD dr. GONDO SUWARNO</li>
-                <li>BADAN KEUANGAN DAERAH</li>
-                <li>BADAN KESATUAN BANGSA DAN POLITIK</li>
-                <li>DINAS</li>
-                <li>INSPEKTORAT</li>
-                <li>SATPOL PP &amp; DAMKAR</li>
-                <li>DINAS ARSIP DAN PERPUSDA</li>
-                <li>DINAS LINGKUNGAN HIDUP</li>
-                <li>DINAS SOSIAL</li>
-                <li>DINAS TENAGA KERJA DAN TRANSMIGRASI</li>
-                <li>DINAS PENDIDIKAN, KEBUDAYAAN, PEMUDA DAN OLAHRAGA</li>
-                <li>DINAS KESEHATAN</li>
-                <li>D P 3 A K B</li>
-                <li>D P M P T S P</li>
-                <li>DISPERMASDES</li>
-                <li>DINAS PEKERJAAN UMUM</li>
-                <li>DINAS KEPENDUDUKAN DAN PENCATATAN SIPIL</li>
-                <li>DINAS PERTANIAN, PERIKANAN DAN PANGAN</li>
-                <li>DINAS PERHUBUNGAN</li>
-                <li>DINAS KOMUNIKASI DAN INFORMATIKA</li>
-                <li>DINAS PARIWISATA</li>
-                <li>D K U P P</li>
-                <li>KECAMATAN</li>
-                <li>AMBARAWA</li>
-                <li>BANCAK</li>
-                <li>BANDUNGAN</li>
-                <li>BANYUBIRU</li>
-                <li>BAWEN</li>
-                <li>BERGAS</li>
-                <li>BRINGIN</li>
-                <li>GETASAN</li>
-                <li>JAMBU</li>
-                <li>KALIWUNGU</li>
-                <li>PABELAN</li>
-                <li>PRINGAPUS</li>
-                <li>SUMOWONO</li>
-                <li>SURUH</li>
-                <li>SUSUKAN</li>
-                <li>TENGARAN</li>
-                <li>TUNTANG</li>
-                <li>UNGARAN BARAT</li>
-                <li>UNGARAN TIMUR</li>
-            </ol>
-        </section>
-
-        <!-- Sidebar Berita -->
-        <aside class="sidebar-kanan">
-            <h2>Berita</h2>
-            @include('partials.sidebar')
-        </aside>
-    </div>
-</main>
+        <div class="container-section">
+            <section class="isi-section">
+                {{-- <h2>Daftar OPD</h2> --}}
+                <table id="opd-table" class="display" width="100%">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Jenis OPD / Unit Kerja</th>
+                            <th>Nama OPD / Unit Kerja</th>
+                            <th>Alamat</th>
+                            <th>Kontak</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{-- Akan diisi oleh JavaScript --}}
+                    </tbody>
+                </table>
+            </section>
+        </div>
+    </main>
 @endsection
+
+@push('scripts')
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('#opd-table').DataTable({
+                ajax: {
+                    url: 'http://128.199.68.132:8097/api/opd',
+                    dataSrc: 'data'
+                },
+                columns: [{
+                        data: null,
+                        render: function(data, type, row, meta) {
+                            return meta.row + 1;
+                        }
+                    },
+                    {
+                        data: 'jenis_opd'
+                    },
+                    {
+                        data: 'nama_opd'
+                    },
+                    {
+                        data: 'alamat'
+                    },
+                    {
+                        data: 'kontak',
+                        render: function(data, type, row) {
+                            return `
+                                <div>
+                                    📞 ${data.telepon || '-'}<br>
+                                    📱 ${data.whatsapp || '-'}<br>
+                                    📧 <a href="mailto:${data.email}">${data.email}</a><br>
+                                    🌐 <a href="${data.website}" target="_blank">${data.website}</a>
+                                </div>
+                            `;
+                        }
+                    }
+                ]
+            });
+        });
+    </script>
+@endpush
