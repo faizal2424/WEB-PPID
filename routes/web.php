@@ -18,37 +18,42 @@ use App\Http\Controllers\StandarLayanan\ProsedurPermohonanInformasiController;
 use App\Http\Controllers\StandarLayanan\SopPpidController;
 use App\Http\Controllers\StandarLayanan\WaktuBiayaLayananController;
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\PageController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
 |--------------------------------------------------------------------------
 */
+// Halaman default (beranda)
+// Route::get('/', [PageController::class, 'show'])->name('home');
 
+// Route dinamis untuk semua halaman
 // Route untuk Beranda (gunakan controller agar lebih fleksibel)
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/{slug?}', [PageController::class, 'show'])->where('slug', '.*');
+
 
 
 // Route untuk Menu Profil
 // Route untuk Sub Menu Pemkab
-Route::get('/visi-misi-pemkab', [VisiMisiPemkabController::class, 'index'])->name('visi-misi-pemkab');
-Route::get('/sejarah-pemkab', [SejarahPemkabController::class, 'index'])->name('sejarah-pemkab');
-Route::get('/lambang-daerah-pemkab', [LambangDaerahPemkabController::class, 'index'])->name('lambang-daerah-pemkab');
-Route::get('/daftar-opd-pemkab', [DaftarOpdPemkabController::class, 'index'])->name('daftar-opd-pemkab');
+// Route::get('/visi-misi-pemkab', [VisiMisiPemkabController::class, 'index'])->name('visi-misi-pemkab');
+// Route::get('/sejarah-pemkab', [SejarahPemkabController::class, 'index'])->name('sejarah-pemkab');
+// Route::get('/lambang-daerah-pemkab', [LambangDaerahPemkabController::class, 'index'])->name('lambang-daerah-pemkab');
+// Route::get('/daftar-opd-pemkab', [DaftarOpdPemkabController::class, 'index'])->name('daftar-opd-pemkab');
 Route::get('/bupati-pemkab', [BupatiPemkabController::class, 'index'])->name('bupati-pemkab');
 Route::get('/wakil-bupati-pemkab', [WakilBupatiPemkabController::class, 'index'])->name('wakil-bupati-pemkab');
 
-// Route untuk Sub Menu PPID
-Route::get('/visi-misi-ppid', [VisiMisiPpidController::class, 'index'])->name('visi-misi-ppid');
-Route::get('/tugas-wewenang-ppid', [TugasWewenangPpidController::class, 'index'])->name('tugas-wewenang-ppid');
-Route::get('/struktur-organisasi-ppid', [StrukturOrganisasiPpidController::class, 'index'])->name('struktur-organisasi-ppid');
+// // Route untuk Sub Menu PPID
+// Route::get('/visi-misi-ppid', [VisiMisiPpidController::class, 'index'])->name('visi-misi-ppid');
+// Route::get('/tugas-wewenang-ppid', [TugasWewenangPpidController::class, 'index'])->name('tugas-wewenang-ppid');
+// Route::get('/struktur-organisasi-ppid', [StrukturOrganisasiPpidController::class, 'index'])->name('struktur-organisasi-ppid');
 
 
-// Route untuk Menu Standar Layanan
-Route::get('/prosedur-permohonan-informasi', [ProsedurPermohonanInformasiController::class, 'index'])->name('prosedur-permohonan-informasi');
-Route::get('/prosedur-pengajuan-keberatan', [ProsedurPengajuanKeberatanController::class, 'index'])->name('prosedur-pengajuan-keberatan');
-Route::get('/prosedur-penyelesaian-sengketa', [ProsedurPenyelesaianSengketaController::class, 'index'])->name('prosedur-penyelesaian-sengketa');
-Route::get('/prosedur-penanganan-sengketa', [ProsedurPenangananSengketaController::class, 'index'])->name('prosedur-penanganan-sengketa');
-Route::get('/sop-ppid', [SopPpidController::class, 'index'])->name('sop-ppid');
-Route::get('/kanal-layanan-informasi', [KanalLayananInformasiController::class, 'index'])->name('kanal-layanan-informasi');
-Route::get('/waktu-biaya-layanan', [WaktuBiayaLayananController::class, 'index'])->name('waktu-biaya-layanan');
+// // Route untuk Menu Standar Layanan
+// Route::get('/prosedur-permohonan-informasi', [ProsedurPermohonanInformasiController::class, 'index'])->name('prosedur-permohonan-informasi');
+// Route::get('/prosedur-pengajuan-keberatan', [ProsedurPengajuanKeberatanController::class, 'index'])->name('prosedur-pengajuan-keberatan');
+// Route::get('/prosedur-penyelesaian-sengketa', [ProsedurPenyelesaianSengketaController::class, 'index'])->name('prosedur-penyelesaian-sengketa');
+// Route::get('/prosedur-penanganan-sengketa', [ProsedurPenangananSengketaController::class, 'index'])->name('prosedur-penanganan-sengketa');
+// Route::get('/sop-ppid', [SopPpidController::class, 'index'])->name('sop-ppid');
+// Route::get('/kanal-layanan-informasi', [KanalLayananInformasiController::class, 'index'])->name('kanal-layanan-informasi');
+// Route::get('/waktu-biaya-layanan', [WaktuBiayaLayananController::class, 'index'])->name('waktu-biaya-layanan');

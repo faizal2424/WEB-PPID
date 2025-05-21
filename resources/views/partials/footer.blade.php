@@ -1,10 +1,12 @@
+<!-- resources/views/layouts/footer.blade.php -->
+
 <footer role="contentinfo" aria-label="Informasi footer">
     <div class="footer-partners">
-        <img src="img/Website/jateng.png" alt="Logo Partner 1">
-        <img src="img/Website/kabsemarang.png" alt="Logo Partner 2">
-        <img src="img/Website/kemendagri.png" alt="Logo Partner 3">
-        <img src="img/Website/lpse.png" alt="Logo Partner 4">
-        <img src="img/Website/satudata.png" alt="Logo Partner 5">
+        <img src="{{ asset('img/Website/jateng.png') }}" alt="Logo Partner 1">
+        <img src="{{ asset('img/Website/kabsemarang.png') }}" alt="Logo Partner 2">
+        <img src="{{ asset('img/Website/kemendagri.png') }}" alt="Logo Partner 3">
+        <img src="{{ asset('img/Website/lpse.png') }}" alt="Logo Partner 4">
+        <img src="{{ asset('img/Website/satudata.png') }}" alt="Logo Partner 5">
     </div>
     <div class="footer-content">
         <div class="footer-info" style="text-align: left;">
@@ -15,20 +17,22 @@
         </div>
 
         <div class="footer-social">
-            <p data-lang-id="footer-visitors">Kunjungan Bulan Ini: 49,746</p>
-            <h4 data-lang-id="footer-social">Media Sosial</h4>
-            <a href="#" aria-label="Twitter"><img src="img/icon/twitter.png" alt="Ikon Twitter"></a>
-            <a href="#" aria-label="Instagram"><img src="img/icon/instagram.png" alt="Ikon Instagram"></a>
-            <a href="#" aria-label="Email"><img src="img/icon/email.png" alt="Ikon Email"></a>
+            <p>Kunjungan Bulan Ini: 49,746</p>
+            <h4>Media Sosial</h4>
+            <a href="#" aria-label="Twitter"><img src="{{ asset('img/icon/twitter.png') }}"
+                    alt="Ikon Twitter"></a>
+            <a href="#" aria-label="Instagram"><img src="{{ asset('img/icon/instagram.png') }}"
+                    alt="Ikon Instagram"></a>
+            <a href="#" aria-label="Email"><img src="{{ asset('img/icon/email.png') }}" alt="Ikon Email"></a>
         </div>
     </div>
     <div class="footer-copyright">
-        <p data-lang-id="footer-copyright">© 2025 Dinas Komunikasi, Informatika dan Statistik Kabupaten Semarang</p>
+        <p>© 2025 Dinas Komunikasi, Informatika dan Statistik Kabupaten Semarang</p>
     </div>
-    <!-- Play-to-Speech Widget -->
+
     <div id="speech-widget" role="region" aria-label="Pilihan Play-to-Speech">
-        <button id="speech-toggle" aria-expanded="false" aria-label="Mainkan teks sebagai suara">&#x1F50A; Dengarkan
-        </button>
+        <button id="speech-toggle" aria-expanded="false" aria-label="Mainkan teks sebagai suara">&#x1F50A;
+            Dengarkan</button>
         <div id="speech-controls" style="display: none;">
             <button onclick="startSpeech()">Mulai Semua</button>
             <button onclick="pauseSpeech()">Jeda</button>
@@ -53,20 +57,7 @@
     </div>
 </div>
 
-<script src="assets/js/script.js"></script>
 <a href="https://wa.me/6281234567890?text=Hi%20PPID" class="wa-float" target="_blank"
     aria-label="Hubungi PPID via WhatsApp">
     <img src="https://img.icons8.com/ios-filled/50/ffffff/whatsapp.png" alt="WhatsApp">
 </a>
-
-<script>
-    $(document).ready(function () {
-        $('.datatable, #myTable').DataTable({
-            responsive: true,
-            paging: true,
-            searching: true,
-            ordering: true,
-            info: true
-        });
-    });
-</script>

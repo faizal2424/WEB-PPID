@@ -136,3 +136,45 @@
         </section>
     </main>
 @endsection
+
+@push('scripts')
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            let slideIndex = 0;
+            const slidesContainer = document.querySelector('.slides');
+            const slides = document.querySelectorAll('.slide');
+            const totalSlides = slides.length;
+            const dotsContainer = document.querySelector('.slider-dots');
+
+            // Create dots
+            slides.forEach((_, index) => {
+                const dot = document.createElement('div');
+                dot.classList.add('dot');
+                dot.addEventListener('click', () => {
+                    slideIndex = index;
+                    showSlide(slideIndex);
+                });
+                dotsContainer.appendChild(dot);
+            });
+
+            function showSlide(index) {
+                if (index >= totalSlides) slideIndex = 0;
+                if (index < 0) slideIndex = totalSlides - 1;
+                const offset = -(slideIndex * 100);
+                slidesContainer.style.transform = `translateX(${offset}%)`;
+                const dots = document.querySelectorAll('.dot');
+                dots.forEach(dot => dot.classList.remove('active'));
+                if (dots[slideIndex]) dots[slideIndex].classList.add('active');
+            }
+
+            function autoSlide() {
+                slideIndex++;
+                showSlide(slideIndex);
+                setTimeout(autoSlide, 2000);
+            }
+
+            showSlide(slideIndex);
+            setTimeout(autoSlide, 2000);
+        });
+    </script>
+@endpush
