@@ -8,7 +8,7 @@
 
         <div class="container-section">
             <section class="isi-section">
-                <table id="opd-table" class="display" width="100%">
+                <table id="opd-table" class="display table-center-th table-rounded" width="100%">
                     <thead>
                         <tr>
                             <th>#</th>

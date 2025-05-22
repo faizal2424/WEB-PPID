@@ -9,10 +9,8 @@
         <div class="container-section">
             <section class="isi-section">
                 <div class="daftar-informasi-publik-opd">
-
-
-
-                    <table class="datatable" border="1" cellspacing="0" cellpadding="8" width="100%">
+                    <table id="dip-opd-table" class="datatable table-center-isi table-center-th table-rounded" cellspacing="0"
+                        cellpadding="8" width="100%">
                         <thead style="background-color: #001F61; color: white;">
                             <tr>
                                 <th>No</th>
@@ -25,103 +23,89 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td>1</td>
-                                <td>DINAS KOMUNIKASI DAN INFORMATIKA</td>
-                                <td>DAFTAR INFORMASI PUBLIK DISKOMINFO KABUPATEN SEMARANG TAHUN 2025</td>
-                                <td>2025</td>
-                                <td>pdf</td>
-                                <td>4.21 MB</td>
-                                <td><a href="#"><i class="fas fa-file-pdf" style="color:red;"></i></a></td>
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td>DINAS PENDIDIKAN KAB. SEMARANG</td>
-                                <td>DAFTAR INFORMASI PUBLIK DINAS PENDIDIKAN TAHUN 2025</td>
-                                <td>2025</td>
-                                <td>pdf</td>
-                                <td>3.94 MB</td>
-                                <td><a href="#"><i class="fas fa-file-pdf" style="color:red;"></i></a></td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td>KECAMATAN BAWEN</td>
-                                <td>DAFTAR INFORMASI PUBLIK KECAMATAN BAWEN TAHUN 2025</td>
-                                <td>2025</td>
-                                <td>pdf</td>
-                                <td>1.02 MB</td>
-                                <td><a href="#"><i class="fas fa-file-pdf" style="color:red;"></i></a></td>
-                            </tr>
-                            <tr>
-                                <td>4</td>
-                                <td>DINAS KESEHATAN</td>
-                                <td>DAFTAR INFORMASI PUBLIK DINAS KESEHATAN TAHUN 2025</td>
-                                <td>2025</td>
-                                <td>pdf</td>
-                                <td>5.12 MB</td>
-                                <td><a href="#"><i class="fas fa-file-pdf" style="color:red;"></i></a></td>
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td>RSUD UNGARAN</td>
-                                <td>DAFTAR INFORMASI PUBLIK RSUD UNGARAN TAHUN 2025</td>
-                                <td>2025</td>
-                                <td>pdf</td>
-                                <td>3.28 MB</td>
-                                <td><a href="#"><i class="fas fa-file-pdf" style="color:red;"></i></a></td>
-                            </tr>
-                            <tr>
-                                <td>6</td>
-                                <td>DINAS PEKERJAAN UMUM DAN PENATAAN RUANG</td>
-                                <td>DAFTAR INFORMASI PUBLIK DPUPR KABUPATEN SEMARANG TAHUN 2025</td>
-                                <td>2025</td>
-                                <td>pdf</td>
-                                <td>2.89 MB</td>
-                                <td><a href="#"><i class="fas fa-file-pdf" style="color:red;"></i></a></td>
-                            </tr>
-                            <tr>
-                                <td>7</td>
-                                <td>DINAS KEPENDUDUKAN DAN PENCATATAN SIPIL</td>
-                                <td>DAFTAR INFORMASI PUBLIK DISDUKCAPIL KABUPATEN SEMARANG TAHUN 2025</td>
-                                <td>2025</td>
-                                <td>pdf</td>
-                                <td>1.76 MB</td>
-                                <td><a href="#"><i class="fas fa-file-pdf" style="color:red;"></i></a></td>
-                            </tr>
-                            <tr>
-                                <td>8</td>
-                                <td>KECAMATAN TENGARAN</td>
-                                <td>DAFTAR INFORMASI PUBLIK KECAMATAN TENGARAN TAHUN 2025</td>
-                                <td>2025</td>
-                                <td>pdf</td>
-                                <td>920 KB</td>
-                                <td><a href="#"><i class="fas fa-file-pdf" style="color:red;"></i></a></td>
-                            </tr>
+
                         </tbody>
                     </table>
-
-
                 </div>
-
-
             </section>
-
-            <!-- Sidebar Berita -->
-            {{-- <aside class="sidebar-kanan">
-                <h2>Berita</h2>
-                @include('partials.sidebar')
-            </aside> --}}
         </div>
     </main>
+@endsection
+@push('scripts')
     <script>
-        $(document).ready(function() {
-            $('.datatable, #myTable').DataTable({
-                responsive: true,
-                paging: true,
-                searching: true,
-                ordering: true,
-                info: true,
+        async function fetchGuestToken() {
+            const res = await fetch('/token');
+            const json = await res.json();
+            return json.token;
+        }
+
+        $(document).ready(async function() {
+            const token = await fetchGuestToken();
+
+            $('#dip-opd-table').DataTable({
+                processing: true,
+                serverSide: true,
+                ajax: {
+                    url: '{{ route('dipopd.data') }}',
+                    type: 'GET',
+                    headers: {
+                        'Authorization': 'Bearer ' + token
+                    },
+                    dataSrc: 'data'
+                },
+                columns: [{
+                        data: null,
+                        render: function(data, type, row, meta) {
+                            return meta.row + meta.settings._iDisplayStart + 1;
+                        }
+                    },
+                    {
+                        data: 'nama_opd'
+                    },
+                    {
+                        data: 'nama_dokumen'
+                    },
+                    {
+                        data: 'tahun_pembuatan'
+                    },
+                    {
+                        data: 'tipe_file',
+                    },
+                    {
+                        data: 'ukuran_file',
+                        render: function(data) {
+                            if (!data || isNaN(data)) return '-';
+
+                            const bytes = parseFloat(data);
+                            const kb = bytes / 1024;
+                            const mb = kb / 1024;
+                            const gb = mb / 1024;
+
+                            if (gb >= 1) {
+                                return gb.toFixed(2) + ' GB';
+                            } else if (mb >= 1) {
+                                return mb.toFixed(2) + ' MB';
+                            } else {
+                                return kb.toFixed(2) + ' KB';
+                            }
+                        }
+                    },
+                    {
+                        data: null,
+                        orderable: false,
+                        render: function(data) {
+                            if (data.tipe_file === 'url' && data.link) {
+                                return `<a href="${data.link.trim()}" target="_blank" style="text-decoration: none; color: blue;">
+                                <i class="fas fa-link" style="margin-right: 5px;"></i></a>`;
+                            } else {
+                                return `<a href="/preview-file/${data.id}" target="_blank" style="text-decoration: none; color: blue;">
+                                 <i class="fas fa-file-pdf" style="margin-right: 5px; "></i></a>`;
+                            }
+                        }
+                    },
+
+                ]
             });
         });
     </script>
-@endsection
+@endpush

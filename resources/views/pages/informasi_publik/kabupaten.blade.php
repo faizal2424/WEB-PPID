@@ -9,29 +9,14 @@
         <div class="container-section">
             <section class="isi-section">
                 <div class="daftar-informasi-publik-kabupaten">
-                    <style>
-                        .datatable th,
-                        .datatable td {
-                            text-align: center;
-                            vertical-align: middle;
-                        }
 
-                        .datatable td {
-                            padding: 8px;
-                        }
-
-                        .datatable-category {
-                            background-color: #f2f2f2;
-                            font-weight: bold;
-                            text-align: left !important;
-                            padding: 10px;
-                        }
-                    </style>
-
-                    <table class="datatable" border="1" cellspacing="0" cellpadding="8" width="100%">
+                    <table id="dip-kabupaten-table" class="datatable table-center-isi table-center-th table-rounded"
+                        border="0" cellspacing="0" cellpadding="8" width="100%">
                         <thead>
                             <tr>
                                 <th>No</th>
+                                <th>Kategori</th>
+                                <th>Sub Kategori</th>
                                 <th>Judul Informasi</th>
                                 <th>Ringkasan Isi Informasi</th>
                                 <th>Pejabat Yang Menguasai Informasi</th>
@@ -43,112 +28,115 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <!-- Kategori Utama -->
-                            {{-- <tr class="kategori-row">
-                                <td colspan="9" class="datatable-category text-left fw-bold">A. Informasi Wajib Diumumkan
-                                    Secara Berkala</td>
-                            </tr> --}}
-
-                            <!-- Subkategori -->
-                            {{-- <tr class="kategori-row">
-                                <td colspan="9" class="datatable-category text-left fw-bold">1. Informasi Tentang Badan
-                                    Publik</td>
-                            </tr> --}}
-
-                            <!-- Data Dummy -->
-                            <tr>
-                                <td>1</td>
-                                <td>Kedudukan / Domisili</td>
-                                <td>Alamat lengkap Pemerintah Kabupaten Semarang</td>
-                                <td>PPID Kabupaten</td>
-                                <td>PPID Kabupaten</td>
-                                <td>2025, Ungaran</td>
-                                <td>Hard & Soft (PDF)</td>
-                                <td>Selama Berlaku</td>
-                                <td><a href="https://semarangkab.go.id/kantor">Link</a></td>
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td>Visi dan Misi</td>
-                                <td>Visi Misi Pemerintah Kabupaten Semarang</td>
-                                <td>PPID Kabupaten</td>
-                                <td>PPID Kabupaten</td>
-                                <td>2025, Ungaran</td>
-                                <td>Hard & Soft (PDF)</td>
-                                <td>Selama Berlaku</td>
-                                <td><a href="https://semarangkab.go.id/visi-misi">Link</a></td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td>Tugas dan Fungsi</td>
-                                <td>Tugas dan Fungsi berdasarkan Peraturan Bupati</td>
-                                <td>PPID Kabupaten</td>
-                                <td>PPID Kabupaten</td>
-                                <td>2025, Ungaran</td>
-                                <td>Hard & Soft (PDF)</td>
-                                <td>Selama Berlaku</td>
-                                <td><a href="https://semarangkab.go.id/tugas">Link</a></td>
-                            </tr>
-                            <tr>
-                                <td>4</td>
-                                <td>Struktur Organisasi</td>
-                                <td>Struktur Organisasi Pemkab Semarang</td>
-                                <td>PPID Kabupaten</td>
-                                <td>PPID Kabupaten</td>
-                                <td>2025, Ungaran</td>
-                                <td>Hard & Soft (PDF)</td>
-                                <td>Selama Berlaku</td>
-                                <td><a href="https://semarangkab.go.id/struktur">Link</a></td>
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td>Website Resmi</td>
-                                <td>Alamat website dan kanal informasi resmi Kabupaten Semarang</td>
-                                <td>PPID Kabupaten</td>
-                                <td>PPID Kabupaten</td>
-                                <td>2025, Ungaran</td>
-                                <td>Soft (Link)</td>
-                                <td>Selama Berlaku</td>
-                                <td><a href="https://semarangkab.go.id">Link</a></td>
-                            </tr>
+                            {{-- Magic Comes Here --}}
                         </tbody>
                     </table>
                 </div>
-
-
             </section>
-
-            <!-- Sidebar Berita -->
-            {{-- <aside class="sidebar-kanan">
-                <h2>Berita</h2>
-                @include('partials.sidebar')
-            </aside> --}}
         </div>
     </main>
+@endsection
+@push('scripts')
     <script>
-        $(document).ready(function() {
-            $('.datatable, #myTable').DataTable({
-                responsive: true,
-                paging: true,
-                searching: true,
-                ordering: false,
-                info: true,
+        async function fetchGuestToken() {
+            const res = await fetch('/token');
+            const json = await res.json();
+            return json.token;
+        }
 
-                rowCallback: function(row, data, index) {
-                    // Jika baris memiliki class kategori, sembunyikan dari DataTables
-                    if ($(row).hasClass('kategori-row')) {
-                        // Sembunyikan baris dari DataTables internal (jangan ikut dihitung)
-                        $(row).css('display', 'none');
-                    }
+        $(document).ready(async function() {
+            const token = await fetchGuestToken();
+
+            $('#dip-kabupaten-table').DataTable({
+                processing: true,
+                serverSide: true,
+                ajax: {
+                    url: '{{ route('dipinstansi.data') }}',
+                    type: 'GET',
+                    headers: {
+                        'Authorization': 'Bearer ' + token
+                    },
+                    dataSrc: 'data'
                 },
+                columns: [{
+                        data: null,
+                        render: function(data, type, row, meta) {
+                            return meta.row + meta.settings._iDisplayStart + 1;
+                        }
+                    },
+                    {
+                        data: 'kategori'
+                    },
+                    {
+                        data: 'sub_kategori'
+                    },
+                    {
+                        data: 'judul_informasi'
+                    },
+                    {
+                        data: 'ringkasan'
+                    },
+                    {
+                        data: 'pejabat_pengelola'
+                    },
+                    {
+                        data: 'penanggung_jawab'
+                    },
+                    {
+                        data: 'waktu_pembuatan'
+                    },
+                    {
+                        data: 'bentuk',
+                        render: function(data, type, row, meta) {
+                            if (!data) return '';
 
-                drawCallback: function(settings) {
-                    // Tampilkan kembali baris kategori secara visual (di luar DataTables)
-                    $('.kategori-row').each(function() {
-                        $(this).css('display', 'table-row'); // show manually
-                    });
-                }
+                            const bentukList = data.split('/').map(part => {
+                                const itemSet = new Set();
+                                const formatSet = new Set();
+
+                                part.split(',').forEach(item => {
+                                    const trimmed = item.trim();
+
+                                    const match = trimmed.match(
+                                        /(\w+)\s*\(([^)]+)\)/);
+                                    if (match) {
+                                        itemSet.add(match[1]); // Hard/Soft
+                                        formatSet.add(match[2]
+                                            .trim()); // File PDF / File ZIP
+                                    } else {
+                                        itemSet.add(trimmed);
+                                    }
+                                });
+
+                                const jenisGabung = Array.from(itemSet).join(' & ');
+                                const formatGabung = formatSet.size > 0 ?
+                                    ` ( ${Array.from(formatSet).join(', ')} )` : '';
+
+                                return jenisGabung + formatGabung;
+                            });
+
+                            return bentukList.join(' / ');
+                        }
+                    },
+                    {
+                        data: 'jangka_waktu_simpan'
+                    },
+                    {
+                        data: 'link',
+                        orderable: false,
+                        render: function(data, type, row, meta) {
+                            if (!data) return '';
+
+                            const links = data.split(',');
+
+                            return links.map(link => {
+                                const trimmed = link.trim();
+                                return `<div><a href="${trimmed}" target="_blank" style="text-decoration: none; color: blue;">${trimmed}</a></div>`;
+                            }).join('');
+                        }
+                    }
+                ]
             });
         });
     </script>
-@endsection
+@endpush

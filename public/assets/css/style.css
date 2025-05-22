@@ -316,19 +316,53 @@ table {
 
 table thead tr {
     background-color: #800000; /* header tabel warna merah tua */
-    color: white;
+    color: #fdf1f1;
 }
 
-table th, table td {
+
+table td {
     padding: 10px 12px;
     border: 1px solid #ddd;
-    text-align: left;
+    /* text-align: left; */
 }
 
 table tbody tr:nth-child(even) {
     background-color: #fcf7f7;
 }
 
+/* Header rata tengah dan tinggi custom */
+.table-center-th thead th {
+    text-align: center !important;
+    vertical-align: middle !important;
+    height: 50px; /* Atur sesuai kebutuhan */
+    border-bottom: 2px solid #ddd;
+}
+
+/* Tabel rounded hanya bagian atas */
+.table-rounded thead th:first-child {
+    border-top-left-radius: 12px;
+}
+
+.table-rounded thead th:last-child {
+    border-top-right-radius: 12px;
+}
+
+/* Opsional: Hilangkan overflow dan pastikan tampil */
+.table-rounded {
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+}
+
+/* Isi tengah */
+.table-center-isi tbody td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* #dip-kabupaten-table td:nth-child(11) {
+    text-align: left !important;
+} */
 
 /* Sidebar Kanan */
 .sidebar-kanan {
@@ -1179,11 +1213,11 @@ body.high-contrast .footer-social img {
 
 .dataTables_wrapper .dataTables_length,
 .dataTables_wrapper .dataTables_filter {
-    margin-bottom: 1rem; 
+    margin-bottom: 1rem;
 }
 
 table.dataTable {
-    margin-top: 1rem; 
+    margin-top: 1rem;
 }
 
 .grid-files {
@@ -1197,8 +1231,8 @@ table.dataTable {
     position: relative;
     max-width: 80%;
     max-height: 80%;
-    background-color: #ffffff; 
-    border: 2px solid #800000; 
+    background-color: #ffffff;
+    border: 2px solid #800000;
     border-radius: 10px;
     padding: 15px;
     color: #000000;
@@ -1263,7 +1297,7 @@ table.dataTable {
 }
 
 .info-item.align-h2 i {
-    margin-top: 20px; 
+    margin-top: 20px;
 }
 
 .info-text {

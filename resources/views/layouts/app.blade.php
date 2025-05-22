@@ -15,9 +15,8 @@
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
     <!-- Tambahkan Font Awesome CDN di bagian <head> HTML kamu -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-        integrity="sha512-sV4IvJzk5BDpiYzGgxv8UGtVEiNjCzvK36nGg0Fj+V/UnxlrfjWX+93rwYXTVE9Bq9Ulz7u5/CrS2GhJ6SJLtw=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.6.0/css/fontawesome.min.css" />
 </head>
 @include('partials.header')
 

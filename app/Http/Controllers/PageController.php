@@ -50,6 +50,148 @@ class PageController extends Controller
         }
 
         // Sort (optional: enhance if needed)
+        $orderColumnIndex = $request->input('order.0.column');
+        $orderDirection = $request->input('order.0.dir', 'asc');
+
+        $columns = $request->input('columns');
+        $orderByField = $columns[$orderColumnIndex]['data'] ?? null;
+
+        if ($orderByField && in_array($orderByField, ['jenis_opd', 'nama_opd', 'alamat'])) {
+            usort($data, function ($a, $b) use ($orderByField, $orderDirection) {
+                $valueA = strtolower($a[$orderByField]);
+                $valueB = strtolower($b[$orderByField]);
+                return $orderDirection === 'asc'
+                    ? $valueA <=> $valueB
+                    : $valueB <=> $valueA;
+            });
+        }
+        // Pagination
+        $start = intval($request->input('start', 0));
+        $length = intval($request->input('length', 10));
+        $paginated = array_slice(array_values($data), $start, $length);
+
+        $result = response()->json([
+            'draw' => intval($request->input('draw')),
+            'recordsTotal' => count($data),
+            'recordsFiltered' => count($data),
+            'data' => $paginated
+        ]);
+
+        Cache::put($cacheKey, $result, now()->addMinutes(5));
+
+        return $result;
+    }
+
+    public function getDataDIPinstansi(Request $request)
+    {
+        // Caching respon 5 menit
+        $cacheKey = 'dip_instansi_api_cache_' . md5(json_encode($request->all()));
+        $cached = Cache::get($cacheKey);
+        if ($cached) {
+            return $cached;
+        }
+
+        $response = Http::get('http://128.199.68.132:8097/api/daftar-informasi-publik-instansi');
+
+        if (!$response->ok()) {
+            return response()->json(['data' => [], 'error' => 'Gagal mengambil data'], 500);
+        }
+
+        $data = $response->json()['data'] ?? [];
+
+        // Search filter
+        if ($search = $request->input('search.value')) {
+            $data = array_filter($data, function ($item) use ($search) {
+                return stripos($item['kategori'], $search) !== false ||
+                    stripos($item['sub_kategori'], $search) !== false ||
+                    stripos($item['judul_informasi'], $search) !== false ||
+                    stripos($item['ringkasan'], $search) !== false ||
+                    stripos($item['pejabat_pengelola'], $search) !== false ||
+                    stripos($item['penanggung_jawab'], $search) !== false ||
+                    stripos($item['waktu_pembuatan'], $search) !== false ||
+                    stripos($item['bentuk'], $search) !== false ||
+                    stripos($item['jangka_waktu_simpan'], $search) !== false;
+            });
+        }
+
+        // Sort (optional: enhance if needed)
+        $orderColumnIndex = $request->input('order.0.column');
+        $orderDirection = $request->input('order.0.dir', 'asc');
+
+        $columns = $request->input('columns');
+        $orderByField = $columns[$orderColumnIndex]['data'] ?? null;
+
+        if ($orderByField && in_array($orderByField, ['kategori', 'sub_kategori', 'judul_informasi','ringkasan','pejabat_pengelola','penanggung_jawab','waktu_pembuatan','bentuk','jangka_waktu_simpan'])) {
+            usort($data, function ($a, $b) use ($orderByField, $orderDirection) {
+                $valueA = strtolower($a[$orderByField]);
+                $valueB = strtolower($b[$orderByField]);
+                return $orderDirection === 'asc'
+                    ? $valueA <=> $valueB
+                    : $valueB <=> $valueA;
+            });
+        }
+        // Pagination
+        $start = intval($request->input('start', 0));
+        $length = intval($request->input('length', 10));
+        $paginated = array_slice(array_values($data), $start, $length);
+
+        $result = response()->json([
+            'draw' => intval($request->input('draw')),
+            'recordsTotal' => count($data),
+            'recordsFiltered' => count($data),
+            'data' => $paginated
+        ]);
+
+        Cache::put($cacheKey, $result, now()->addMinutes(5));
+
+        return $result;
+    }
+
+    public function getDataDIPopd(Request $request)
+    {
+        // Caching respon 5 menit
+        $cacheKey = 'dip_opd_api_cache_' . md5(json_encode($request->all()));
+        $cached = Cache::get($cacheKey);
+        if ($cached) {
+            return $cached;
+        }
+
+        $response = Http::get('http://128.199.68.132:8097/api/daftar-informasi-publik-opd');
+
+        if (!$response->ok()) {
+            return response()->json(['data' => [], 'error' => 'Gagal mengambil data'], 500);
+        }
+
+        $data = $response->json()['data'] ?? [];
+
+        // Search filter
+        if ($search = $request->input('search.value')) {
+            $data = array_filter($data, function ($item) use ($search) {
+                return stripos($item['nama_opd'], $search) !== false ||
+                    stripos($item['nama_dokumen'], $search) !== false ||
+                    stripos($item['tahun_pembuatan'], $search) !== false ||
+                    stripos($item['tipe_file'], $search) !== false ||
+                    stripos($item['ukuran_file'], $search) !== false;
+            });
+        }
+
+        // Sort (optional: enhance if needed)
+        $orderColumnIndex = $request->input('order.0.column');
+        $orderDirection = $request->input('order.0.dir', 'asc');
+
+        $columns = $request->input('columns');
+        $orderByField = $columns[$orderColumnIndex]['data'] ?? null;
+
+        if ($orderByField && in_array($orderByField, ['nama_opd', 'nama_dokumen', 'tahun_pembuatan','tipe_file','ukuran_file'])) {
+            usort($data, function ($a, $b) use ($orderByField, $orderDirection) {
+                $valueA = strtolower($a[$orderByField]);
+                $valueB = strtolower($b[$orderByField]);
+                return $orderDirection === 'asc'
+                    ? $valueA <=> $valueB
+                    : $valueB <=> $valueA;
+            });
+        }
+        // Pagination
         $start = intval($request->input('start', 0));
         $length = intval($request->input('length', 10));
         $paginated = array_slice(array_values($data), $start, $length);

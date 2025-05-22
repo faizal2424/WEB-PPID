@@ -18,8 +18,11 @@ use App\Http\Controllers\StandarLayanan\ProsedurPermohonanInformasiController;
 use App\Http\Controllers\StandarLayanan\SopPpidController;
 use App\Http\Controllers\StandarLayanan\WaktuBiayaLayananController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Http;
 use App\Http\Controllers\PageController;
 use App\Http\Middleware\GuestTokenMiddleware;
+use Illuminate\Support\Facades\Response;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -27,6 +30,37 @@ use App\Http\Middleware\GuestTokenMiddleware;
 */
 // Halaman default (beranda)
 // Route::get('/', [PageController::class, 'show'])->name('home');
+
+Route::get('/preview-file/{uuid}', function ($uuid) {
+    $response = Http::get("http://128.199.68.132:8097/api/daftar-informasi-publik-opd/detail", [
+        'uuid' => $uuid
+    ]);
+
+    if (!$response->ok() || $response->json('value') != 1) {
+        abort(404, 'File tidak ditemukan');
+    }
+
+    $data = $response->json('data');
+
+    // Validasi konten file
+    if (empty($data['file_core'])) {
+        abort(404, 'Konten file tidak tersedia');
+    }
+    // Decode base64 content
+    $fileBinary = base64_decode($data['file_core']);
+
+    // Siapkan nama file dan tipe MIME
+    $mime = $data['file_mime'] ?? 'application/octet-stream';
+    $ext = $data['file_extension'] ?? 'pdf';
+    $filename = preg_replace('/[^A-Za-z0-9_\-]/', '_', $data['nama_dokumen'] ?? 'file') . '.' . $ext;
+
+    return Response::make($fileBinary, 200, [
+        'Content-Type' => $mime,
+        'Content-Disposition' => 'inline; filename="' . $filename . '"',
+        'Content-Transfer-Encoding' => 'binary',
+        'Content-Length' => strlen($fileBinary),
+    ]);
+});
 
 
 // Route untuk Beranda (gunakan controller agar lebih fleksibel)
@@ -37,6 +71,14 @@ Route::get('/token', [PageController::class, 'getGuestToken']);
 Route::get('/data/opd', [PageController::class, 'getDataOpd'])
     ->middleware(GuestTokenMiddleware::class)
     ->name('opd.data');
+
+Route::get('/data/dip-instansi', [PageController::class, 'getDataDIPinstansi'])
+    ->middleware(GuestTokenMiddleware::class)
+    ->name('dipinstansi.data');
+
+Route::get('/data/dip-opd', [PageController::class, 'getDataDIPopd'])
+->middleware(GuestTokenMiddleware::class)
+->name('dipopd.data');
 
 // Route dinamis untuk semua halaman
 Route::get('/{slug?}', [PageController::class, 'show'])->where('slug', '.*');
