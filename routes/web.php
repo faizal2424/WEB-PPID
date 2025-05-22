@@ -19,6 +19,7 @@ use App\Http\Controllers\StandarLayanan\SopPpidController;
 use App\Http\Controllers\StandarLayanan\WaktuBiayaLayananController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PageController;
+use App\Http\Middleware\GuestTokenMiddleware;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -27,10 +28,17 @@ use App\Http\Controllers\PageController;
 // Halaman default (beranda)
 // Route::get('/', [PageController::class, 'show'])->name('home');
 
-// Route dinamis untuk semua halaman
+
 // Route untuk Beranda (gunakan controller agar lebih fleksibel)
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/data/opd', [PageController::class, 'getDataOpd'])->name('opd.data');
+// dengan token tamu
+Route::get('/token', [PageController::class, 'getGuestToken']);
+// // Route untuk API data OPD
+Route::get('/data/opd', [PageController::class, 'getDataOpd'])
+    ->middleware(GuestTokenMiddleware::class)
+    ->name('opd.data');
+
+// Route dinamis untuk semua halaman
 Route::get('/{slug?}', [PageController::class, 'show'])->where('slug', '.*');
 
 

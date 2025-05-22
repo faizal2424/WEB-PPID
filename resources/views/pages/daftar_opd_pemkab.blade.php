@@ -29,19 +29,30 @@
 
 @push('scripts')
     <script>
-        $(document).ready(function() {
+        async function fetchGuestToken() {
+            const res = await fetch('/token');
+            const json = await res.json();
+            return json.token;
+        }
+
+        $(document).ready(async function() {
+            const token = await fetchGuestToken();
+
             $('#opd-table').DataTable({
                 processing: true,
                 serverSide: true,
-                ajax: '{{ route('opd.data') }}',
-                // ajax: {
-                //     url: {{ route('opd.data') }},
-                //     dataSrc: 'data'
-                // },
+                ajax: {
+                    url: '{{ route('opd.data') }}',
+                    type: 'GET',
+                    headers: {
+                        'Authorization': 'Bearer ' + token
+                    },
+                    dataSrc: 'data'
+                },
                 columns: [{
                         data: null,
                         render: function(data, type, row, meta) {
-                            return meta.row + 1;
+                            return meta.row + meta.settings._iDisplayStart + 1;
                         }
                     },
                     {
@@ -55,16 +66,15 @@
                     },
                     {
                         data: 'kontak',
-                        name: 'kontak',
                         render: function(data) {
                             return `
-                        📞 ${data.telepon ?? '-'}<br>
-                        📱 ${data.whatsapp ?? '-'}<br>
-                        📧 <a href="mailto:${data.email}">${data.email}</a><br>
-                        🌐 <a href="${data.website}" target="_blank">${data.website}</a>
-                    `;
+                            📞 ${data.telepon ?? '-'}<br>
+                            📱 ${data.whatsapp ?? '-'}<br>
+                            📧 <a href="mailto:${data.email}">${data.email}</a><br>
+                            🌐 <a href="${data.website}" target="_blank">${data.website}</a>
+                        `;
                         },
-                        orderable: false,
+                        orderable: false
                     }
                 ]
             });

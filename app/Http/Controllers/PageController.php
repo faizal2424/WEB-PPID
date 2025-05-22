@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Cache;
 
 class PageController extends Controller
 {
@@ -24,49 +25,56 @@ class PageController extends Controller
 
     public function getDataOpd(Request $request)
     {
-        $response = Http::get('http://128.199.68.132:8097/api/opd');
-
-        if (!$response->successful()) {
-            return response()->json([
-                'draw' => intval($request->input('draw')),
-                'recordsTotal' => 0,
-                'recordsFiltered' => 0,
-                'data' => [],
-                'error' => 'Gagal mengambil data dari API.',
-            ]);
+        // Caching respon 5 menit
+        $cacheKey = 'opd_api_cache_' . md5(json_encode($request->all()));
+        $cached = Cache::get($cacheKey);
+        if ($cached) {
+            return $cached;
         }
 
-        $data = collect($response->json()['data'] ?? []);
+        $response = Http::get('http://128.199.68.132:8097/api/opd');
+
+        if (!$response->ok()) {
+            return response()->json(['data' => [], 'error' => 'Gagal mengambil data'], 500);
+        }
+
+        $data = $response->json()['data'] ?? [];
 
         // Search filter
         if ($search = $request->input('search.value')) {
-            $data = $data->filter(function ($item) use ($search) {
+            $data = array_filter($data, function ($item) use ($search) {
                 return stripos($item['nama_opd'], $search) !== false ||
-                    stripos($item['jenis_opd'], $search) !== false;
+                    stripos($item['jenis_opd'], $search) !== false ||
+                    stripos($item['alamat'], $search) !== false;
             });
         }
 
-        // Sorting
-        $orderColumnIndex = $request->input('order.0.column');
-        $orderDir = $request->input('order.0.dir', 'asc');
-        $columns = $request->input('columns');
-        $orderColumn = $columns[$orderColumnIndex]['data'] ?? 'nama_opd';
+        // Sort (optional: enhance if needed)
+        $start = intval($request->input('start', 0));
+        $length = intval($request->input('length', 10));
+        $paginated = array_slice(array_values($data), $start, $length);
 
-        $data = $orderDir === 'desc'
-            ? $data->sortByDesc($orderColumn)
-            : $data->sortBy($orderColumn);
+        $result = response()->json([
+            'draw' => intval($request->input('draw')),
+            'recordsTotal' => count($data),
+            'recordsFiltered' => count($data),
+            'data' => $paginated
+        ]);
 
-        // Pagination
-        $start = $request->input('start', 0);
-        $length = $request->input('length', 10);
-        $recordsFiltered = $data->count();
-        $paginated = $data->slice($start, $length)->values();
+        Cache::put($cacheKey, $result, now()->addMinutes(5));
+
+        return $result;
+    }
+
+    public function getGuestToken()
+    {
+        $key = env('TOKEN_SECRET_KEY', 'default_key');
+        $timeSlot = floor(time() / 300);
+        $token = hash_hmac('sha256', $timeSlot, $key);
 
         return response()->json([
-            'draw' => intval($request->input('draw')),
-            'recordsTotal' => $recordsFiltered,
-            'recordsFiltered' => $recordsFiltered,
-            'data' => $paginated->all(),
+            'token' => $token,
+            'expired_in' => (300 - (time() % 300)) . ' detik'
         ]);
     }
 
