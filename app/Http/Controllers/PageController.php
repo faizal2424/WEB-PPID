@@ -208,6 +208,69 @@ class PageController extends Controller
         return $result;
     }
 
+     public function getDataDocip(Request $request)
+    {
+        // Caching respon 5 menit
+        $cacheKey = 'docip_api_cache_' . md5(json_encode($request->all()));
+        $cached = Cache::get($cacheKey);
+        if ($cached) {
+            return $cached;
+        }
+
+        $response = Http::get('http://128.199.68.132:8097/api/dokumen-informasi-publik');
+
+        if (!$response->ok()) {
+            return response()->json(['data' => [], 'error' => 'Gagal mengambil data'], 500);
+        }
+
+        $data = $response->json()['data'] ?? [];
+
+        // Search filter
+        if ($search = $request->input('search.value')) {
+            $data = array_filter($data, function ($item) use ($search) {
+                return stripos($item['tanggal'], $search) !== false ||
+                    stripos($item['kategori'], $search) !== false ||
+                    stripos($item['nama_opd'], $search) !== false ||
+                    stripos($item['judul'], $search) !== false ||
+                    stripos($item['keterangan'], $search) !== false ||
+                    stripos($item['tipe_dokumen'], $search) !== false ||
+                    stripos($item['ukuran_file'], $search) !== false;
+            });
+        }
+
+        // Sort (optional: enhance if needed)
+        $orderColumnIndex = $request->input('order.0.column');
+        $orderDirection = $request->input('order.0.dir', 'asc');
+
+        $columns = $request->input('columns');
+        $orderByField = $columns[$orderColumnIndex]['data'] ?? null;
+
+        if ($orderByField && in_array($orderByField, ['tanggal', 'kategori', 'nama_opd','judul','keterangan','tipe_dokumen','ukuran_file'])) {
+            usort($data, function ($a, $b) use ($orderByField, $orderDirection) {
+                $valueA = strtolower($a[$orderByField]);
+                $valueB = strtolower($b[$orderByField]);
+                return $orderDirection === 'asc'
+                    ? $valueA <=> $valueB
+                    : $valueB <=> $valueA;
+            });
+        }
+        // Pagination
+        $start = intval($request->input('start', 0));
+        $length = intval($request->input('length', 10));
+        $paginated = array_slice(array_values($data), $start, $length);
+
+        $result = response()->json([
+            'draw' => intval($request->input('draw')),
+            'recordsTotal' => count($data),
+            'recordsFiltered' => count($data),
+            'data' => $paginated
+        ]);
+
+        Cache::put($cacheKey, $result, now()->addMinutes(5));
+
+        return $result;
+    }
+
     public function getGuestToken()
     {
         $key = env('TOKEN_SECRET_KEY', 'default_key');

@@ -1,14 +1,5 @@
 <?php
 
-use App\Http\Controllers\Profil\Pemkab\BupatiPemkabController;
-use App\Http\Controllers\Profil\Pemkab\DaftarOpdPemkabController;
-use App\Http\Controllers\Profil\Pemkab\LambangDaerahPemkabController;
-use App\Http\Controllers\Profil\Pemkab\SejarahPemkabController;
-use App\Http\Controllers\Profil\Pemkab\VisiMisiPemkabController;
-use App\Http\Controllers\Profil\Pemkab\WakilBupatiPemkabController;
-use App\Http\Controllers\Profil\PPID\StrukturOrganisasiPpidController;
-use App\Http\Controllers\Profil\PPID\TugasWewenangPpidController;
-use App\Http\Controllers\Profil\PPID\VisiMisiPpidController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\StandarLayanan\KanalLayananInformasiController;
 use App\Http\Controllers\StandarLayanan\ProsedurPenangananSengketaController;
@@ -28,11 +19,19 @@ use Illuminate\Support\Facades\Response;
 | Web Routes
 |--------------------------------------------------------------------------
 */
-// Halaman default (beranda)
-// Route::get('/', [PageController::class, 'show'])->name('home');
+// dengan token tamu
+Route::get('/token', [PageController::class, 'getGuestToken']);
 
-Route::get('/preview-file/{uuid}', function ($uuid) {
-    $response = Http::get("http://128.199.68.132:8097/api/daftar-informasi-publik-opd/detail", [
+// route untuk menampilkan file preview dip OPD
+Route::get('/preview-file/{type}/{uuid}', function ($type,$uuid) {
+    $baseUrl = config('api.base_url');
+    $token = config('api.token');
+
+    if (!$uuid) {
+        abort(400, 'Parameter id (UUID) tidak ditemukan.');
+    }
+
+    $response = Http::withToken($token)->get("{$baseUrl}/api/{$type}/detail", [
         'uuid' => $uuid
     ]);
 
@@ -48,11 +47,11 @@ Route::get('/preview-file/{uuid}', function ($uuid) {
     }
     // Decode base64 content
     $fileBinary = base64_decode($data['file_core']);
-
+    $nama_file = $data['nama_dokumen'] ?? $data['judul'] ?? 'file';
     // Siapkan nama file dan tipe MIME
     $mime = $data['file_mime'] ?? 'application/octet-stream';
     $ext = $data['file_extension'] ?? 'pdf';
-    $filename = preg_replace('/[^A-Za-z0-9_\-]/', '_', $data['nama_dokumen'] ?? 'file') . '.' . $ext;
+    $filename = preg_replace('/[^A-Za-z0-9_\-]/', '_', $nama_file ?? 'file') . '.' . $ext;
 
     return Response::make($fileBinary, 200, [
         'Content-Type' => $mime,
@@ -61,43 +60,27 @@ Route::get('/preview-file/{uuid}', function ($uuid) {
         'Content-Length' => strlen($fileBinary),
     ]);
 });
-
-
-// Route untuk Beranda (gunakan controller agar lebih fleksibel)
-Route::get('/', [HomeController::class, 'index'])->name('home');
-// dengan token tamu
-Route::get('/token', [PageController::class, 'getGuestToken']);
-// // Route untuk API data OPD
+// Route untuk API data OPD
 Route::get('/data/opd', [PageController::class, 'getDataOpd'])
     ->middleware(GuestTokenMiddleware::class)
     ->name('opd.data');
-
+// Route untuk API data dip instansi
 Route::get('/data/dip-instansi', [PageController::class, 'getDataDIPinstansi'])
     ->middleware(GuestTokenMiddleware::class)
     ->name('dipinstansi.data');
-
+// Route untuk API data dip OPD
 Route::get('/data/dip-opd', [PageController::class, 'getDataDIPopd'])
 ->middleware(GuestTokenMiddleware::class)
 ->name('dipopd.data');
-
+// Route untuk API data dokumen informasi publik
+Route::get('/data/docip', [PageController::class, 'getDataDocip'])
+->middleware(GuestTokenMiddleware::class)
+->name('docip.data');
+// Route untuk Beranda (gunakan controller agar lebih fleksibel)
+Route::get('/', [HomeController::class, 'index'])->name('home');
 // Route dinamis untuk semua halaman
 Route::get('/{slug?}', [PageController::class, 'show'])->where('slug', '.*');
 
-
-
-// Route untuk Menu Profil
-// Route untuk Sub Menu Pemkab
-// Route::get('/visi-misi-pemkab', [VisiMisiPemkabController::class, 'index'])->name('visi-misi-pemkab');
-// Route::get('/sejarah-pemkab', [SejarahPemkabController::class, 'index'])->name('sejarah-pemkab');
-// Route::get('/lambang-daerah-pemkab', [LambangDaerahPemkabController::class, 'index'])->name('lambang-daerah-pemkab');
-// Route::get('/daftar-opd-pemkab', [DaftarOpdPemkabController::class, 'index'])->name('daftar-opd-pemkab');
-// Route::get('/bupati-pemkab', [BupatiPemkabController::class, 'index'])->name('bupati-pemkab');
-// Route::get('/wakil-bupati-pemkab', [WakilBupatiPemkabController::class, 'index'])->name('wakil-bupati-pemkab');
-
-// // Route untuk Sub Menu PPID
-// Route::get('/visi-misi-ppid', [VisiMisiPpidController::class, 'index'])->name('visi-misi-ppid');
-// Route::get('/tugas-wewenang-ppid', [TugasWewenangPpidController::class, 'index'])->name('tugas-wewenang-ppid');
-// Route::get('/struktur-organisasi-ppid', [StrukturOrganisasiPpidController::class, 'index'])->name('struktur-organisasi-ppid');
 
 
 // // Route untuk Menu Standar Layanan

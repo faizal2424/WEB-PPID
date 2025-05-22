@@ -54,19 +54,26 @@
             <li>
                 <a href="#" class="has-submenu">Standar Layanan</a>
                 <ul>
-                    <li><a href="{{ url('/prosedur-permohonan-informasi') }}">Prosedur Permohonan Informasi Publik</a>
+                    <li><a href="{{ url('/standar-layanan/prosedur-permohonan-informasi') }}">Prosedur Permohonan
+                            Informasi Publik</a>
                     </li>
-                    <li><a href="{{ url('/prosedur-pengajuan-keberatan') }}">Prosedur Pengajuan Keberatan</a></li>
-                    <li><a href="{{ url('/prosedur-penyelesaian-sengketa') }}">Prosedur Permohonan Penyelesaian
+                    <li><a href="{{ url('/standar-layanan/prosedur-pengajuan-keberatan') }}">Prosedur Pengajuan
+                            Keberatan</a></li>
+                    <li><a href="{{ url('/standar-layanan/prosedur-penyelesaian-sengketa') }}">Prosedur Permohonan
+                            Penyelesaian
                             Sengketa Informasi</a></li>
-                    <li><a href="{{ url('/prosedur-penanganan-sengketa') }}">Prosedur Penanganan Sengketa Informasi</a>
+                    <li><a href="{{ url('/standar-layanan/prosedur-penanganan-sengketa') }}">Prosedur Penanganan
+                            Sengketa Informasi</a>
                     </li>
-                    <li><a href="{{ url('/sop-ppid') }}">SOP PPID</a></li>
-                    <li><a href="{{ url('/kanal-layanan-informasi') }}">Kanal Layanan Informasi</a></li>
-                    <li><a href="{{ url('/waktu-biaya-layanan') }}">Waktu dan Biaya Layanan</a></li>
-                    <li><a href="{{ url('/maklumat-pelayanan-informasi') }}">Maklumat Pelayanan Informasi Publik</a>
+                    <li><a href="{{ url('/standar-layanan/sop-ppid') }}">SOP PPID</a></li>
+                    <li><a href="{{ url('/standar-layanan/kanal-layanan-informasi') }}">Kanal Layanan Informasi</a>
                     </li>
-                    <li><a href="{{ url('/libur-cuti-bersama') }}">Libur Nasional dan Cuti Bersama</a></li>
+                    <li><a href="{{ url('/standar-layanan/waktu-biaya-layanan') }}">Waktu dan Biaya Layanan</a></li>
+                    <li><a href="{{ url('/standar-layanan/maklumat-pelayanan-informasi') }}">Maklumat Pelayanan
+                            Informasi Publik</a>
+                    </li>
+                    <li><a href="{{ url('/standar-layanan/libur-cuti-bersama') }}">Libur Nasional dan Cuti Bersama</a>
+                    </li>
                 </ul>
             </li>
 

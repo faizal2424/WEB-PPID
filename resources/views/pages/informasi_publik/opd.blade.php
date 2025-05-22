@@ -98,7 +98,7 @@
                                 return `<a href="${data.link.trim()}" target="_blank" style="text-decoration: none; color: blue;">
                                 <i class="fas fa-link" style="margin-right: 5px;"></i></a>`;
                             } else {
-                                return `<a href="/preview-file/${data.id}" target="_blank" style="text-decoration: none; color: blue;">
+                                return `<a href="/preview-file/daftar-informasi-publik-opd/${data.id}" target="_blank" style="text-decoration: none; color: blue;">
                                  <i class="fas fa-file-pdf" style="margin-right: 5px; "></i></a>`;
                             }
                         }

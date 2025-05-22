@@ -287,7 +287,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Show popup if not previously set
     const speechActive = localStorage.getItem('speechActive');
-    console.log('speechActive:', speechActive); // Debugging
+    // console.log('speechActive:', speechActive); // Debugging
     const popup = document.getElementById('speech-popup');
     if (popup && speechActive === null) { // Show popup only if speechActive is not set
         popup.style.display = 'flex';
@@ -316,51 +316,5 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Slider Functionality
-    let slideIndex = 0;
-    const slidesContainer = document.querySelector('.slides');
-    const totalSlides = document.querySelectorAll('.slide').length;
 
-    function showSlide(index) {
-        if (index >= totalSlides) slideIndex = 0;
-        if (index < 0) slideIndex = totalSlides - 1;
-        const offset = -(slideIndex * (100 / totalSlides)); // Adjust offset based on number of slides
-        slidesContainer.style.transform = `translateX(${offset}%)`;
-        const dots = document.querySelectorAll('.dot');
-        dots.forEach(dot => dot.classList.remove('active'));
-        dots[slideIndex].classList.add('active');
-        // console.log(`Showing slide ${slideIndex + 1}`); // Debug log
-    }
-
-    function nextSlide() {
-        slideIndex++;
-        showSlide(slideIndex);
-    }
-
-    function prevSlide() {
-        slideIndex--;
-        showSlide(slideIndex);
-    }
-
-    function autoSlide() {
-        slideIndex++;
-        showSlide(slideIndex);
-        setTimeout(autoSlide, 5000); // Change slide every 5 seconds
-    }
-
-
-   // Initialize slider
-   const slides = document.querySelectorAll('.slide');
-   const dotsContainer = document.querySelector('.slider-dots');
-   slides.forEach((_, index) => {
-       const dot = document.createElement('div');
-       dot.classList.add('dot');
-       dot.addEventListener('click', () => {
-           slideIndex = index;
-           showSlide(slideIndex);
-       });
-       dotsContainer.appendChild(dot);
-   });
-   showSlide(slideIndex);
-   setTimeout(autoSlide, 5000); // Start auto sliding
 });

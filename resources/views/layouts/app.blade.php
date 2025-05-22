@@ -20,13 +20,14 @@
 </head>
 @include('partials.header')
 
-<body>
-    @yield('content')
-
+<body style="display: flex; flex-direction: column; min-height: 100vh;">
+    <main style="flex: 1;">
+        @yield('content')
+    </main>
     @include('partials.footer')
+    <script src="{{ asset('assets/js/script.js') }}"></script>
     @stack('scripts')
 </body>
-
-
+{{-- load js/script.js --}}
 
 </html>
