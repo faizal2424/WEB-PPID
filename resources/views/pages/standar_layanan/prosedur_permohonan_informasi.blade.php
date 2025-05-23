@@ -10,10 +10,15 @@
             <section class="isi-section">
                 <h2>Prosedur Permohonan Informasi</h2>
                 <?php
-                $gambar = 'img/standar-layanan/prosedur-permohonan-informasi.png';
+                    $gambar = 'img/standar-layanan/prosedur-permohonan-informasi.png';
                 ?>
-                <img src="{{ asset($gambar) }}" alt="Prosedur Permohonan Informasi" width="80%" height="auto"
-                    class="img-fluid">
+                <img 
+                    src="{{ asset($gambar) }}"
+                    alt="Prosedur Permohonan Informasi"
+                    width="80%" 
+                    height="auto"
+                    class="img-fluid"
+                >
             </section>
 
             <!-- Sidebar Berita -->

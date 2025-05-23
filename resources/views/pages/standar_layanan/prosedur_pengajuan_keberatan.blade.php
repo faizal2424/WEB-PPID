@@ -9,7 +9,16 @@
     <div class="container-section">
         <section class="isi-section">
             <h2>Prosedur Pengajuan Keberatan</h2>
-            <img src="{{ asset($gambar) }}" alt="Prosedur Pengajuan Keberatan">
+            <?php
+                $gambar = 'img/standar-layanan/prosedur-pengajuan-keberatan.png';
+            ?>
+            <img 
+                src="{{ asset($gambar) }}"
+                alt="Prosedur Pengajuan Keberatan"
+                width="80%"
+                height="auto"
+                class="img-fluid"
+            >
         </section>
 
         <!-- Sidebar Berita -->

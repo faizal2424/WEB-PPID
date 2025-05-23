@@ -9,7 +9,16 @@
     <div class="container-section">
         <section class="isi-section">
             <h2>Prosedur Penanganan Sengketa</h2>
-            <img src="{{ asset($gambar) }}" alt="Prosedur Penanganan Sengketa">
+            <?php
+                $gambar = 'img/standar-layanan/.png'; //harus diisi gambar yang sesuai
+            ?>
+            <img 
+                src="{{ asset($gambar) }}" 
+                alt="Prosedur Penanganan Sengketa" 
+                width="80%" 
+                height="auto"
+                class="img-fluid"
+            >
         </section>
 
         <!-- Sidebar Berita -->
