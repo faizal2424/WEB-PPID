@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Str;
 
 class PageController extends Controller
 {
@@ -22,6 +23,78 @@ class PageController extends Controller
 
         abort(404, 'Halaman tidak ditemukan.');
     }
+
+    public function getBerita()
+    {
+        // Ambil token tamu (kalau diperlukan untuk otentikasi)
+        $key = env('TOKEN_SECRET_KEY', 'default_key');
+        $timeSlot = floor(time() / 300);
+        $token = hash_hmac('sha256', $timeSlot, $key);
+
+        // Ambil berita highlight langsung dari API
+        $highlightResponse = Http::withHeaders([
+            'Authorization' => 'Bearer ' . $token,
+        ])->get('http://128.199.68.132:8097/api/berita');
+
+        if (!$highlightResponse->ok()) {
+            return view('errors.berita-error');
+        }
+
+        $highlight = $highlightResponse->ok() ? $highlightResponse->json()['data'][0] ?? null : null;
+
+        // Ambil berita list langsung dari API
+        $beritaListResponse = Http::withHeaders([
+            'Authorization' => 'Bearer ' . $token,
+        ])->get('http://128.199.68.132:8097/api/berita/list');
+
+        $beritaLain = $beritaListResponse->ok() ? $beritaListResponse->json() ?? [] : [];
+
+        // Filter: jangan tampilkan highlight di list berita lain
+        if ($highlight) {
+            $beritaLain = collect($beritaLain)->filter(function ($berita) use ($highlight) {
+                return $berita['id'] !== $highlight['id'];
+            })->values(); // reset index
+        }
+
+        return view('berita.index', compact('highlight', 'beritaLain'));
+    }
+
+
+    public function beritaDetail($slug)
+    {
+        // Ambil token tamu (kalau diperlukan untuk otentikasi)
+        $key = env('TOKEN_SECRET_KEY', 'default_key');
+        $timeSlot = floor(time() / 300);
+        $token = hash_hmac('sha256', $timeSlot, $key);
+
+        // Ambil semua berita langsung dari API (tanpa cache)
+        $response = Http::withHeaders([
+            'Authorization' => 'Bearer ' . $token,
+        ])->get('http://128.199.68.132:8097/api/berita/list');
+
+        if (!$response->ok()) {
+            return view('errors.berita-error');
+        }
+
+        $beritaList = $response->ok() ? $response->json() ?? [] : [];
+
+        // Temukan berita berdasarkan slug judul
+        $berita = collect($beritaList)->first(function ($item) use ($slug) {
+            return Str::slug($item['title']) === $slug;
+        });
+
+        if (!$berita) {
+            abort(404, 'Berita tidak ditemukan.');
+        }
+
+        // Filter beritaList agar tidak menampilkan berita yang sedang dibaca
+        $beritaList = collect($beritaList)->filter(function ($item) use ($berita) {
+            return $item['id'] !== $berita['id'];
+        })->values(); // reset index
+
+        return view('berita.detail', compact('berita', 'beritaList'));
+    }
+
 
     public function getDataOpd(Request $request)
     {

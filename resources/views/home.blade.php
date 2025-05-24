@@ -81,10 +81,11 @@
         <div class="berita-ppid-list">
             <h2>BERITA PPID KABUPATEN SEMARANG</h2>
             <div class="berita-ppid-items">
-                @include('components.berita-slider', ['beritaList' => $beritaPPID])
+                @include('components.berita-slider-ppid', ['beritaPPID' => $beritaPPID])
             </div>
             <div style="text-align: center; margin-top: 10px;">
-                <a href="#" style="font-weight: bold; color:navy; text-decoration: none">( Lihat Semua )</a>
+                <a href="{{ url('/berita') }}" style="font-weight: bold; color:navy; text-decoration: none">( Lihat Semua
+                    )</a>
             </div>
         </div>
 

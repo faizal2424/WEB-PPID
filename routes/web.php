@@ -60,6 +60,7 @@ Route::get('/preview-file/{type}/{uuid}', function ($type,$uuid) {
         'Content-Length' => strlen($fileBinary),
     ]);
 });
+
 // Route untuk API data OPD
 Route::get('/data/opd', [PageController::class, 'getDataOpd'])
     ->middleware(GuestTokenMiddleware::class)
@@ -78,6 +79,11 @@ Route::get('/data/docip', [PageController::class, 'getDataDocip'])
 ->name('docip.data');
 // Route untuk Beranda (gunakan controller agar lebih fleksibel)
 Route::get('/', [HomeController::class, 'index'])->name('home');
+
+// Route spesifik untuk halaman berita
+Route::get('/berita', [PageController::class, 'getBerita'])->name('berita.index');
+Route::get('/berita/{slug}', [PageController::class, 'beritaDetail'])->name('berita.show');
+
 // Route dinamis untuk semua halaman
 Route::get('/{slug?}', [PageController::class, 'show'])->where('slug', '.*');
 
