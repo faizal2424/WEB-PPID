@@ -1,18 +1,20 @@
 @extends('layouts.app')
-
+<?php
+// echo '<pre>';
+// print_r($data_slider);
+// echo '</pre>';
+// exit();
+?>
 @section('content')
     <section class="hero" role="region" aria-label="Informasi utama">
         <div class="slider">
             <div class="slides">
-                <div class="slide">
-                    <img src="{{ asset('img/slider/slider1.png') }}" alt="Slider 1">
-                </div>
-                <div class="slide">
-                    <img src="{{ asset('img/slider/slider2.png') }}" alt="Slider 2">
-                </div>
-                <div class="slide">
-                    <img src="{{ asset('img/slider/slider3.png') }}" alt="Slider 3">
-                </div>
+                {{-- slider dapat endpoint dari api dengan $data_slider --}}
+                @foreach ($data_slider['data'] as $slider)
+                    <div class="slide">
+                        <img src="<?= $slider['image_source'] ?>" alt="{{ $slider['title'] }}">
+                    </div>
+                @endforeach
             </div>
             <div class="slider-dots"></div>
         </div>
