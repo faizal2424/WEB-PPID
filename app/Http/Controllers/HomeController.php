@@ -8,9 +8,8 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $key = env('TOKEN_SECRET_KEY', 'default_key');
-        $timeSlot = floor(time() / 300);
-        $token = hash_hmac('sha256', $timeSlot, $key);
+        $token = Http::get('http://128.199.68.132:8097/api/token')->json()['token'];
+
         // Endpoint berita Pemkab Semarang dengan autentikasi
         $response = Http::withHeaders([
             'Authorization' => 'Basic QEFkbWluITAzbmdhcmFuOkBTM200cjRuZ2s0YiE=',

@@ -77,8 +77,30 @@
                 </ul>
             </li>
 
-            <li><a href="{{ url('/berita') }}">Berita</a></li>
-            <li><a href="{{ url('/laporan') }}">Laporan</a></li>
+            {{-- <li><a href="{{ url('/berita') }}">Berita</a></li> --}}
+            <li>
+                <a href="#" class="has-submenu">Laporan</a>
+                <ul>
+                    <li>
+                        <a href="#">Pemerintah Kabupaten Semarang</a>
+                        <ul>
+                            <li><a href="{{ url('/lhkpn') }}">LHKPN</a></li>
+                            <li><a href="{{ url('/ilppd') }}">ILPPD</a></li>
+                            <li><a href="{{ url('/lkpj-bupati') }}">LKPJ Bupati</a></li>
+                            <li><a href="{{ url('/lkpj-wakil-bupati') }}">LKPJ Wakil Bupati</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#">PPID</a>
+                        <ul>
+                            <li><a href="{{ url('/statistik-layanan-informasi-publik') }}">Statistik Layanan Informasi
+                                    Publik</a></li>
+                            <li><a href="{{ url('/laporan-ppid') }}">Laporan PPID</a></li>
+                            <li><a href="{{ url('/survey-layanan-ppid') }}">Survey Layanan PPID</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
             <li><a href="{{ url('/kontak') }}">Kontak</a></li>
         </ul>
 
