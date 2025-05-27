@@ -34,5 +34,6 @@
         @endforeach
     </div>
 
+
     <div class="swiper-pagination mt-2"></div>
 </div>

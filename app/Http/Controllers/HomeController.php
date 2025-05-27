@@ -47,3 +47,5 @@ class HomeController extends Controller
         return view('home', compact('beritaPemkab', 'beritaPPID', 'data_slider'));
     }
 }
+
+
