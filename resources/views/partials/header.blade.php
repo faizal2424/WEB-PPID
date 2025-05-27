@@ -85,10 +85,11 @@
                     <li>
                         <a href="#">Pemerintah Kabupaten Semarang</a>
                         <ul>
-                            <li><a href="{{ url('/lhkpn') }}">LHKPN</a></li>
+                            <li><a href="{{ url('/laporan/laporan_pemkab') }}">Laporan Pemkab</a></li>
+                            {{-- <li><a href="{{ url('/lhkpn') }}">LHKPN</a></li>
                             <li><a href="{{ url('/ilppd') }}">ILPPD</a></li>
                             <li><a href="{{ url('/lkpj-bupati') }}">LKPJ Bupati</a></li>
-                            <li><a href="{{ url('/lkpj-wakil-bupati') }}">LKPJ Wakil Bupati</a></li>
+                            <li><a href="{{ url('/lkpj-wakil-bupati') }}">LKPJ Wakil Bupati</a></li> --}}
                         </ul>
                     </li>
                     <li>
