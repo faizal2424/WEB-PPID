@@ -11,9 +11,12 @@ class HomeController extends Controller
         $token = Http::get('http://128.199.68.132:8097/api/token')->json()['token'];
 
         // Endpoint berita Pemkab Semarang dengan autentikasi
-        $response = Http::withHeaders([
-            'Authorization' => 'Basic QEFkbWluITAzbmdhcmFuOkBTM200cjRuZ2s0YiE=',
-        ])->get('https://main.semarangkab.go.id/apiserasi/newsposts');
+      $response = Http::withHeaders([
+    'Authorization' => 'Basic QEFkbWluITAzbmdhcmFuOkBTM200cjRuZ2s0YiE=',
+])->withOptions([
+    'verify' => false, // <--- Tambahkan ini
+])->get('https://main.semarangkab.go.id/apiserasi/newsposts');
+
 
 
         // Endpoint PPID tanpa autentikasi

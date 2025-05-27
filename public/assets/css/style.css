@@ -6,7 +6,7 @@
 }
 
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: "Inter", sans-serif;
     line-height: 1.6;
     color: #333;
     background-color: #fff;
@@ -14,7 +14,7 @@ body {
 
 /* Container responsif utama */
 .main-container {
-    font-family: 'Inter', sans-serif;
+    font-family: "Inter", sans-serif;
     margin: 0 auto;
     padding: 0 20px;
     width: 100%;
@@ -55,7 +55,7 @@ header {
 }
 
 .container {
-    font-family: 'Inter', sans-serif;
+    font-family: "Inter", sans-serif;
     max-width: 100%;
     margin: 0 3% 0 3%;
     padding: 20px;
@@ -87,8 +87,6 @@ header {
         max-width: 80%; /* Supaya tidak terlalu besar di layar kecil */
         height: 60px;
     }
-
-
 }
 nav {
     background-color: #800000; /* maroon */
@@ -100,7 +98,6 @@ nav {
     nav {
         padding: 0; /* Hilangkan padding saat layar kecil */
     }
-
 }
 
 .has-submenu::after {
@@ -220,7 +217,7 @@ nav ul li ul li ul {
     max-width: 100%;
     margin: 0 auto;
     padding: 20px 20px 40px;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     color: #333;
     box-sizing: border-box;
 }
@@ -270,32 +267,35 @@ nav ul li ul li ul {
 }
 
 .isi-section img {
-  max-width: 100%;
-  height: auto;
-  display: block;
-  margin: 30px auto;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 30px auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .isi-section p,
 .isi-section ol {
-  font-size: 16px;
-  line-height: 1.7;
-  color: #333;
-  text-align: justify;
-  margin-top: 16px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #333;
+    text-align: justify;
+    margin-top: 16px;
 }
 
 .isi-section ol {
-  padding-left: 20px;
+    padding-left: 20px;
 }
 
 .isi-section li {
-  margin-bottom: 12px;
+    margin-bottom: 12px;
 }
 
-.riwayat-hidup, .riwayat-pendidikan, .riwayat-kerja, .riwayat-organisasi {
+.riwayat-hidup,
+.riwayat-pendidikan,
+.riwayat-kerja,
+.riwayat-organisasi {
     margin-bottom: 35px;
 }
 
@@ -326,7 +326,6 @@ table thead tr {
     background-color: #800000; /* header tabel warna merah tua */
     color: #fdf1f1;
 }
-
 
 table td {
     padding: 10px 12px;
@@ -374,39 +373,37 @@ table tbody tr:nth-child(even) {
 
 /* Sidebar Kanan */
 .sidebar-kanan {
-  /* flex: 1; */
-  background: #fff;
-  /* padding: 24px; */
-  /* border-radius: 12px; */
-  /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); */
-  height: fit-content;
-      max-width: 32%;
+    /* flex: 1; */
+    background: #fff;
+    /* padding: 24px; */
+    /* border-radius: 12px; */
+    /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); */
+    height: fit-content;
+    max-width: 32%;
 }
 
 /* Responsif Mobile */
 @media (max-width: 768px) {
-  .container-visi-misi {
-    flex-direction: column;
-  }
+    .container-visi-misi {
+        flex-direction: column;
+    }
 
-  .visi-misi,
-  .sidebar-kanan {
-    width: 100%;
-    margin-bottom: 20px;
-  }
+    .visi-misi,
+    .sidebar-kanan {
+        width: 100%;
+        margin-bottom: 20px;
+    }
 
-  .judul-visi-misi h1 {
-    font-size: 2rem;
-  }
+    .judul-visi-misi h1 {
+        font-size: 2rem;
+    }
 }
-
 
 .language-toggle {
     display: flex;
     padding: 10px;
     gap: 10px;
 }
-
 
 .language-toggle button {
     background: none;
@@ -465,7 +462,6 @@ table tbody tr:nth-child(even) {
     display: block; /* Ensure images are block elements */
 }
 
-
 .slider-content {
     position: absolute;
     top: 50%;
@@ -516,7 +512,8 @@ table tbody tr:nth-child(even) {
     transition: background-color 0.3s;
 }
 
-.slider-content .forms a:hover, .slider-content .forms a:focus {
+.slider-content .forms a:hover,
+.slider-content .forms a:focus {
     background-color: #940303;
 }
 
@@ -540,7 +537,6 @@ table tbody tr:nth-child(even) {
 .dot.active {
     background-color: #fff;
 }
-
 
 /* Services Section */
 .layanan {
@@ -571,7 +567,8 @@ table tbody tr:nth-child(even) {
     text-decoration: none;
     color: #fff;
     box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease,
+        background-color 0.2s ease;
 }
 
 .layanan-item img {
@@ -609,7 +606,7 @@ table tbody tr:nth-child(even) {
 
 /* Footer */
 footer {
-    background-color: #4A0000; /* Maroon gelap */
+    background-color: #4a0000; /* Maroon gelap */
     color: #f3dfdf;
     padding: 30px 20px;
     text-align: center;
@@ -755,8 +752,8 @@ footer {
 /* Accessibility Widget */
 #speech-widget {
     position: fixed;
-    bottom: 20px;
-    right: 20px;
+    bottom: 0px;
+    left: 0px;
     z-index: 1000;
 }
 
@@ -789,7 +786,8 @@ footer {
     cursor: pointer;
 }
 
-#speech-controls button:hover, #speech-controls button:focus {
+#speech-controls button:hover,
+#speech-controls button:focus {
     background-color: #ddd;
 }
 
@@ -846,7 +844,8 @@ body.high-contrast header {
 }
 
 body.high-contrast .hero {
-    background: linear-gradient(rgba(64, 0, 0, 0.7), rgba(64, 0, 0, 0.7)), url('https://via.placeholder.com/1200x400?text=Semarang+Skyline');
+    background: linear-gradient(rgba(64, 0, 0, 0.7), rgba(64, 0, 0, 0.7)),
+        url("https://via.placeholder.com/1200x400?text=Semarang+Skyline");
 }
 
 body.high-contrast .hero .forms a {
@@ -862,11 +861,14 @@ body.high-contrast footer {
     background-color: #300000;
 }
 
-body.high-contrast .footer-info h3, body.high-contrast .footer-social h4 {
+body.high-contrast .footer-info h3,
+body.high-contrast .footer-social h4 {
     color: #fff;
 }
 
-body.high-contrast .footer-info p, body.high-contrast .footer-visitors p, body.high-contrast .footer-copyright {
+body.high-contrast .footer-info p,
+body.high-contrast .footer-visitors p,
+body.high-contrast .footer-copyright {
     color: #fff;
 }
 
@@ -999,12 +1001,14 @@ body.high-contrast .footer-social img {
     gap: 40px;
 }
 
-.region-list, .gallery-list {
+.region-list,
+.gallery-list {
     flex: 1 1 45%;
     max-width: 600px;
 }
 
-.region-list h2, .gallery-list h2 {
+.region-list h2,
+.gallery-list h2 {
     text-align: center;
     font-size: 1.5rem;
     margin-bottom: 20px;
@@ -1012,19 +1016,22 @@ body.high-contrast .footer-social img {
     padding-bottom: 10px;
 }
 
-.region-items, .gallery-items {
+.region-items,
+.gallery-items {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 20px;
 }
 
-.region-item, .gallery-item {
+.region-item,
+.gallery-item {
     text-align: center;
     flex: 1 1 100px;
 }
 
-.region-item img, .gallery-item img {
+.region-item img,
+.gallery-item img {
     width: 110px;
     height: 110px;
     object-fit: cover;
@@ -1056,7 +1063,6 @@ body.high-contrast .footer-social img {
     background-color: #fff;
     padding: 5px;
 }
-
 
 .gallery-item p {
     margin-top: 10px;
@@ -1120,7 +1126,6 @@ body.high-contrast .footer-social img {
     transform: scale(1.05);
 }
 
-
 /* berita */
 
 .berita {
@@ -1133,12 +1138,14 @@ body.high-contrast .footer-social img {
     gap: 40px;
 }
 
-.berita-kab-list, .berita-ppid-list {
+.berita-kab-list,
+.berita-ppid-list {
     flex: 1 1 45%;
     max-width: 600px;
 }
 
-.berita-kab-list h2, .berita-ppid-list h2 {
+.berita-kab-list h2,
+.berita-ppid-list h2 {
     text-align: center;
     font-size: 1.5rem;
     margin-bottom: 20px;
@@ -1146,19 +1153,22 @@ body.high-contrast .footer-social img {
     padding-bottom: 10px;
 }
 
-.berita-kab-items, .berita-ppid-items {
+.berita-kab-items,
+.berita-ppid-items {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 20px;
 }
 
-.berita-kab-item, .berita-ppid-item {
+.berita-kab-item,
+.berita-ppid-item {
     text-align: center;
     flex: 1 1 100px;
 }
 
-.berita-kab-item img, .berita-ppid-item img {
+.berita-kab-item img,
+.berita-ppid-item img {
     width: 75%;
     height: 100px;
     object-fit: cover;
@@ -1176,8 +1186,8 @@ body.high-contrast .footer-social img {
     padding: 5px;
 }
 
-
-.berita-kab-item p, .berita-ppid-item p {
+.berita-kab-item p,
+.berita-ppid-item p {
     margin-top: 10px;
     font-size: 0.9rem;
     font-weight: bold;
@@ -1186,12 +1196,12 @@ body.high-contrast .footer-social img {
 .wa-float {
     position: fixed;
     bottom: 20px;
-    left: 20px;
+    right: 20px;
     z-index: 999;
-    background-color: #25D366;
+    background-color: #25d366;
     padding: 10px;
     border-radius: 50%;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
     transition: transform 0.3s ease;
     display: flex;
     align-items: center;
@@ -1208,7 +1218,6 @@ body.high-contrast .footer-social img {
     /* filter: invert(1); */
 }
 
-
 .floating-translate {
     position: fixed;
     bottom: 20px;
@@ -1217,7 +1226,7 @@ body.high-contrast .footer-social img {
     background-color: white;
     border-radius: 8px;
     padding: 5px 10px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
 
 .dataTables_wrapper .dataTables_length,
@@ -1320,7 +1329,8 @@ table.dataTable {
     color: #333;
 }
 
-.info-text p, .info-text ol {
+.info-text p,
+.info-text ol {
     font-size: 1rem;
     color: #444;
     margin-bottom: 10px;
