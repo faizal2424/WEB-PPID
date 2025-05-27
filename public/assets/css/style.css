@@ -559,7 +559,7 @@ table tbody tr:nth-child(even) {
 }
 
 .layanan-item {
-    width: 200px;
+    width: 160px;
     background-color: #800000;
     border-radius: 8px;
     padding: 20px;
@@ -1193,7 +1193,6 @@ body.high-contrast .footer-social img {
     font-weight: bold;
 }
 
-
 .wa-float {
     position: fixed;
     bottom: 20px;
@@ -1339,4 +1338,9 @@ table.dataTable {
 
 .info-text ol {
     padding-left: 20px;
+}
+.container-ppid .card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
 }
