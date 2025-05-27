@@ -8,7 +8,7 @@
                     style="display: flex; gap: 16px; box-shadow: 0 0 10px #ccc; border-radius: 10px; padding: 16px; background-color: white;
     margin-bottom: 2%;">
                     <img src="{{ $berita['featured_image'] ?? '' }}" alt="{{ $berita['title'] }}"
-                        style="width: 150px; border-radius: 7px;  "
+                        style="width: 150px; border-radius: 7px;  max-height: 100px;"
                         onerror="this.onerror=null;this.src='{{ asset('img/no-photo.png') }}';">
 
                     <div style="flex: 1;">
