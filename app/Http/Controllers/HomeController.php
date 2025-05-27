@@ -34,7 +34,10 @@ class HomeController extends Controller
         $data = $response->json();
         $data_ppid = $responsePPID->json();
         $data_slider = $responseSlider->json();
-
+        // Sort data berdasarkan kolom 'modified' (descending)
+        usort($data_ppid, function ($a, $b) {
+            return strtotime($b['modified'] ?? '1970-01-01') <=> strtotime($a['modified'] ?? '1970-01-01');
+        });
        // Bagi 3  pertama untuk Pemkab dan 3 selanjutnya untuk PPID (dummy logic)
         $beritaPemkab = array_slice($data, 1, 3);
         $beritaPPID = array_slice($data_ppid, 0, 3);

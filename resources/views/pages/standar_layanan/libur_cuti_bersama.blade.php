@@ -10,21 +10,16 @@
             <section class="isi-section">
                 <h2>Hari Libur dan Cuti Bersama</h2>
                 <?php
-                    $gambar = 'img/standar-layanan/.png'; //harus diisi gambar yang sesuai
+                $gambar = 'img/standar-layanan/.png'; //harus diisi gambar yang sesuai
                 ?>
-                <img 
-                    src="{{ asset($gambar) }}"
-                    alt="Hari Libur dan Cuti Bersama"
-                    width="80%" 
-                    height="auto"
-                    class="img-fluid"
-                >
+                <img src="{{ asset($gambar) }}" alt="Hari Libur dan Cuti Bersama" width="80%" height="auto"
+                    class="img-fluid">
             </section>
 
             <!-- Sidebar Berita -->
             <aside class="sidebar-kanan">
                 <h2>Berita</h2>
-                @include('partials.sidebar')
+                @include('components.berita-slider-ppid', ['beritaPPID' => $beritaPPID])
             </aside>
         </div>
     </main>

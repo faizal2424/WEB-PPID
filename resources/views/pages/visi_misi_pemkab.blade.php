@@ -34,7 +34,7 @@
             <!-- Sidebar Berita -->
             <aside class="sidebar-kanan">
                 <h2>Berita</h2>
-                @include('partials.sidebar')
+                @include('components.berita-slider-ppid', ['beritaPPID' => $beritaPPID])
             </aside>
         </div>
     </main>

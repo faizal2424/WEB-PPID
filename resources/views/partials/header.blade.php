@@ -21,6 +21,7 @@
                                 <ul>
                                     <li><a href="{{ url('/bupati-pemkab') }}">Bupati</a></li>
                                     <li><a href="{{ url('/wakil-bupati-pemkab') }}">Wakil Bupati</a></li>
+                                    <li><a href="{{ url('/sekda-pemkab') }}">Sekretaris Daerah</a></li>
                                 </ul>
                             </li>
                             <li><a href="{{ url('/daftar-opd-pemkab') }}">Daftar OPD</a></li>
@@ -72,12 +73,12 @@
                     <li><a href="{{ url('/standar-layanan/maklumat-pelayanan-informasi') }}">Maklumat Pelayanan
                             Informasi Publik</a>
                     </li>
-                    <li><a href="{{ url('/standar-layanan/libur-cuti-bersama') }}">Libur Nasional dan Cuti Bersama</a>
-                    </li>
+                    {{-- <li><a href="{{ url('/standar-layanan/libur-cuti-bersama') }}">Libur Nasional dan Cuti Bersama</a>
+                    </li> --}}
                 </ul>
             </li>
 
-            {{-- <li><a href="{{ url('/berita') }}">Berita</a></li> --}}
+            <li><a href="{{ url('/berita') }}">Berita</a></li>
             <li>
                 <a href="#" class="has-submenu">Laporan</a>
                 <ul>
@@ -93,10 +94,11 @@
                     <li>
                         <a href="#">PPID</a>
                         <ul>
-                            <li><a href="{{ url('/statistik-layanan-informasi-publik') }}">Statistik Layanan Informasi
+                            <li><a href="{{ url('/laporan/statistik-layanan-informasi-publik') }}">Statistik Layanan
+                                    Informasi
                                     Publik</a></li>
-                            <li><a href="{{ url('/laporan-ppid') }}">Laporan PPID</a></li>
-                            <li><a href="{{ url('/survey-layanan-ppid') }}">Survey Layanan PPID</a></li>
+                            <li><a href="{{ url('/laporan/laporan-ppid') }}">Laporan PPID</a></li>
+                            <li><a href="{{ url('/laporan/survey-layanan-ppid') }}">Survey Layanan PPID</a></li>
                         </ul>
                     </li>
                 </ul>

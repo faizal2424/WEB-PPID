@@ -10,7 +10,7 @@
     </div>
     <div class="footer-content">
         <div class="footer-info" style="text-align: left;">
-            <h3>PPID Pemkab Semarang</h3>
+            <h3>PPID Kabupaten Semarang</h3>
             <p>Jl. Diponegoro No. 14, Gedung D, Ungaran, Kab.Semarang </p>
             <p>Telp: (024) 123 4567 / Fax: (024) 123 4568</p>
             <p>Email: ppid@semarangkab.go.id</p>

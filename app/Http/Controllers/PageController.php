@@ -12,16 +12,77 @@ class PageController extends Controller
 {
     public function show($slug = 'home')
     {
-        $view = str_replace('-', '_', $slug);
+        // Ambil token tamu (jika diperlukan untuk otentikasi)
+        $key = env('TOKEN_SECRET_KEY', 'default_key');
+        $timeSlot = floor(time() / 300); // per 5 menit
+        $token = hash_hmac('sha256', $timeSlot, $key);
 
-        // Cek jika subfolder
+        // Ambil data berita list dari API eksternal
+        $beritaListResponse = Http::withHeaders([
+            'Authorization' => 'Bearer ' . $token,
+        ])->get('http://128.199.68.132:8097/api/berita/list');
+
+        // Jika sukses ambil datanya, jika gagal set kosong
+        $beritaPPID = $beritaListResponse->ok() ? ($beritaListResponse->json() ?? []) : [];
+        // Sort data berdasarkan kolom 'modified' (descending)
+        usort($beritaPPID, function ($a, $b) {
+            return strtotime($b['modified'] ?? '1970-01-01') <=> strtotime($a['modified'] ?? '1970-01-01');
+        });
+        // Ubah slug menjadi format path view
+        $view = str_replace('-', '_', $slug);
         $viewPath = 'pages.' . str_replace('/', '.', $view);
 
+        $statuses = $this->getStatuses();
+        // Jika view tersedia, kirimkan juga data berita ke view
         if (view()->exists($viewPath)) {
-            return view($viewPath);
+            return view($viewPath, [
+                'beritaPPID' => $beritaPPID,
+                'statuses' => $statuses,
+            ]);
         }
 
+        // Jika view tidak ditemukan
         abort(404, 'Halaman tidak ditemukan.');
+    }
+
+    private function getStatuses()
+    {
+         $websites = [
+            'https://laporanwarga.semarangkab.go.id/' => 'Laporan Warga',
+            'https://jdih.semarangkab.go.id/' => 'JDIH',
+            'https://ambarawa.semarangkab.go.id/' => 'Kecamatan Ambarawa',
+            'https://ambarawa.semarangkab.go.id/' => 'Kecamatan asdf',
+            'https://ambarawa.semasdfarangkab.go.id/' => 'Kecamatan asdfasdfa',
+            'https://ambarawa.semarkajdfangkab.go.id/' => 'Kecamatan Ambasdfasfasdfarawa',
+            'https://ambarawa.semarangasdfkab.go.id/' => 'Kecamatan Ambaasdarawa',
+            'https://ambarawa.semaranasdfgkab.go.id/' => 'Kecamatan Ambaasdfwrawa',
+            'https://ambarawa.semaranksjkgkab.go.id/' => 'Kecamatan Ambabvzzxrawa',
+            'https://ambarawa.semarangjajakakkab.go.id/' => 'Kecamatan Ambaradfawa',
+            'https://ambarawa.semarangaksjdfkasfdkab.go.id/' => 'Kecamatan Ambarzxcvzawa',
+            'https://ambarawa.semaranaskdjfkasjdfkgkab.go.id/' => 'Kecamatan Ambaraks8uyawa',
+        ];
+
+
+        $urls = array_keys($websites);
+
+        // Gunakan Http::pool() untuk concurrency
+        $responses = Http::pool(fn ($pool) => array_map(
+            fn ($url) => $pool->as($url)->timeout(5)->get($url),
+            $urls
+        ));
+
+        $statuses = [];
+
+        foreach ($websites as $url => $name) {
+            $response = $responses[$url] ?? null;
+
+            $statuses[] = [
+                'name' => $name,
+                'url' => $url,
+                'status' => $response instanceof \Illuminate\Http\Client\Response && $response->successful() ? 'up' : 'down',
+            ];
+        }
+        return $statuses;
     }
 
     public function getBerita()
