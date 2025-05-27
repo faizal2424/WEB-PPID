@@ -11,8 +11,11 @@
                 <h2>Prosedur Penyelesaian Sengketa</h2>
                 <?php
                 $gambar = 'img/standar-layanan/ALUR_permohonan_penyelesaian_sengketa_informasi.png'; //harus diisi gambar yang sesuai
+                $gambar2 = 'img/standar-layanan/alur_ajudikasi__penyelesaian_sengketa.PNG'; //harus diisi gambar yang sesuai
                 ?>
                 <img src="{{ asset($gambar) }}" alt="Prosedur Penyelesaian Sengketa" width="80%" height="auto"
+                    class="img-fluid">
+                <img src="{{ asset($gambar2) }}" alt="Prosedur Penyelesaian Sengketa" width="80%" height="auto"
                     class="img-fluid">
             </section>
 
