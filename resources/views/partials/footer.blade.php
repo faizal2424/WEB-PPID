@@ -62,8 +62,8 @@
     <img src="https://img.icons8.com/ios-filled/50/ffffff/whatsapp.png" alt="WhatsApp">
 </a>
 <script>
-    $(document).ready(function () {
-        $('.datatable, #myTable').DataTable({
+    $(document).ready(function() {
+        $('.datatable-profil').DataTable({
             responsive: true,
             paging: true,
             searching: true,

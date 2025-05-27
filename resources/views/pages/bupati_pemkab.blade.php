@@ -23,7 +23,7 @@
 
                 <div class="riwayat-pendidikan">
                     <h3>Riwayat Pendidikan</h3>
-                    <table class="datatable">
+                    <table class="datatable-profil">
                         <thead>
                             <tr>
                                 <th>No</th>
@@ -69,7 +69,7 @@
 
                 <div class="riwayat-kerja">
                     <h3>Pengalaman Kerja</h3>
-                    <table class="datatable">
+                    <table class="datatable-profil">
                         <thead>
                             <tr>
                                 <th>No</th>
@@ -115,7 +115,7 @@
 
                 <div class="riwayat-organisasi">
                     <h3>Pengalaman Organisasi</h3>
-                    <table class="datatable">
+                    <table class="datatable-profil">
                         <thead>
                             <tr>
                                 <th>No</th>
