@@ -12,6 +12,7 @@ class PageController extends Controller
 {
     public function show($slug = 'home')
     {
+        $baseUrl = env('API_BASE_URL');
         // Ambil token tamu (jika diperlukan untuk otentikasi)
         $key = env('TOKEN_SECRET_KEY', 'default_key');
         $timeSlot = floor(time() / 300); // per 5 menit
@@ -20,7 +21,7 @@ class PageController extends Controller
         // Ambil data berita list dari API eksternal
         $beritaListResponse = Http::withHeaders([
             'Authorization' => 'Bearer ' . $token,
-        ])->get('http://128.199.68.132:8097/api/berita/list');
+        ])->get("$baseUrl/api/berita/list");
 
         // Jika sukses ambil datanya, jika gagal set kosong
         $beritaPPID = $beritaListResponse->ok() ? ($beritaListResponse->json() ?? []) : [];
@@ -32,12 +33,12 @@ class PageController extends Controller
         $view = str_replace('-', '_', $slug);
         $viewPath = 'pages.' . str_replace('/', '.', $view);
 
-        $statuses = $this->getStatuses();
+        // $statuses = $this->getStatuses();
         // Jika view tersedia, kirimkan juga data berita ke view
         if (view()->exists($viewPath)) {
             return view($viewPath, [
                 'beritaPPID' => $beritaPPID,
-                'statuses' => $statuses,
+                // 'statuses' => $statuses,
             ]);
         }
 
@@ -87,6 +88,7 @@ class PageController extends Controller
 
     public function getBerita()
     {
+        $baseUrl = env('API_BASE_URL');
         // Ambil token tamu (kalau diperlukan untuk otentikasi)
         $key = env('TOKEN_SECRET_KEY', 'default_key');
         $timeSlot = floor(time() / 300);
@@ -95,7 +97,7 @@ class PageController extends Controller
         // Ambil berita highlight langsung dari API
         $highlightResponse = Http::withHeaders([
             'Authorization' => 'Bearer ' . $token,
-        ])->get('http://128.199.68.132:8097/api/berita');
+        ])->get("$baseUrl/api/berita");
 
         if (!$highlightResponse->ok()) {
             return view('errors.berita-error');
@@ -106,7 +108,7 @@ class PageController extends Controller
         // Ambil berita list langsung dari API
         $beritaListResponse = Http::withHeaders([
             'Authorization' => 'Bearer ' . $token,
-        ])->get('http://128.199.68.132:8097/api/berita/list');
+        ])->get("$baseUrl/api/berita/list");
 
         $beritaLain = $beritaListResponse->ok() ? $beritaListResponse->json() ?? [] : [];
 
@@ -123,6 +125,7 @@ class PageController extends Controller
 
     public function beritaDetail($slug)
     {
+        $baseUrl = env('API_BASE_URL');
         // Ambil token tamu (kalau diperlukan untuk otentikasi)
         $key = env('TOKEN_SECRET_KEY', 'default_key');
         $timeSlot = floor(time() / 300);
@@ -131,7 +134,7 @@ class PageController extends Controller
         // Ambil semua berita langsung dari API (tanpa cache)
         $response = Http::withHeaders([
             'Authorization' => 'Bearer ' . $token,
-        ])->get('http://128.199.68.132:8097/api/berita/list');
+        ])->get("$baseUrl/api/berita/list");
 
         if (!$response->ok()) {
             return view('errors.berita-error');
@@ -159,6 +162,7 @@ class PageController extends Controller
 
     public function getDataOpd(Request $request)
     {
+        $baseUrl = env('API_BASE_URL');
         // Caching respon 5 menit
         $cacheKey = 'opd_api_cache_' . md5(json_encode($request->all()));
         $cached = Cache::get($cacheKey);
@@ -166,7 +170,7 @@ class PageController extends Controller
             return $cached;
         }
 
-        $response = Http::get('http://128.199.68.132:8097/api/opd');
+        $response = Http::get("$baseUrl/api/opd");
 
         if (!$response->ok()) {
             return response()->json(['data' => [], 'error' => 'Gagal mengambil data'], 500);
@@ -218,6 +222,7 @@ class PageController extends Controller
 
     public function getDataDIPinstansi(Request $request)
     {
+        $baseUrl = env('API_BASE_URL');
         // Caching respon 5 menit
         $cacheKey = 'dip_instansi_api_cache_' . md5(json_encode($request->all()));
         $cached = Cache::get($cacheKey);
@@ -225,7 +230,7 @@ class PageController extends Controller
             return $cached;
         }
 
-        $response = Http::get('http://128.199.68.132:8097/api/daftar-informasi-publik-instansi');
+        $response = Http::get("$baseUrl/api/daftar-informasi-publik-instansi");
 
         if (!$response->ok()) {
             return response()->json(['data' => [], 'error' => 'Gagal mengambil data'], 500);
@@ -283,6 +288,7 @@ class PageController extends Controller
 
     public function getDataDIPopd(Request $request)
     {
+        $baseUrl = env('API_BASE_URL');
         // Caching respon 5 menit
         $cacheKey = 'dip_opd_api_cache_' . md5(json_encode($request->all()));
         $cached = Cache::get($cacheKey);
@@ -290,7 +296,7 @@ class PageController extends Controller
             return $cached;
         }
 
-        $response = Http::get('http://128.199.68.132:8097/api/daftar-informasi-publik-opd');
+        $response = Http::get("$baseUrl/api/daftar-informasi-publik-opd");
 
         if (!$response->ok()) {
             return response()->json(['data' => [], 'error' => 'Gagal mengambil data'], 500);
@@ -344,6 +350,7 @@ class PageController extends Controller
 
      public function getDataDocip(Request $request)
     {
+        $baseUrl = env('API_BASE_URL');
         // Caching respon 5 menit
         $cacheKey = 'docip_api_cache_' . md5(json_encode($request->all()));
         $cached = Cache::get($cacheKey);
@@ -351,7 +358,7 @@ class PageController extends Controller
             return $cached;
         }
 
-        $response = Http::get('http://128.199.68.132:8097/api/dokumen-informasi-publik');
+        $response = Http::get("$baseUrl/api/dokumen-informasi-publik");
 
         if (!$response->ok()) {
             return response()->json(['data' => [], 'error' => 'Gagal mengambil data'], 500);

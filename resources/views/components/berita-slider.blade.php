@@ -12,21 +12,22 @@
                         onerror="this.onerror=null;this.src='{{ asset('img/no-photo.png') }}';">
 
                     <div style="flex: 1;">
-                        <div style="font-size: 14px; color: #666;">
+                        <div style="font-size: 12px; color: #666;">
                             {{ \Carbon\Carbon::parse($berita['modified'])->locale('id')->translatedFormat('l, d M Y H:i') }}
                             |
                             {{ $berita['author'] }}
                         </div>
-                        <h4 style="margin-top: 5px;">
-                            <a href="{{ $berita['link'] }}" style="color: #003366; font-weight: bold;">
+                        <h4 style="margin-top: 5px; font-size: 16px; font-weight: bold;">
+                            <a href="{{ $berita['link'] }}"
+                                style="color: #003366; font-weight: bold; text-decoration: none !important;">
                                 {{ $berita['title'] }}
                             </a>
                         </h4>
                         <p style="font-size: 14px; color: #444;">
-                            {{ Str::limit(strip_tags($berita['excerpt']), 180) }}
+                            {{ Str::limit(strip_tags($berita['excerpt']), 250) }}
                         </p>
-                        <a href="{{ $berita['link'] }}" target="_blank"
-                            style="color: blue; font-weight: bold; font-size: 14px;">Selengkapnya</a>
+                        {{-- <a href="{{ $berita['link'] }}" target="_blank"
+                            style="color: blue; font-weight: bold; font-size: 14px;">Selengkapnya</a> --}}
                     </div>
                 </div>
             </div>
