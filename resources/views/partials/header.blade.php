@@ -1,7 +1,10 @@
 <header role="banner">
     <div class="logo">
-        <img src="{{ asset('img/ppid_semarang.png') }}" alt="Logo PPID Kabupaten Semarang">
+        <a href="{{ url('/') }}">
+            <img src="{{ asset('img/ppid_semarang.png') }}" alt="Logo PPID Kabupaten Semarang">
+        </a>
     </div>
+
     <nav role="navigation" aria-label="Navigasi utama">
         <button id="menu-toggle" aria-label="Toggle Menu">☰</button>
         <ul id="main-menu">

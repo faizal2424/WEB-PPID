@@ -1,13 +1,6 @@
 <?php
 
 use App\Http\Controllers\HomeController;
-use App\Http\Controllers\StandarLayanan\KanalLayananInformasiController;
-use App\Http\Controllers\StandarLayanan\ProsedurPenangananSengketaController;
-use App\Http\Controllers\StandarLayanan\ProsedurPengajuanKeberatanController;
-use App\Http\Controllers\StandarLayanan\ProsedurPenyelesaianSengketaController;
-use App\Http\Controllers\StandarLayanan\ProsedurPermohonanInformasiController;
-use App\Http\Controllers\StandarLayanan\SopPpidController;
-use App\Http\Controllers\StandarLayanan\WaktuBiayaLayananController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Http;
 use App\Http\Controllers\PageController;
@@ -86,14 +79,3 @@ Route::get('/berita/{slug}', [PageController::class, 'beritaDetail'])->name('ber
 
 // Route dinamis untuk semua halaman
 Route::get('/{slug?}', [PageController::class, 'show'])->where('slug', '.*');
-
-
-
-// // Route untuk Menu Standar Layanan
-// Route::get('/prosedur-permohonan-informasi', [ProsedurPermohonanInformasiController::class, 'index'])->name('prosedur-permohonan-informasi');
-// Route::get('/prosedur-pengajuan-keberatan', [ProsedurPengajuanKeberatanController::class, 'index'])->name('prosedur-pengajuan-keberatan');
-// Route::get('/prosedur-penyelesaian-sengketa', [ProsedurPenyelesaianSengketaController::class, 'index'])->name('prosedur-penyelesaian-sengketa');
-// Route::get('/prosedur-penanganan-sengketa', [ProsedurPenangananSengketaController::class, 'index'])->name('prosedur-penanganan-sengketa');
-// Route::get('/sop-ppid', [SopPpidController::class, 'index'])->name('sop-ppid');
-// Route::get('/kanal-layanan-informasi', [KanalLayananInformasiController::class, 'index'])->name('kanal-layanan-informasi');
-// Route::get('/waktu-biaya-layanan', [WaktuBiayaLayananController::class, 'index'])->name('waktu-biaya-layanan');

@@ -21,6 +21,7 @@ body {
     max-width: 1900px;
 }
 
+
 @media (max-width: 1900px) {
     .main-container {
         max-width: 992px;
@@ -216,8 +217,8 @@ nav ul li ul li ul {
 .container-ppid {
     max-width: 100%;
     margin: 0 auto;
-    padding: 20px 20px 40px;
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    /* padding: 20px 20px 40px; */
+    /* font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;     */
     color: #333;
     box-sizing: border-box;
 }
@@ -234,7 +235,7 @@ nav ul li ul li ul {
 
 /* Grid Konten Utama */
 .container-section {
-    display: flex;
+    /* display: flex; */
     gap: 30px;
     flex-wrap: wrap;
 }
@@ -372,13 +373,13 @@ table tbody tr:nth-child(even) {
 
 /* Sidebar Kanan */
 .sidebar-kanan {
-    /* flex: 1; */
+    flex: 1;
     background: #fff;
-    /* padding: 24px; */
+    padding: 15px;
     /* border-radius: 12px; */
     /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); */
     height: fit-content;
-    max-width: 32%;
+    /* max-width: 32%; */
 }
 
 /* Responsif Mobile */
@@ -1343,3 +1344,11 @@ table.dataTable {
     border-radius: 12px;
     padding: 20px;
 }
+
+
+.isi-section {
+    overflow-x: auto;
+    width: 100%;
+     min-width: 1200px; /* atau sesuai kebutuhan */
+}
+

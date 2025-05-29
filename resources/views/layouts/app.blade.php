@@ -26,7 +26,7 @@
 @include('partials.header')
 
 <body style="display: flex; flex-direction: column; min-height: 100vh;">
-    <main style="flex: 1;">
+    <main style="flex: 1; background-color: #e7e7e7">
         @yield('content')
     </main>
     @include('partials.footer')
