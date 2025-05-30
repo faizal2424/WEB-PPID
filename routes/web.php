@@ -12,6 +12,16 @@ use Illuminate\Support\Facades\Response;
 | Web Routes
 |--------------------------------------------------------------------------
 */
+// routes/web.php
+
+Route::get('/lang/{locale}', function ($locale) {
+    if (in_array($locale, ['en', 'id'])) {
+        session()->put('locale', $locale);
+    }
+    return back();
+});
+
+
 // dengan token tamu
 Route::get('/token', [PageController::class, 'getGuestToken']);
 

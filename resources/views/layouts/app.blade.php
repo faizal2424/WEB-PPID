@@ -21,6 +21,7 @@
         href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.6.0/css/fontawesome.min.css" />
     <!-- Bisa di layouts/app.blade.php -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ asset('assets/js/script.js') }}"></script>
 
 </head>
 @include('partials.header')
@@ -30,7 +31,6 @@
         @yield('content')
     </main>
     @include('partials.footer')
-    <script src="{{ asset('assets/js/script.js') }}"></script>
     @stack('scripts')
 </body>
 {{-- load js/script.js --}}
