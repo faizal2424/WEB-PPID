@@ -21,16 +21,16 @@
         href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.6.0/css/fontawesome.min.css" />
     <!-- Bisa di layouts/app.blade.php -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ asset('assets/js/script.js') }}"></script>
 
 </head>
 @include('partials.header')
 
 <body style="display: flex; flex-direction: column; min-height: 100vh;">
-    <main style="flex: 1;">
+    <main style="flex: 1; background-color: #e7e7e7">
         @yield('content')
     </main>
     @include('partials.footer')
-    <script src="{{ asset('assets/js/script.js') }}"></script>
     @stack('scripts')
 </body>
 {{-- load js/script.js --}}

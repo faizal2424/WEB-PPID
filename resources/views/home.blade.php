@@ -1,10 +1,5 @@
 @extends('layouts.app')
-<?php
-// echo '<pre>';
-// print_r($data_slider);
-// echo '</pre>';
-// exit();
-?>
+
 @section('content')
     <section class="hero" role="region" aria-label="Informasi utama">
         <div class="slider">
@@ -159,8 +154,8 @@
         function showSlide(index) {
             if (index >= totalSlides) slideIndex = 0;
             if (index < 0) slideIndex = totalSlides - 1;
-            const offset = -(slideIndex * (100 / totalSlides)); // Adjust offset based on number of slides
-            slidesContainer.style.transform = `translateX(${offset}%)`;
+                    const offset = -(slideIndex * (100 / totalSlides)); // Adjust offset based on number of slides
+                    slidesContainer.style.transform = `translateX(${offset}%)`;
             const dots = document.querySelectorAll('.dot');
             dots.forEach(dot => dot.classList.remove('active'));
             dots[slideIndex].classList.add('active');
