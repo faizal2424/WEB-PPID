@@ -19,7 +19,7 @@
             <div class="slider-dots"></div>
         </div>
     </section>
-
+    
     <section class="layanan">
         <h2>Layanan PPID Kabupaten Semarang</h2>
         <div class="layanan-items">
@@ -45,7 +45,19 @@
             </a>
         </div>
     </section>
-
+    <section class="permohonan">
+            <h2>Permohonan PPID Kabupaten Semarang</h2>
+            <div class="permohonan-items">
+                <a href="{{ url('/informasi-publik/permohonan-informasi') }}" class="permohonan-item">
+                    <img src="img/website/checklist.png" alt="permohonan-informasi">
+                    <p>Form Permohonan Informasi Publik</p>
+                </a>
+                <a href="{{ url('/informasi-publik/pengajuan-keberatan') }}" class="permohonan-item">
+                    <img src="img/website/search.png" alt="Status Permohonan">
+                    <p>Form Pengajuan Keberatan</p>
+                </a>
+            </div>
+        </section>
     <section class="satu-data">
         <h2>Satu Data Kabupaten Semarang</h2>
         <div class="satu-data-items">
