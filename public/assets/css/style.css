@@ -366,6 +366,11 @@ table tbody tr:nth-child(even) {
     vertical-align: middle;
 }
 
+td.label {
+    font-weight: bold;
+    color: #800000;
+}
+
 /* #dip-kabupaten-table td:nth-child(11) {
     text-align: left !important;
 } */
