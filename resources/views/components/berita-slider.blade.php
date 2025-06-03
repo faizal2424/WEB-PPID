@@ -32,6 +32,11 @@
                 </div>
             </div>
         @endforeach
+        <div style="text-align: center; margin-top: 10px;">
+            <a href="https://main.semarangkab.go.id" target="_blank"
+                style="font-weight: bold; color: #800000; text-decoration: none">
+                ( Lihat Semua )</a>
+        </div>
     </div>
 
 
