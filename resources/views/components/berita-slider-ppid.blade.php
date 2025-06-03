@@ -32,7 +32,7 @@
             </div>
         @endforeach
         <div style="text-align: center; margin-top: 10px;">
-            <a href="https://kominfo.go.id" target="_blank" style="font-weight: bold; color: #800000; text-decoration: none;">
+            <a href="{{ route('berita.index') }}" style="font-weight: bold; color: #800000; text-decoration: none;">
                 ( Lihat Semua )
             </a>
         </div>
