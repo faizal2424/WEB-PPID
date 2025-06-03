@@ -9,16 +9,32 @@
         <div class="container-section">
             <section class="isi-section">
                 <h2>Wakil Bupati</h2>
-                <img src="{{ asset('img/pemkab/wakil-bupati.jpeg') }}" alt="Wakil Bupati Semarang"
-                    style="max-width: 300px; margin-bottom: 20px;">
+                <img src="{{ asset('img/pemkab/wakil-bupati.jpeg') }}" style="max-width: 20%" alt="Wakil Bupati Semarang" class="wabup-img">
 
                 <div class="riwayat-hidup">
                     <h3>Riwayat Hidup</h3>
-                    <p><strong>Nama: </strong>Dra. Hj. Nur Arifah</p>
-                    <p><strong>Lahir: </strong>Kabupaten Semarang, 12 Maret 1975</p>
-                    <p><strong>Agama: </strong>Islam</p>
-                    <p><strong>Suami: </strong>H. Ahmad Syafi’i</p>
-                    <p><strong>Alamat: </strong>Desa Rembes, Kecamatan Bringin, Kabupaten Semarang</p>
+                    <table>
+                        <tr>
+                            <td class="label">Nama</td>
+                            <td class="value">Dra. Hj. Nur Arifah</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Tempat, Tanggal Lahir</td>
+                            <td class="value">Kabupaten Semarang, 12 Maret 1975</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Agama</td>
+                            <td class="value">Islam</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Suami</td>
+                            <td class="value">H. Agus Djatmiko</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Alamat</td>
+                            <td class="value">Desa Rembes, Kecamatan Bringin, Kabupaten Semarang</td>
+                        </tr>
+                    </table>
                 </div>
 
                 <div class="riwayat-pendidikan">

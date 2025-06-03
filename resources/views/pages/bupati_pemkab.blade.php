@@ -9,16 +9,32 @@
         <div class="container-section">
             <section class="isi-section">
                 <h2>Bupati</h2>
-                <img src="{{ asset('img/pemkab/bupati.jpg') }}" alt="Bupati Semarang" class="bupati-img">
+                <img src="{{ asset('img/pemkab/bupati.jpg') }}" style="max-width: 20%" alt="Bupati Semarang" class="bupati-img">
 
                 <div class="riwayat-hidup">
                     <h3>Riwayat Hidup</h3>
-                    <p><strong>Nama: </strong>H. Ngesti Nugraha, S.H., M.H </p>
-                    <p><strong>Lahir: </strong>Kab. Semarang / 22 November 1970</p>
-                    <p><strong>Agama: </strong>Islam</p>
-                    <p><strong>Istri: </strong>Hj. Peni Yulianingsih</p>
-                    <p><strong>Alamat: </strong>Dsn. Gedad RT 10 / RW 01, Ds. Wates, Kecamatan Getasan, Kabupaten Semarang
-                    </p>
+                    <table>
+                        <tr>
+                            <td class="label">Nama</td>
+                            <td class="value">H. Ngesti Nugraha, S.H., M.H</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Tempat, Tanggal Lahir</td>
+                            <td class="value">Kab. Semarang, 22 November 1970</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Agama</td>
+                            <td class="value">Islam</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Istri</td>
+                            <td class="value">Hj. Peni Yulianingsih</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Alamat</td>
+                            <td class="value">Dusun Gedad RT 10/RW 01, Desa Wates, Kecamatan Getasan, Kabupaten Semarang</td>
+                        </tr>
+                    </table>
                 </div>
 
                 <div class="riwayat-pendidikan">

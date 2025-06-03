@@ -235,7 +235,7 @@ nav ul li ul li ul {
 /* Grid Konten Utama */
 .container-section {
     display: flex;
-    gap: 30px;
+    gap: 20px;
     flex-wrap: wrap;
 }
 
@@ -243,8 +243,8 @@ nav ul li ul li ul {
 .isi-section {
     flex: 3;
     background: #fff;
-    padding: 20px 40px 20px 40px;
-    border-radius: 5px;
+    padding: 30px;
+    border-radius: 12px;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
     min-height: 600px;
 }

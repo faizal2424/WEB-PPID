@@ -8,7 +8,8 @@
 
         <div class="container-section">
             <section class="isi-section">
-                <img src="{{ asset('img/pemkab/sekda.png') }}" style="width: 30%;" alt="Sekda Semarang" class="sekda-img">
+                <h2>Sekretaris Daerah</h2>
+                <img src="{{ asset('img/pemkab/sekda.png') }}" style="width: 20%;" alt="Sekda Semarang" class="sekda-img">
 
                 <div class="riwayat-hidup">
                     <h3>Riwayat Hidup</h3>
@@ -31,7 +32,7 @@
                         </tr>
                         <tr>
                             <td class="label">Alamat</td>
-                            <td class="value">Jl. Arjuna RT 11/ RW 06, Semarang</td>
+                            <td class="value">Jl. Arjuna RT 11/RW 06, Semarang</td>
                         </tr>
                         <tr>
                             <td class="label">Nomor Telepon</td>
