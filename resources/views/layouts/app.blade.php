@@ -13,7 +13,6 @@
     <!-- ✅ Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <script src="https://cdn.userway.org/widget.js" data-account="0DTAPuWwiZ"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
     <!-- Tambahkan Font Awesome CDN di bagian <head> HTML kamu -->
@@ -21,7 +20,9 @@
         href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.6.0/css/fontawesome.min.css" />
     <!-- Bisa di layouts/app.blade.php -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="{{ asset('assets/js/script.js') }}"></script>
+    <script src="{{ asset('assets/js/script.js') }}?v={{ time() }}"></script>
+
+    {{-- <script src="https://cdn.userway.org/widget.js" data-account="0DTAPuWwiZ"></script> --}}
 
 </head>
 @include('partials.header')
@@ -34,5 +35,4 @@
     @stack('scripts')
 </body>
 {{-- load js/script.js --}}
-
 </html>

@@ -114,7 +114,29 @@
     </nav>
 
         <div class="language-toggle" role="region" aria-label="Pilih bahasa" style="margin-right: 3%;">
+           <!-- Tombol untuk membuka modal -->
+            <button class="btn" onclick="toggleSearchModal()"><i class="fa fa-search" aria-hidden="true"></i></button>
             <button onclick="changeLanguage('id')" aria-label="Bahasa Indonesia">ID</button>
             <button onclick="changeLanguage('en')" aria-label="English">EN</button>
         </div>
 </header>
+
+ <!-- Modal -->
+    <div id="searchModal" class="modal">
+        <div class="modal-content">
+
+            <input type="text" id="searchInput" class="search-input" placeholder="Cari Daftar atau Dokumen Informasi Publik" onkeyup="filterSearch()">
+
+            <ul id="searchList" class="search-list">
+                <li>Daftar Informasi Publik Kota Jakarta Selatan</li>
+                <li>Daftar Informasi Publik Badan Pengadaan</li>
+                <li>Daftar Informasi Publik PPID Provinsi DKI</li>
+                <li>Daftar Informasi Publik RSUD Pasar Minggu</li>
+                <li>Daftar Informasi Publik Dinas Kominfo</li>
+            </ul>
+
+            <div class="modal-footer">
+                <button class="btn-ajukan" onclick="toggleSearchModal()">Tutup</button>
+            </div>
+        </div>
+    </div>

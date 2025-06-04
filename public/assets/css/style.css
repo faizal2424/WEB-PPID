@@ -813,6 +813,61 @@ footer {
     }
 }
 
+/* modal pop up */
+ /* Style untuk modal */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5); /* Black background with opacity */
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 20px;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .search-list {
+            max-height: 200px;
+            overflow-y: auto;
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .search-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .search-list li:last-child {
+            border-bottom: none;
+        }
+
+        .modal-footer {
+            text-align: right;
+            margin-top: 15px;
+        }
+
+
 /* Accessibility Widget */
 #speech-widget {
     position: fixed;
@@ -862,6 +917,10 @@ footer {
 #speech-rate {
     width: 100%;
 }
+
+    .btn-cari, .btn-ajukan { background-color: #800000; color: white; font-weight: 600; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; transition: background-color 0.3s ease; }
+    .btn-cari { margin-top: 10px; margin-bottom: 30px; display: inline-block; }
+    .btn-cari:hover, .btn-ajukan:hover { background-color: #374151; }
 
 /* Hover Speak Styles */
 [data-lang-id]:hover,
@@ -1473,3 +1532,5 @@ table.dataTable {
         max-width: 300px;
     }
 }
+
+

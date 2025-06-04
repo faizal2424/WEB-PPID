@@ -186,9 +186,7 @@
     .checkbox-group { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
     .checkbox-group label { font-weight: 400; display: flex; align-items: center; gap: 10px; }
     input[type="checkbox"] { accent-color: #800000; width: 18px; height: 18px; }
-    .btn-cari, .btn-ajukan { background-color: #800000; color: white; font-weight: 600; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; transition: background-color 0.3s ease; }
-    .btn-cari { margin-top: 10px; margin-bottom: 30px; display: inline-block; }
-    .btn-cari:hover, .btn-ajukan:hover { background-color: #374151; }
+
     .file-upload-box .upload-area { border: 2px dashed #ccc; border-radius: 6px; padding: 20px; text-align: center; position: relative; }
     .file-upload-box input[type="file"] { opacity: 0; position: absolute; top: 0; left: 0; width: 100%; height: 100%; cursor: pointer; }
     .upload-text { font-size: 14px; pointer-events: none; }

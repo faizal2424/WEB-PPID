@@ -88,6 +88,27 @@ function decreaseTextSize() {
     document.body.style.fontSize = (parseFloat(getComputedStyle(document.body).fontSize) / 1.2) + 'px';
 }
 
+function toggleSearchModal() {
+            const modal = document.getElementById('searchModal');
+            if (modal.style.display === "flex") {
+                modal.style.display = "none";
+            } else {
+                modal.style.display = "flex";
+                setTimeout(() => {
+                    document.getElementById('searchInput').focus();
+                }, 100);
+            }
+        }
+
+        function filterSearch() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const items = document.querySelectorAll('#searchList li');
+            items.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                item.style.display = text.includes(input) ? '' : 'none';
+            });
+        }
+
 // Play-to-Speech Functionality
 let speechSynthesis = window.speechSynthesis;
 let utterance = null;
