@@ -23,7 +23,7 @@
                     <div class="error-message" id="error-nik"></div>
                 </div>
 
-                <button type="button" class="btn-cari">Cek Data Permohonan</button>
+                <button type="button" class="btn-cari">Cek Data Permohonan </button>
 
                 <div class="form-group">
                     <label>Alasan Pengajuan Keberatan*</label>
