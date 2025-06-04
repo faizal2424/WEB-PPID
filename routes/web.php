@@ -6,6 +6,14 @@ use Illuminate\Support\Facades\Http;
 use App\Http\Controllers\PageController;
 use App\Http\Middleware\GuestTokenMiddleware;
 use Illuminate\Support\Facades\Response;
+use App\Http\Controllers\KeberatanController;
+use App\Http\Controllers\PermohonanInformasiController;
+
+Route::post('/permohonan', [PermohonanInformasiController::class, 'store'])->name('permohonan.store');
+
+
+Route::post('/keberatan/simpan', [KeberatanController::class, 'simpan'])->name('keberatan.simpan');
+
 
 /*
 |--------------------------------------------------------------------------
