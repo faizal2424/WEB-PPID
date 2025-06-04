@@ -27,52 +27,82 @@
         return json.token;
     }
 
-    function renderInformasi(items) {
-        const abjad = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-        let html = '';
+function renderInformasi(items) {
+    const abjad = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    let html = '';
 
-        items.forEach((parent, i) => {
-            const huruf = abjad[i] ?? '-';
-            const parentTitle = parent.judul ?? 'Tanpa Judul';
-            const hasChildren = parent.children && parent.children.length > 0;
+    items.forEach((parent, i) => {
+        const huruf = abjad[i] ?? '-';
+        const parentTitle = parent.judul?.trim() || 'Tanpa Judul';
+        const hasChildren = parent.children && parent.children.length > 0;
 
-            html += `
-                <div class="mb-2 border overflow-hidden shadow-sm">
-                    <div class="d-flex justify-content-between align-items-top text-white p-2 fw-bold" style="background-color: #8d0000">
-                        <div>${huruf}. ${parentTitle}</div>
-                        <div>
-                            ${renderUrls(parent.url)}
-                        </div>
+        html += `
+            <div class="mb-2 border overflow-hidden shadow-sm">
+                <div class="d-flex justify-content-between align-items-top text-white p-2 fw-bold" style="background-color: #8d0000">
+                    <div>${huruf}. ${parentTitle}</div>
+                    <div>
+                        ${renderUrls(parent)}
                     </div>
-            `;
+                </div>
+        `;
 
-            if (hasChildren) {
-                html += `<div class="bg-light p-3">`;
-                parent.children.forEach((item, index) => {
-                    html += `
-                        <div class="d-flex border-bottom justify-content-between py-2">
-                            <div><strong>${index + 1}.</strong> ${item.judul}</div>
-                            <div>${renderUrls(item.url)}</div>
-                        </div>
-                    `;
-                });
-                html += `</div>`;
-            }
-
+        if (hasChildren) {
+            html += `<div class="bg-light p-3">`;
+            parent.children.forEach((item, index) => {
+                html += `
+                    <div class="d-flex border-bottom justify-content-between py-2">
+                        <div><strong>${index + 1}.</strong> ${item.judul?.trim()}</div>
+                        <div>${renderUrls(item)}</div>
+                    </div>
+                `;
+            });
             html += `</div>`;
-        });
+        }
 
-        return html;
-    }
+        html += `</div>`;
+    });
 
-    function renderUrls(urlString) {
-        if (!urlString) return '';
-        return urlString.split(',').map(url => `
-            <a href="${url.trim()}" class="btn btn-sm btn-warning me-2 mb-1" target="_blank">
+    return html;
+}
+
+function renderUrls(item) {
+    const buttons = [];
+
+    if (item.file_status == 1) {
+        const slug = slugify(item.judul?.trim() || 'detail');
+        buttons.push(`
+            <a href="/detail/${slug}" class="btn btn-sm btn-warning me-2 mb-1" target="_blank">
                 <i class="bi bi-eye"></i> Lihat
             </a>
-        `).join('<br />');
+        `);
     }
+
+    if (item.url && item.file_status == 0) {
+        const urls = item.url.split(',');
+        urls.forEach(url => {
+            const trimmed = url.trim();
+            if (trimmed !== '') {
+                buttons.push(`
+                    <a href="${trimmed}" class="btn btn-sm btn-warning me-2 mb-1" target="_blank">
+                        <i class="bi bi-eye"></i> Lihat
+                    </a>
+                `);
+            }
+        });
+    }
+
+    return buttons.join('<br />');
+}
+
+function slugify(text) {
+    return text.toString().toLowerCase()
+        .replace(/\s+/g, '-')           // Ganti spasi dengan -
+        .replace(/[^\w\-]+/g, '')       // Hapus karakter non-word
+        .replace(/\-\-+/g, '-')         // Ganti multiple - dengan satu -
+        .replace(/^-+/, '')             // Trim - di awal
+        .replace(/-+$/, '');            // Trim - di akhir
+}
+
 
    $(document).ready(async function () {
         const token = await fetchGuestToken();

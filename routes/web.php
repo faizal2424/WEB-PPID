@@ -106,6 +106,8 @@ Route::post('/permohonan', [PermohonanInformasiController::class, 'store'])->nam
 
 // ✅ Route untuk simpan keberatan
 Route::post('/keberatan/simpan', [KeberatanController::class, 'simpan'])->name('keberatan.simpan');
+// Route khusus untuk halaman detail berdasarkan slug
+Route::get('/detail/{slug}', [PageController::class, 'detail'])->name('detail.show');
 
 // Route dinamis untuk semua halaman
 // Route::get('/{slug?}', [PageController::class, 'show'])->where('slug', '.*');

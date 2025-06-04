@@ -46,6 +46,71 @@ class PageController extends Controller
         abort(404, 'Halaman tidak ditemukan.');
     }
 
+    // app/Http/Controllers/PageController.php
+
+    public function detail($slug)
+    {
+        $baseUrl = env('API_BASE_URL');
+        // Ambil token tamu (jika diperlukan untuk otentikasi)
+        $key = env('TOKEN_SECRET_KEY', 'default_key');
+        $timeSlot = floor(time() / 300); // per 5 menit
+        $token = hash_hmac('sha256', $timeSlot, $key);
+
+        // Ambil data berita list dari API eksternal
+        $beritaListResponse = Http::withHeaders([
+            'Authorization' => 'Bearer ' . $token,
+        ])->get("$baseUrl/api/berita/list");
+
+        // Jika sukses ambil datanya, jika gagal set kosong
+        $beritaPPID = $beritaListResponse->ok() ? ($beritaListResponse->json() ?? []) : [];
+        // Sort data berdasarkan kolom 'modified' (descending)
+        usort($beritaPPID, function ($a, $b) {
+            return strtotime($b['modified'] ?? '1970-01-01') <=> strtotime($a['modified'] ?? '1970-01-01');
+        });
+
+
+        $judul = str_replace('-', ' ', $slug);
+
+        // Panggil API
+        $response = Http::withToken(config('api.token'))
+            ->get(config('api.base_url') . '/api/informasi-publik');
+
+        if (!$response->ok()) {
+            abort(500, 'Gagal mengambil data dari API');
+        }
+
+        $items = $response->json('data');
+
+        // Fungsi slugify lokal
+        $slugify = fn($text) => strtolower(preg_replace('/[^a-z0-9]+/i', '-', trim($text)));
+
+        // Cari item yang cocok berdasarkan slug
+        $found = null;
+        foreach ($items as $parent) {
+            if ($slugify($parent['judul'] ?? '') === $slug) {
+                $found = $parent;
+                break;
+            }
+            foreach ($parent['children'] ?? [] as $child) {
+                if ($slugify($child['judul'] ?? '') === $slug) {
+                    $found = $child;
+                    break 2;
+                }
+            }
+        }
+
+        if (!$found) {
+            abort(404, 'Halaman detail tidak ditemukan');
+        }
+
+        return view('pages.detail', [
+            'data' => $found,
+            'slug' => $slug,
+            'beritaPPID' => $beritaPPID,
+        ]);
+    }
+
+
     private function getStatuses()
     {
          $websites = [
