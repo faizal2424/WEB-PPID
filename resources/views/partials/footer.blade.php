@@ -24,6 +24,8 @@
             <a href="#" aria-label="Instagram"><img src="{{ asset('img/icon/instagram.png') }}"
                     alt="Ikon Instagram"></a>
             <a href="#" aria-label="Email"><img src="{{ asset('img/icon/email.png') }}" alt="Ikon Email"></a>
+            <a href="#" aria-label="Youtube"><img src="{{ asset('img/icon/youtube.png') }}" alt="Ikon Youtube"></a>
+            <a href="#" aria-label="TikTok"><img src="{{ asset('img/icon/tiktok.png') }}" alt="Ikon Tiktok"></a>
         </div>
     </div>
     <div class="footer-copyright">

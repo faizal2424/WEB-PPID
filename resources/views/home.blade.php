@@ -14,7 +14,7 @@
             <div class="slider-dots"></div>
         </div>
     </section>
-
+    
     <section class="layanan">
         <h2>Layanan PPID Kabupaten Semarang</h2>
         <div class="layanan-items">
@@ -40,7 +40,19 @@
             </a>
         </div>
     </section>
-
+    <section class="permohonan">
+            <h2>Permohonan PPID Kabupaten Semarang</h2>
+            <div class="permohonan-items">
+                <a href="{{ url('/informasi-publik/permohonan-informasi') }}" class="permohonan-item">
+                    <img src="img/website/checklist.png" alt="permohonan-informasi">
+                    <p>Form Permohonan Informasi Publik</p>
+                </a>
+                <a href="{{ url('/informasi-publik/pengajuan-keberatan') }}" class="permohonan-item">
+                    <img src="img/website/search.png" alt="Status Permohonan">
+                    <p>Form Pengajuan Keberatan</p>
+                </a>
+            </div>
+        </section>
     <section class="satu-data">
         <h2>Satu Data Kabupaten Semarang</h2>
         <div class="satu-data-items">
@@ -69,20 +81,11 @@
             <div class="berita-kab-items">
                 @include('components.berita-slider', ['beritaList' => $beritaPemkab])
             </div>
-            <div style="text-align: center; margin-top: 10px;">
-                <a href="https://main.semarangkab.go.id" target="_blank"
-                    style="font-weight: bold; color:navy; text-decoration: none">(
-                    Lihat Semua )</a>
-            </div>
         </div>
         <div class="berita-ppid-list">
             <h2>BERITA PPID KABUPATEN SEMARANG</h2>
             <div class="berita-ppid-items">
                 @include('components.berita-slider-ppid', ['beritaPPID' => $beritaPPID])
-            </div>
-            <div style="text-align: center; margin-top: 10px;">
-                <a href="{{ url('/berita') }}" style="font-weight: bold; color:navy; text-decoration: none">( Lihat Semua
-                    )</a>
             </div>
         </div>
 
