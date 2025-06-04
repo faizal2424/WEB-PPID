@@ -427,14 +427,21 @@ class PageController extends Controller
     public function getDataInformasiPublik(Request $request)
     {
         $baseUrl = env('API_BASE_URL');
-        // Caching respon 5 menit
+        $kategori = $request->input('kategori'); // Ambil kategori dari query
+
+        // Gunakan query builder Laravel untuk menggabungkan parameter dengan benar
+        $query = [];
+        if ($kategori) {
+            $query['kategori'] = $kategori;
+        }
+
+        // Buat cache key berdasar permintaan
         $cacheKey = 'informasi_publik_cache_' . md5(json_encode($request->all()));
-        $cached = Cache::get($cacheKey);
-        if ($cached) {
+        if ($cached = Cache::get($cacheKey)) {
             return $cached;
         }
 
-        $response = Http::get("$baseUrl/api/informasi-publik");
+        $response = Http::get("$baseUrl/api/informasi-publik", $query);
 
         if (!$response->ok()) {
             return response()->json(['data' => [], 'error' => 'Gagal mengambil data'], 500);
@@ -458,9 +465,7 @@ class PageController extends Controller
         $paginated = array_slice($data, $offset, $limit);
 
         // Simpan ke cache
-        Cache::put($cacheKey, $paginated, now()->addMinutes(5));
-
-        return response()->json([
+        $result = response()->json([
             'value' => 1,
             'message' => 'success',
             'total' => count($data),
@@ -468,6 +473,9 @@ class PageController extends Controller
             'limit' => $limit,
             'data' => $paginated
         ]);
+
+        Cache::put($cacheKey, $result, now()->addMinutes(5));
+        return $result;
     }
 
 
