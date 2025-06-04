@@ -44,10 +44,10 @@
             <li>
                 <a href="#" class="has-submenu">Informasi Publik</a>
                 <ul>
-                    <li><a href="{{ url('/informasi-publik/kabupaten') }}">Daftar Informasi Publik PPID Kabupaten</a>
+                    <li><a href="{{ url('/daftar-informasi-publik-ppid-kabupaten') }}">Daftar Informasi Publik PPID Kabupaten</a>
                     </li>
-                    <li><a href="{{ url('/informasi-publik/opd') }}">Daftar Informasi Publik PPID OPD</a></li>
-                    <li><a href="{{ url('/informasi-publik/dokumen') }}">Dokumen Informasi Publik</a></li>
+                    <li><a href="{{ url('/daftar-informasi-publik-ppid-opd') }}">Daftar Informasi Publik PPID OPD</a></li>
+                    <li><a href="{{ url('/dokumen-informasi-publik') }}">Dokumen Informasi Publik</a></li>
                     <li><a href="{{ url('/informasi-publik/berkala') }}">Informasi Berkala</a></li>
                     <li><a href="{{ url('/informasi-publik/serta-merta') }}">Informasi Serta Merta</a></li>
                     <li><a href="{{ url('/informasi-publik/setiap-saat') }}">Informasi Setiap Saat</a></li>

@@ -9,7 +9,10 @@
     <div class="container-section">
         <section class="isi-section">
             <div class="daftar-informasi-publik-kabupaten" id="informasi-list">
-                <p>Memuat data...</p>
+                <div class="spinner-container">
+                    <div class="spinner"></div>
+                    <p>Memuat data...</p>
+                </div>
             </div>
         </section>
     </div>
@@ -35,7 +38,7 @@
 
             html += `
                 <div class="mb-2 border overflow-hidden shadow-sm">
-                    <div class="d-flex justify-content-between align-items-top bg-danger text-white p-2 fw-bold">
+                    <div class="d-flex justify-content-between align-items-top text-white p-2 fw-bold" style="background-color: #8d0000">
                         <div>${huruf}. ${parentTitle}</div>
                         <div>
                             ${renderUrls(parent.url)}
@@ -71,9 +74,19 @@
         `).join('<br />');
     }
 
-    $(document).ready(async function () {
+   $(document).ready(async function () {
         const token = await fetchGuestToken();
         const kategori = @json($kategoriNama);
+
+        // Tampilkan animasi loading dulu
+        $('#informasi-list').html(`
+            <div class="d-flex justify-content-center align-items-center flex-column py-5">
+                <div class="spinner-border text-primary mb-3" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="text-muted">Sedang memuat data informasi publik...</p>
+            </div>
+        `);
 
         try {
             const res = await fetch(`{{ route("informasipublik.data") }}?kategori=${encodeURIComponent(kategori)}`, {
@@ -88,12 +101,27 @@
                 const html = renderInformasi(json.data);
                 $('#informasi-list').html(html);
             } else {
-                $('#informasi-list').html('<p>Data tidak tersedia.</p>');
+                $('#informasi-list').html(`
+                    <div class="alert alert-warning d-flex align-items-center" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        <div>
+                            Data tidak tersedia untuk kategori <strong>${kategori}</strong>.
+                        </div>
+                    </div>
+                `);
             }
         } catch (error) {
             console.error(error);
-            $('#informasi-list').html('<p>Gagal memuat data.</p>');
+            $('#informasi-list').html(`
+                <div class="alert alert-danger d-flex align-items-center" role="alert">
+                    <i class="bi bi-x-circle-fill me-2"></i>
+                    <div>
+                        Terjadi kesalahan saat memuat data. Silakan coba beberapa saat lagi.
+                    </div>
+                </div>
+            `);
         }
     });
+
 </script>
 @endpush

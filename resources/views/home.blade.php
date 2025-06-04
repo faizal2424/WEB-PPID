@@ -14,19 +14,19 @@
             <div class="slider-dots"></div>
         </div>
     </section>
-    
+
     <section class="layanan">
         <h2>Layanan PPID Kabupaten Semarang</h2>
         <div class="layanan-items">
-            <a href="{{ url('/informasi-publik/opd') }}" class="layanan-item">
+            <a href="{{ url('/daftar-informasi-publik-ppid-opd') }}" class="layanan-item">
                 <img src="img/website/checklist.png" alt="DIP OPD">
                 <p>Daftar Infomasi Publik PPID Perangkat Daerah</p>
             </a>
-            <a href="{{ url('/informasi-publik/cek-status-permohonan-informasi') }}" class="layanan-item">
+            <a href="{{ url('/layanan/cek-status-permohonan-informasi') }}" class="layanan-item">
                 <img src="img/website/search.png" alt="Status Permohonan">
                 <p>Cek Status Permohonan Informasi</p>
             </a>
-            <a href="{{ url('/informasi-publik/cek-status-pengajuan-keberatan') }}" class="layanan-item">
+            <a href="{{ url('/layanan/cek-status-pengajuan-keberatan') }}" class="layanan-item">
                 <img src="img/website/health-check.png" alt="Status Keberatan">
                 <p>Cek Status Pengajuan Keberatan Informasi Publik</p>
             </a>
@@ -34,7 +34,7 @@
                 <img src="img/website/order-tracking.png" alt="Status Layanan">
                 <p>Statistik Layanan Informasi Publik</p>
             </a>
-            <a href="{{ url('/informasi-publik/kanal-pengaduan-resmi') }}" class="layanan-item">
+            <a href="{{ url('/layanan/kanal-pengaduan-resmi') }}" class="layanan-item">
                 <img src="img/website/web-apps.png" alt="Kanal Pengaduan">
                 <p>Kanal Pengaduan Resmi</p>
             </a>
