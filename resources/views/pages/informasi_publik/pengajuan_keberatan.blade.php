@@ -6,10 +6,11 @@
         <h1>Form Pengajuan Keberatan</h1>
     </div>
 
-    <div class="form-layout">
+    <div class="container-section">
+        <section class="isi-section">
         <!-- Form Keberatan -->
         <div class="form-keberatan">
-            <form id="form-keberatan" enctype="multipart/form-data" novalidate>
+            <form id="form-keberatan"  class="form-keberatan" enctype="multipart/form-data" novalidate>
                 <div class="form-group">
                     <label for="kode_permohonan">Kode Permohonan*</label>
                     <input type="text" id="kode_permohonan" placeholder="Masukan Kode Permohonan Anda" required>
@@ -107,13 +108,14 @@
                 <button type="submit" class="btn-ajukan">Ajukan Keberatan</button>
             </form>
         </div>
-
+     </section>
         <!-- Sidebar Berita -->
         <aside class="sidebar-kanan">
             <h2>Berita</h2>
             @include('components.berita-slider-ppid', ['beritaPPID' => $beritaPPID])
         </aside>
     </div>
+
 </main>
 
 <script>

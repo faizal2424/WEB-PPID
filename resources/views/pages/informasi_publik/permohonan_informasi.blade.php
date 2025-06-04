@@ -12,25 +12,25 @@
 
             <form id="form-permohonan" class="form-permohonan" enctype="multipart/form-data">
                 <div class="form-group">
-    <label for="kategori">Kategori Permohonan</label>
-    <select id="kategori" required>
-        <option value="">-- Pilih Kategori --</option>
-        <option value="perorangan">Perorangan</option>
-        <option value="lembaga">Lembaga/Organisasi</option>
-        <option value="kelompok">Kelompok Orang</option>
-    </select>
-</div>
+            <label for="kategori">Kategori Permohonan</label>
+            <select id="kategori" required>
+                <option value="">-- Pilih Kategori --</option>
+                <option value="perorangan">Perorangan</option>
+                <option value="lembaga">Lembaga/Organisasi</option>
+                <option value="kelompok">Kelompok Orang</option>
+            </select>
+        </div>
 
-<!-- Tempat menampilkan isian berdasarkan kategori -->
-<div id="form-kategori-container"></div>
-            </form>
-        </section>
-         <!-- Sidebar Berita -->
-        <aside class="sidebar-kanan">
-            <h2>Berita</h2>
-            @include('components.berita-slider-ppid', ['beritaPPID' => $beritaPPID])
-        </aside>
-    </div>
+    <!-- Tempat menampilkan isian berdasarkan kategori -->
+    <div id="form-kategori-container"></div>
+                </form>
+            </section>
+            <!-- Sidebar Berita -->
+            <aside class="sidebar-kanan">
+                <h2>Berita</h2>
+                @include('components.berita-slider-ppid', ['beritaPPID' => $beritaPPID])
+            </aside>
+        </div>
 </main>
 @endsection
 
@@ -294,9 +294,9 @@ textarea {
                                 <input type="text" id="pekerjaan" placeholder="Masukan Pekerjaan Anda" required>
                             </div>
                         </div>
-                        
+
                         <!-- Kolom Kanan -->
-                        
+
                         <div class="form-col">
                             <div class="form-group file-upload-box">
                                 <label for="akta-notaris">Upload Akta Notaris Lembaga / Organisasi</label>
@@ -398,9 +398,9 @@ textarea {
                                 <input type="text" id="pekerjaan" placeholder="Masukan Pekerjaan Anda" required>
                             </div>
                         </div>
-                        
+
                         <!-- Kolom Kanan -->
-                        
+
                         <div class="form-col">
                             <div class="form-group file-upload-box">
                                 <label for="akta-notaris">Upload Surat Kuasa</label>

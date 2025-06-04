@@ -424,5 +424,52 @@ class PageController extends Controller
         ]);
     }
 
+    public function getDataInformasiPublik(Request $request)
+    {
+        $baseUrl = env('API_BASE_URL');
+        // Caching respon 5 menit
+        $cacheKey = 'informasi_publik_cache_' . md5(json_encode($request->all()));
+        $cached = Cache::get($cacheKey);
+        if ($cached) {
+            return $cached;
+        }
+
+        $response = Http::get("$baseUrl/api/informasi-publik");
+
+        if (!$response->ok()) {
+            return response()->json(['data' => [], 'error' => 'Gagal mengambil data'], 500);
+        }
+
+        $data = $response->json()['data'] ?? [];
+
+        // Optional: search
+        if ($search = $request->input('search')) {
+            $data = array_filter($data, function ($item) use ($search) {
+                return stripos($item['judul'], $search) !== false ||
+                    stripos($item['deskripsi'], $search) !== false;
+            });
+            $data = array_values($data);
+        }
+
+        // Optional: pagination
+        $page = max(1, (int) $request->input('page', 1));
+        $limit = max(1, (int) $request->input('limit', 10));
+        $offset = ($page - 1) * $limit;
+        $paginated = array_slice($data, $offset, $limit);
+
+        // Simpan ke cache
+        Cache::put($cacheKey, $paginated, now()->addMinutes(5));
+
+        return response()->json([
+            'value' => 1,
+            'message' => 'success',
+            'total' => count($data),
+            'page' => $page,
+            'limit' => $limit,
+            'data' => $paginated
+        ]);
+    }
+
+
 
 }
