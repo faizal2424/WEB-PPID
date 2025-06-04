@@ -83,10 +83,16 @@ Route::get('/data/docip', [PageController::class, 'getDataDocip'])
 ->middleware(GuestTokenMiddleware::class)
 ->name('docip.data');
 
-    // Route untuk API data  informasi publik
-    Route::get('/data/informasi-publik', [PageController::class, 'getDataInformasiPublik'])
-    ->middleware(GuestTokenMiddleware::class)
-    ->name('informasipublik.data');
+// Route untuk halaman informasi publik berdasarkan kategori
+Route::get('/informasi-publik/{kategori}', [PageController::class, 'showInformasiKategori'])
+    ->name('informasipublik.kategori');
+
+// Route untuk API data  informasi publik
+Route::get('/data/informasi-publik', [PageController::class, 'getDataInformasiPublik'])
+->middleware(GuestTokenMiddleware::class)
+->name('informasipublik.data');
+
+
 // Route untuk Beranda (gunakan controller agar lebih fleksibel)
 Route::get('/', [HomeController::class, 'index'])->name('home');
 

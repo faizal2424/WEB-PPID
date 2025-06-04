@@ -3,7 +3,7 @@
 @section('content')
 <main class="container-ppid">
     <div class="judul">
-        <h1>Informasi Serta Merta</h1>
+        <h1>Informasi {{ $kategoriNama }}</h1>
     </div>
 
     <div class="container-section">
@@ -24,7 +24,7 @@
         return json.token;
     }
 
-          function renderInformasi(items) {
+    function renderInformasi(items) {
         const abjad = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
         let html = '';
 
@@ -34,7 +34,7 @@
             const hasChildren = parent.children && parent.children.length > 0;
 
             html += `
-                <div class="mb-2 border  overflow-hidden shadow-sm">
+                <div class="mb-2 border overflow-hidden shadow-sm">
                     <div class="d-flex justify-content-between align-items-top bg-danger text-white p-2 fw-bold">
                         <div>${huruf}. ${parentTitle}</div>
                         <div>
@@ -47,7 +47,7 @@
                 html += `<div class="bg-light p-3">`;
                 parent.children.forEach((item, index) => {
                     html += `
-                        <div class="d-flex justify-content-between py-2">
+                        <div class="d-flex border-bottom justify-content-between py-2">
                             <div><strong>${index + 1}.</strong> ${item.judul}</div>
                             <div>${renderUrls(item.url)}</div>
                         </div>
@@ -62,24 +62,18 @@
         return html;
     }
 
-    // 🔁 Fungsi bantu untuk menampilkan banyak URL sebagai tombol
     function renderUrls(urlString) {
         if (!urlString) return '';
-
-        return urlString
-            .split(',')
-            .map((url, i) => `
-                <a href="${url.trim()}" class="btn btn-sm btn-warning me-2 mb-1" target="_blank">
-                    <i class="bi bi-eye"></i> Lihat
-                </a>
-            `)
-            .join('<br />');
+        return urlString.split(',').map(url => `
+            <a href="${url.trim()}" class="btn btn-sm btn-warning me-2 mb-1" target="_blank">
+                <i class="bi bi-eye"></i> Lihat
+            </a>
+        `).join('<br />');
     }
-
 
     $(document).ready(async function () {
         const token = await fetchGuestToken();
-        const kategori = 'Serta Merta';
+        const kategori = @json($kategoriNama);
 
         try {
             const res = await fetch(`{{ route("informasipublik.data") }}?kategori=${encodeURIComponent(kategori)}`, {

@@ -478,6 +478,22 @@ class PageController extends Controller
         return $result;
     }
 
+    public function showInformasiKategori($kategori)
+    {
+        // Pastikan slug sesuai dengan kategori valid
+        $kategoriMap = [
+            'berkala' => 'Berkala',
+            'serta-merta' => 'Serta Merta',
+            'setiap-saat' => 'Setiap Saat',
+            'dikecualikan' => 'Dikecualikan',
+        ];
 
+        if (!array_key_exists($kategori, $kategoriMap)) {
+            abort(404);
+        }
+
+        $kategoriNama = $kategoriMap[$kategori]; // Untuk judul di view
+        return view('pages.informasi_publik.kategori', compact('kategoriNama', 'kategori'));
+    }
 
 }
