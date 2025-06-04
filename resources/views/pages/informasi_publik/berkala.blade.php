@@ -47,7 +47,7 @@
                 html += `<div class="bg-light p-3">`;
                 parent.children.forEach((item, index) => {
                     html += `
-                        <div class="d-flex justify-content-between py-2">
+                        <div class="d-flex border-bottom justify-content-between py-2">
                             <div><strong>${index + 1}.</strong> ${item.judul}</div>
                             <div>${renderUrls(item.url)}</div>
                         </div>

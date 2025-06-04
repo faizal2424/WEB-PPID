@@ -9,12 +9,6 @@ use Illuminate\Support\Facades\Response;
 use App\Http\Controllers\KeberatanController;
 use App\Http\Controllers\PermohonanInformasiController;
 
-Route::post('/permohonan', [PermohonanInformasiController::class, 'store'])->name('permohonan.store');
-
-
-Route::post('/keberatan/simpan', [KeberatanController::class, 'simpan'])->name('keberatan.simpan');
-
-
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -100,5 +94,13 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/berita', [PageController::class, 'getBerita'])->name('berita.index');
 Route::get('/berita/{slug}', [PageController::class, 'beritaDetail'])->name('berita.show');
 
+
+// ✅ Route untuk permohonan
+Route::post('/permohonan', [PermohonanInformasiController::class, 'store'])->name('permohonan.store');
+
+// ✅ Route untuk simpan keberatan
+Route::post('/keberatan/simpan', [KeberatanController::class, 'simpan'])->name('keberatan.simpan');
+
 // Route dinamis untuk semua halaman
-Route::get('/{slug?}', [PageController::class, 'show'])->where('slug', '.*');
+// Route::get('/{slug?}', [PageController::class, 'show'])->where('slug', '.*');
+Route::get('/{slug}', [PageController::class, 'show'])->where('slug', '^(?!api|keberatan|permohonan).*$');

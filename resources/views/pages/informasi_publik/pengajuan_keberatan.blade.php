@@ -8,7 +8,7 @@
 
     <div class="form-layout">
         <div class="form-keberatan">
-            <form id="form-keberatan" method="POST" action="{{ route('keberatan.simpan') }}" enctype="multipart/form-data">
+           <form id="form-keberatan" method="POST" action="{{ route('keberatan.simpan') }}" enctype="multipart/form-data">
                 @csrf
 
                 <div class="form-group">
