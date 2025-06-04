@@ -88,6 +88,11 @@ Route::get('/data/dip-opd', [PageController::class, 'getDataDIPopd'])
 Route::get('/data/docip', [PageController::class, 'getDataDocip'])
 ->middleware(GuestTokenMiddleware::class)
 ->name('docip.data');
+
+    // Route untuk API data  informasi publik
+    Route::get('/data/informasi-publik', [PageController::class, 'getDataInformasiPublik'])
+    ->middleware(GuestTokenMiddleware::class)
+    ->name('informasipublik.data');
 // Route untuk Beranda (gunakan controller agar lebih fleksibel)
 Route::get('/', [HomeController::class, 'index'])->name('home');
 

@@ -424,5 +424,60 @@ class PageController extends Controller
         ]);
     }
 
+    public function getDataInformasiPublik(Request $request)
+    {
+        $baseUrl = env('API_BASE_URL');
+        $kategori = $request->input('kategori'); // Ambil kategori dari query
+
+        // Gunakan query builder Laravel untuk menggabungkan parameter dengan benar
+        $query = [];
+        if ($kategori) {
+            $query['kategori'] = $kategori;
+        }
+
+        // Buat cache key berdasar permintaan
+        $cacheKey = 'informasi_publik_cache_' . md5(json_encode($request->all()));
+        if ($cached = Cache::get($cacheKey)) {
+            return $cached;
+        }
+
+        $response = Http::get("$baseUrl/api/informasi-publik", $query);
+
+        if (!$response->ok()) {
+            return response()->json(['data' => [], 'error' => 'Gagal mengambil data'], 500);
+        }
+
+        $data = $response->json()['data'] ?? [];
+
+        // Optional: search
+        if ($search = $request->input('search')) {
+            $data = array_filter($data, function ($item) use ($search) {
+                return stripos($item['judul'], $search) !== false ||
+                    stripos($item['deskripsi'], $search) !== false;
+            });
+            $data = array_values($data);
+        }
+
+        // Optional: pagination
+        $page = max(1, (int) $request->input('page', 1));
+        $limit = max(1, (int) $request->input('limit', 10));
+        $offset = ($page - 1) * $limit;
+        $paginated = array_slice($data, $offset, $limit);
+
+        // Simpan ke cache
+        $result = response()->json([
+            'value' => 1,
+            'message' => 'success',
+            'total' => count($data),
+            'page' => $page,
+            'limit' => $limit,
+            'data' => $paginated
+        ]);
+
+        Cache::put($cacheKey, $result, now()->addMinutes(5));
+        return $result;
+    }
+
+
 
 }

@@ -30,7 +30,7 @@
 @extends('layouts.app')
 
 @section('content')
-    <main class="container-ppid py-4">
+    <main class="container-ppid">
         <div class="judul mb-4">
             <h1 class="text-center">Laporan PPID</h1>
         </div>

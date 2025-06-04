@@ -1,143 +1,100 @@
 @extends('layouts.app')
 
 @section('content')
-    <main class="container-ppid">
-        <div class="judul">
-            <h1>Informasi Dikecualikan</h1>
-            </h1>
-        </div>
+<main class="container-ppid">
+    <div class="judul">
+        <h1>Informasi Dikecualikan</h1>
+    </div>
 
-        <div class="container-section">
-            <section class="isi-section">
-                <div class="daftar-informasi-publik-kabupaten">
-
-                    <table id="dip-kabupaten-table" class="datatable table-center-isi table-center-th table-rounded"
-                        border="0" cellspacing="0" cellpadding="8" width="100%">
-                        <thead>
-                            <tr>
-                                <th>No</th>
-                                <th>Kategori</th>
-                                <th>Sub Kategori</th>
-                                <th>Judul Informasi</th>
-                                <th>Ringkasan Isi Informasi</th>
-                                <th>Pejabat Yang Menguasai Informasi</th>
-                                <th>Penanggung Jawab Pembuat Informasi</th>
-                                <th>Waktu Pembuatan Informasi</th>
-                                <th>Bentuk Informasi Yang Tersedia</th>
-                                <th>Jangka Waktu Penyimpana</th>
-                                <th>Jenis Media Yang Memuat Informasi</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {{-- Magic Comes Here --}}
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-        </div>
-    </main>
+    <div class="container-section">
+        <section class="isi-section">
+            <div class="daftar-informasi-publik-kabupaten" id="informasi-list">
+                <p>Memuat data...</p>
+            </div>
+        </section>
+    </div>
+</main>
 @endsection
+
 @push('scripts')
-    <script>
-        async function fetchGuestToken() {
-            const res = await fetch('/token');
-            const json = await res.json();
-            return json.token;
-        }
+<script>
+    async function fetchGuestToken() {
+        const res = await fetch('/token');
+        const json = await res.json();
+        return json.token;
+    }
 
-        $(document).ready(async function() {
-            const token = await fetchGuestToken();
+        function renderInformasi(items) {
+        const abjad = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        let html = '';
 
-            $('#dip-kabupaten-table').DataTable({
-                processing: true,
-                serverSide: true,
-                ajax: {
-                    url: '{{ route('dipinstansi.data') }}',
-                    type: 'GET',
-                    headers: {
-                        'Authorization': 'Bearer ' + token
-                    },
-                    dataSrc: 'data'
-                },
-                columns: [{
-                        data: null,
-                        render: function(data, type, row, meta) {
-                            return meta.row + meta.settings._iDisplayStart + 1;
-                        }
-                    },
-                    {
-                        data: 'kategori'
-                    },
-                    {
-                        data: 'sub_kategori'
-                    },
-                    {
-                        data: 'judul_informasi'
-                    },
-                    {
-                        data: 'ringkasan'
-                    },
-                    {
-                        data: 'pejabat_pengelola'
-                    },
-                    {
-                        data: 'penanggung_jawab'
-                    },
-                    {
-                        data: 'waktu_pembuatan'
-                    },
-                    {
-                        data: 'bentuk',
-                        render: function(data, type, row, meta) {
-                            if (!data) return '';
+        items.forEach((parent, i) => {
+            const huruf = abjad[i] ?? '-';
+            const parentTitle = parent.judul ?? 'Tanpa Judul';
+            const hasChildren = parent.children && parent.children.length > 0;
 
-                            const bentukList = data.split('/').map(part => {
-                                const itemSet = new Set();
-                                const formatSet = new Set();
+            html += `
+                <div class="mb-4 border overflow-hidden shadow-sm">
+                    <div class="d-flex justify-content-between align-items-top bg-danger text-white p-2 fw-bold">
+                        <div>${huruf}. ${parentTitle}</div>
+                        <div>
+                            ${renderUrls(parent.url)}
+                        </div>
+                    </div>
+            `;
 
-                                part.split(',').forEach(item => {
-                                    const trimmed = item.trim();
+            if (hasChildren) {
+                html += `<div class="bg-light p-3">`;
+                parent.children.forEach((item, index) => {
+                    html += `
+                        <div class="d-flex justify-content-between border-bottom py-2">
+                            <div><strong>${index + 1}.</strong> ${item.judul}</div>
+                            <div>${renderUrls(item.url)}</div>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
 
-                                    const match = trimmed.match(
-                                        /(\w+)\s*\(([^)]+)\)/);
-                                    if (match) {
-                                        itemSet.add(match[1]); // Hard/Soft
-                                        formatSet.add(match[2]
-                                            .trim()); // File PDF / File ZIP
-                                    } else {
-                                        itemSet.add(trimmed);
-                                    }
-                                });
-
-                                const jenisGabung = Array.from(itemSet).join(' & ');
-                                const formatGabung = formatSet.size > 0 ?
-                                    ` ( ${Array.from(formatSet).join(', ')} )` : '';
-
-                                return jenisGabung + formatGabung;
-                            });
-
-                            return bentukList.join(' / ');
-                        }
-                    },
-                    {
-                        data: 'jangka_waktu_simpan'
-                    },
-                    {
-                        data: 'link',
-                        orderable: false,
-                        render: function(data, type, row, meta) {
-                            if (!data) return '';
-
-                            const links = data.split(',');
-
-                            return links.map(link => {
-                                const trimmed = link.trim();
-                                return `<div><a href="${trimmed}" target="_blank" style="text-decoration: none; color: blue;">${trimmed}</a></div>`;
-                            }).join('');
-                        }
-                    }
-                ]
-            });
+            html += `</div>`;
         });
-    </script>
+
+        return html;
+    }
+
+    // 🔁 Fungsi bantu untuk menampilkan banyak URL
+    function renderUrls(urlString) {
+        if (!urlString) return '';
+
+        return urlString
+            .split(',')
+            .map((url, i) => `<a href="${url.trim()}" class="text-orange text-decoration-none me-3" target="_blank">Lihat</a><br />`)
+            .join('');
+    }
+
+    $(document).ready(async function () {
+        const token = await fetchGuestToken();
+        const kategori = 'Dikecualikan';
+
+        try {
+            const res = await fetch(`{{ route("informasipublik.data") }}?kategori=${encodeURIComponent(kategori)}`, {
+                headers: {
+                    'Authorization': 'Bearer ' + token
+                }
+            });
+
+            const json = await res.json();
+
+            if (json.value === 1 && json.data.length > 0) {
+                const html = renderInformasi(json.data);
+                $('#informasi-list').html(html);
+            } else {
+                $('#informasi-list').html('<p>Data tidak tersedia.</p>');
+            }
+        } catch (error) {
+            console.error(error);
+            $('#informasi-list').html('<p>Gagal memuat data.</p>');
+        }
+    });
+</script>
 @endpush
