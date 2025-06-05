@@ -109,6 +109,10 @@ Route::post('/keberatan/simpan', [KeberatanController::class, 'simpan'])->name('
 // Detail halaman
 Route::get('/detail/{slug}', [PageController::class, 'detail'])->name('detail.show');
 
+// Route untuk halaman informasi publik berdasarkan kategori
+Route::get('/informasi-publik/{kategori}', [PageController::class, 'showInformasiKategori'])
+    ->name('informasipublik.kategori');
+
 // Route dinamis (jangan bentrok dengan API/permohonan/keberatan)
 Route::get('/{slug}', [PageController::class, 'show'])
     ->where('slug', '^(?!api|keberatan|permohonan).*$');

@@ -98,5 +98,20 @@
         <button class="btn" onclick="toggleSearchModal()"><i class="fa fa-search" aria-hidden="true"></i></button>
         <button onclick="window.location='{{ route('setLanguage', 'id') }}'" aria-label="{{ __('messages.bahasa_indonesia') }}">ID</button>
         <button onclick="window.location='{{ route('setLanguage', 'en') }}'" aria-label="{{ __('messages.english') }}">EN</button>
+
+        <!-- Google Translate -->
+        <div id="google_translate_element" style="margin-top: 5px;"></div>
     </div>
+
 </header>
+<script type="text/javascript">
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'id', // Bahasa default halaman kamu
+            includedLanguages: 'en,id,jv', // Tambahkan kode bahasa lain jika perlu
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+        }, 'google_translate_element');
+    }
+</script>
+
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
