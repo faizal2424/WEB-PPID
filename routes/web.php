@@ -87,6 +87,13 @@ Route::get('/data/informasi-publik', [PageController::class, 'getDataInformasiPu
 ->middleware(GuestTokenMiddleware::class)
 ->name('informasipublik.data');
 
+Route::get('/data/laporan-ppid', [PageController::class, 'getDataLaporanPpid'])
+->middleware(GuestTokenMiddleware::class)
+->name('laporanppid.data');
+
+Route::get('/data/survey-ppid', [PageController::class, 'getDataSurveyPpid'])
+->middleware(GuestTokenMiddleware::class)
+->name('surveyppid.data');
 
 // Route untuk Beranda (gunakan controller agar lebih fleksibel)
 Route::get('/', [HomeController::class, 'index'])->name('home');
