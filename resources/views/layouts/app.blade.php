@@ -26,6 +26,7 @@
 
     <script src="https://cdn.userway.org/widget.js" data-account="0DTAPuWwiZ"></script>
 
+
 </head>
 @include('partials.header')
 
