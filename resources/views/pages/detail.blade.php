@@ -1,5 +1,13 @@
 @extends('layouts.app')
-
+<style>
+    a {
+        text-decoration: none !important;
+        /* color: rgb(175 3 3) !important; */
+    }
+    a:hover {
+        text-decoration: underline;
+    }
+</style>
 @section('content')
 <main class="container-ppid">
     <div class="judul">
@@ -39,6 +47,22 @@
             @if (!empty($data['files']))
                 <div class="mt-4">
                     <h5>File / URL</h5>
+                    @if (!empty($data['url']))
+                        @php
+                            $urls = explode(',', $data['url']);
+                        @endphp
+                        <ul class="list-unstyled mt-3">
+                            @foreach ($urls as $url)
+                                @php $url = trim($url); @endphp
+                                @if (!empty($url))
+                                    <li class="mb-1">
+                                        <i class="fas fa-link text-primary me-1"></i>
+                                        <a href="{{ $url }}" target="_blank" rel="noopener">{{ $url }}</a>
+                                    </li>
+                                @endif
+                            @endforeach
+                        </ul>
+                    @endif
                     @foreach($data['files'] as $index => $file)
                         <p>
                             <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#fileModal{{ $index }}">
@@ -48,14 +72,14 @@
 
                         <!-- Modal Bootstrap 5 -->
                         <div class="modal fade" id="fileModal{{ $index }}" tabindex="-1" aria-labelledby="fileModalLabel{{ $index }}" aria-hidden="true">
-                            <div class="modal-dialog modal-xl modal-dialog-scrollable">
+                            <div class="modal-dialog modal-lg modal-dialog-scrollable">
                                 <div class="modal-content">
                                     <div class="modal-header">
                                         <h5 class="modal-title" id="fileModalLabel{{ $index }}">{{ $file['nama_file'] }}</h5>
                                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                                     </div>
                                     <div class="modal-body">
-                                        <embed src="{{ $file['file_path'] }}" type="application/pdf" width="100%" height="600px" />
+                                        <embed src="{{ env('API_BASE_URL').'/'.$file['file_path'] }}" type="application/pdf" width="100%" height="600px" />
                                     </div>
                                 </div>
                             </div>
