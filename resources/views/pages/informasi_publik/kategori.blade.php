@@ -31,32 +31,52 @@ function renderInformasi(items) {
     const abjad = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
     let html = '';
 
-    items.forEach((parent, i) => {
-        const huruf = abjad[i] ?? '-';
-        const parentTitle = parent.judul?.trim() || 'Tanpa Judul';
-        const hasChildren = parent.children && parent.children.length > 0;
-
+    items.forEach((item, index) => {
+        const kodeHuruf = abjad[index] ?? '-';
+        const title = item.judul?.trim() || 'Tanpa Judul';
         html += `
             <div class="mb-2 border overflow-hidden shadow-sm">
                 <div class="d-flex justify-content-between align-items-top text-white p-2 fw-bold" style="background-color: #8d0000">
-                    <div>${huruf}. ${parentTitle}</div>
+                    <div>${kodeHuruf}. ${title}</div>
+                    <div>${renderUrls(item)}</div>
+                </div>
+                <div class="bg-light p-3">
+                    ${renderChildren(item.children || [], '', 1)}
+                </div>
+            </div>
+        `;
+    });
+
+    return html;
+}
+
+function renderChildren(children, parentPrefix = '', level = 1) {
+    let html = '';
+
+    children.forEach((child, index) => {
+        const kode = level === 1 ? `${index + 1}` : `${parentPrefix}.${index + 1}`;
+        const title = child.judul?.trim() || 'Tanpa Judul';
+
+        // Panah berulang sesuai level (mulai dari level 2)
+        let arrows = '';
+        if (level > 1) {
+            for (let i = 1; i < level; i++) {
+                arrows += `<i class="fas fa-chevron-right"></i>`;
+            }
+        }
+
+        html += `
+            <div class="ps-${(level + 1) * 3} border-bottom py-2">
+                <div class="d-flex justify-content-between">
                     <div>
-                        ${renderUrls(parent)}
+                        ${arrows} <strong>${kode}.</strong> ${title}
                     </div>
+                    <div>${renderUrls(child)}</div>
                 </div>
         `;
 
-        if (hasChildren) {
-            html += `<div class="bg-light p-3">`;
-            parent.children.forEach((item, index) => {
-                html += `
-                    <div class="d-flex border-bottom justify-content-between py-2">
-                        <div><strong>${index + 1}.</strong> ${item.judul?.trim()}</div>
-                        <div>${renderUrls(item)}</div>
-                    </div>
-                `;
-            });
-            html += `</div>`;
+        if (child.children && child.children.length > 0) {
+            html += renderChildren(child.children, kode, level + 1);
         }
 
         html += `</div>`;
@@ -65,19 +85,18 @@ function renderInformasi(items) {
     return html;
 }
 
+
 function renderUrls(item) {
     const buttons = [];
 
-    if (item.file_status == 1) {
+    if (item.file_status == 1 && item.files && item.files.length > 0) {
         const slug = slugify(item.judul?.trim() || 'detail');
         buttons.push(`
             <a href="/detail/${slug}" class="btn btn-sm btn-warning me-2 mb-1" target="_blank">
                 <i class="bi bi-eye"></i> Lihat
             </a>
         `);
-    }
-
-    if (item.url && item.file_status == 0) {
+    } else if (item.url && item.file_status == 0) {
         const urls = item.url.split(',');
         urls.forEach(url => {
             const trimmed = url.trim();
@@ -96,12 +115,13 @@ function renderUrls(item) {
 
 function slugify(text) {
     return text.toString().toLowerCase()
-        .replace(/\s+/g, '-')           // Ganti spasi dengan -
-        .replace(/[^\w\-]+/g, '')       // Hapus karakter non-word
-        .replace(/\-\-+/g, '-')         // Ganti multiple - dengan satu -
-        .replace(/^-+/, '')             // Trim - di awal
-        .replace(/-+$/, '');            // Trim - di akhir
+        .replace(/\s+/g, '-')
+        .replace(/[^\w\-]+/g, '')
+        .replace(/\-\-+/g, '-')
+        .replace(/^-+/, '')
+        .replace(/-+$/, '');
 }
+
 
 
    $(document).ready(async function () {

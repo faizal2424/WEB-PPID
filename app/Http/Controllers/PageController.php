@@ -85,19 +85,8 @@ class PageController extends Controller
         $slugify = fn($text) => strtolower(preg_replace('/[^a-z0-9]+/i', '-', trim($text)));
 
         // Cari item yang cocok berdasarkan slug
-        $found = null;
-        foreach ($items as $parent) {
-            if ($slugify($parent['judul'] ?? '') === $slug) {
-                $found = $parent;
-                break;
-            }
-            foreach ($parent['children'] ?? [] as $child) {
-                if ($slugify($child['judul'] ?? '') === $slug) {
-                    $found = $child;
-                    break 2;
-                }
-            }
-        }
+        // Contoh penggunaan:
+        $found = $this->findBySlug($items, $slug, $slugify);
 
         if (!$found) {
             abort(404, 'Halaman detail tidak ditemukan');
@@ -109,6 +98,25 @@ class PageController extends Controller
             'beritaPPID' => $beritaPPID,
         ]);
     }
+
+    private function findBySlug(array $items, string $slug, callable $slugify)
+    {
+        foreach ($items as $item) {
+            if ($slugify($item['judul'] ?? '') === $slug) {
+                return $item;
+            }
+
+            if (!empty($item['children']) && is_array($item['children'])) {
+                $found = $this->findBySlug($item['children'], $slug, $slugify);
+                if ($found !== null) {
+                    return $found;
+                }
+            }
+        }
+
+        return null;
+    }
+
 
 
     private function getStatuses()
