@@ -82,8 +82,14 @@ Route::middleware(GuestTokenMiddleware::class)->group(function () {
     Route::get('/data/informasi-publik', [PageController::class, 'getDataInformasiPublik'])->name('informasipublik.data');
 });
 
-// Halaman kategori informasi publik
-Route::get('/informasi-publik/{kategori}', [PageController::class, 'showInformasiKategori'])->name('informasipublik.kategori');
+// Route untuk API data  informasi publik
+Route::get('/data/informasi-publik', [PageController::class, 'getDataInformasiPublik'])
+->middleware(GuestTokenMiddleware::class)
+->name('informasipublik.data');
+
+
+// Route untuk Beranda (gunakan controller agar lebih fleksibel)
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // Halaman berita
 Route::get('/berita', [PageController::class, 'getBerita'])->name('berita.index');

@@ -85,19 +85,8 @@ class PageController extends Controller
         $slugify = fn($text) => strtolower(preg_replace('/[^a-z0-9]+/i', '-', trim($text)));
 
         // Cari item yang cocok berdasarkan slug
-        $found = null;
-        foreach ($items as $parent) {
-            if ($slugify($parent['judul'] ?? '') === $slug) {
-                $found = $parent;
-                break;
-            }
-            foreach ($parent['children'] ?? [] as $child) {
-                if ($slugify($child['judul'] ?? '') === $slug) {
-                    $found = $child;
-                    break 2;
-                }
-            }
-        }
+        // Contoh penggunaan:
+        $found = $this->findBySlug($items, $slug, $slugify);
 
         if (!$found) {
             abort(404, 'Halaman detail tidak ditemukan');
@@ -109,6 +98,25 @@ class PageController extends Controller
             'beritaPPID' => $beritaPPID,
         ]);
     }
+
+    private function findBySlug(array $items, string $slug, callable $slugify)
+    {
+        foreach ($items as $item) {
+            if ($slugify($item['judul'] ?? '') === $slug) {
+                return $item;
+            }
+
+            if (!empty($item['children']) && is_array($item['children'])) {
+                $found = $this->findBySlug($item['children'], $slug, $slugify);
+                if ($found !== null) {
+                    return $found;
+                }
+            }
+        }
+
+        return null;
+    }
+
 
 
     private function getStatuses()
@@ -559,6 +567,89 @@ class PageController extends Controller
 
         $kategoriNama = $kategoriMap[$kategori]; // Untuk judul di view
         return view('pages.informasi_publik.kategori', compact('kategoriNama', 'kategori'));
+    }
+
+
+    public function getDataLaporanPpid(Request $request)
+    {
+        $baseUrl = env('API_BASE_URL');
+
+        // Buat cache key unik berdasarkan parameter permintaan
+        $cacheKey = 'laporan_ppid_api_cache_' . md5(json_encode($request->all()));
+        $cached = Cache::get($cacheKey);
+        if ($cached) {
+            return $cached;
+        }
+
+        $response = Http::get("$baseUrl/api/laporan-ppid?kategori=laporan");
+
+        if (!$response->ok()) {
+            return response()->json(['data' => [], 'error' => 'Gagal mengambil data'], 500);
+        }
+
+        $data = $response->json()['data'] ?? [];
+
+        // Ambil parameter untuk pagination dari DataTables
+        $start = intval($request->input('start', 0));
+        $length = intval($request->input('length', 10));
+        $draw = intval($request->input('draw', 1));
+
+        // Potong data untuk pagination
+        $paginated = array_slice($data, $start, $length);
+
+        // Format sesuai DataTables
+        $result = response()->json([
+            'draw' => $draw,
+            'recordsTotal' => count($data),
+            'recordsFiltered' => count($data),
+            'data' => $paginated
+        ]);
+
+        // Cache hasil selama 5 menit
+        Cache::put($cacheKey, $result, now()->addMinutes(5));
+
+        return $result;
+    }
+
+    public function getDataSurveyPpid(Request $request)
+    {
+        $baseUrl = env('API_BASE_URL');
+
+        // Buat cache key unik berdasarkan parameter permintaan
+        $cacheKey = 'survey_ppid_api_cache_' . md5(json_encode($request->all()));
+        $cached = Cache::get($cacheKey);
+        if ($cached) {
+            return $cached;
+        }
+
+        $response = Http::get("$baseUrl/api/laporan-ppid?kategori=survey");
+
+        if (!$response->ok()) {
+            return response()->json(['data' => [], 'error' => 'Gagal mengambil data'], 500);
+        }
+
+        $data = $response->json()['data'] ?? [];
+
+        // Ambil parameter untuk pagination dari DataTables
+        $start = intval($request->input('start', 0));
+        $length = intval($request->input('length', 10));
+        $draw = intval($request->input('draw', 1));
+
+        // Potong data untuk pagination
+        $paginated = array_slice($data, $start, $length);
+
+        // Format sesuai DataTables
+        $result = response()->json([
+            'draw' => $draw,
+            'recordsTotal' => count($data),
+            'recordsFiltered' => count($data),
+            'data' => $paginated
+        ]);
+
+        // Cache hasil selama 5 menit
+        Cache::put($cacheKey, $result, now()->addMinutes(5));
+
+        return $result;
     }
 
 }

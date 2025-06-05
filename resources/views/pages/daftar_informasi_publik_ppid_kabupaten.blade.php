@@ -6,10 +6,9 @@
                 <h1>Daftar Informasi Publik Kabupaten</h1>
             </div>
 
-            <div class="container-section">
-                <section class="isi-section">
+             <div class="container-section d-flex justify-content-center">
+                <section class="isi-section w-100" >
                     <div class="daftar-informasi-publik-kabupaten">
-
                         <table id="dip-kabupaten-table" class="datatable table-center-isi table-center-th table-rounded"
                             border="0" cellspacing="0" cellpadding="8" width="100%" >
                             <thead>
@@ -50,7 +49,8 @@
                 $('#dip-kabupaten-table').DataTable({
                     processing: true,
                     serverSide: true,
-                    responsive: true,
+                     responsive: true,
+                     autoWidth: false,
                     ajax: {
                         url: '{{ route('dipinstansi.data') }}',
                         type: 'GET',
