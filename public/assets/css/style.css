@@ -265,7 +265,7 @@ nav ul li ul li ul {
     display: block;
     margin: 30px auto;
     border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 12px rgb(0 0 0 / 79%);
 }
 
 .isi-section p,
