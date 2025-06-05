@@ -24,7 +24,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="{{ asset('assets/js/script.js') }}?v={{ time() }}"></script>
 
-    {{-- <script src="https://cdn.userway.org/widget.js" data-account="0DTAPuWwiZ"></script> --}}
+    <script src="https://cdn.userway.org/widget.js" data-account="0DTAPuWwiZ"></script>
 
 </head>
 @include('partials.header')
