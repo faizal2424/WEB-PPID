@@ -3,6 +3,10 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Route;
+use App\Http\Middleware\SetLocale;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +23,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Pasang middleware SetLocale secara global untuk semua route web
+        Route::middleware('web')->group(function () {
+            // Tambahkan middleware SetLocale ke semua route 'web'
+            Route::pushMiddlewareToGroup('web', SetLocale::class);
+        });
     }
 }

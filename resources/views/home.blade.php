@@ -1,151 +1,152 @@
 @extends('layouts.app')
 
 @section('content')
-    <section class="hero" role="region" aria-label="Informasi utama">
-        <div class="slider">
-            <div class="slides">
-                {{-- slider dapat endpoint dari api dengan $data_slider --}}
-                @foreach ($data_slider['data'] as $slider)
-                    <div class="slide">
-                        <img src="<?= $slider['image_source'] ?>" alt="{{ $slider['title'] }}">
-                    </div>
-                @endforeach
-            </div>
-            <div class="slider-dots"></div>
+<section class="hero" role="region" aria-label="{{ __('messages.main_information') }}">
+    <div class="slider">
+        <div class="slides">
+            @foreach ($data_slider['data'] as $slider)
+                <div class="slide">
+                    <img src="{{ $slider['image_source'] }}" alt="{{ $slider['title'] }}">
+                </div>
+            @endforeach
         </div>
-    </section>
+        <div class="slider-dots"></div>
+    </div>
+</section>
 
-    <section class="layanan">
-        <h2>Layanan PPID Kabupaten Semarang</h2>
-        <div class="layanan-items">
-            <a href="{{ url('/daftar-informasi-publik-ppid-opd') }}" class="layanan-item">
-                <img src="img/website/checklist.png" alt="DIP OPD">
-                <p>Daftar Infomasi Publik PPID Perangkat Daerah</p>
-            </a>
-            <a href="{{ url('/layanan/cek-status-permohonan-informasi') }}" class="layanan-item">
-                <img src="img/website/search.png" alt="Status Permohonan">
-                <p>Cek Status Permohonan Informasi</p>
-            </a>
-            <a href="{{ url('/layanan/cek-status-pengajuan-keberatan') }}" class="layanan-item">
-                <img src="img/website/health-check.png" alt="Status Keberatan">
-                <p>Cek Status Pengajuan Keberatan Informasi Publik</p>
-            </a>
-            <a href="{{ url('/laporan/statistik-layanan-informasi-publik') }}" class="layanan-item">
-                <img src="img/website/order-tracking.png" alt="Status Layanan">
-                <p>Statistik Layanan Informasi Publik</p>
-            </a>
-            <a href="{{ url('/layanan/kanal-pengaduan-resmi') }}" class="layanan-item">
-                <img src="img/website/web-apps.png" alt="Kanal Pengaduan">
-                <p>Kanal Pengaduan Resmi</p>
-            </a>
+<section class="layanan">
+    <h2>{{ __('messages.ppid_services') }}</h2>
+    <div class="layanan-items">
+        <a href="{{ url('/daftar-informasi-publik-ppid-opd') }}" class="layanan-item">
+            <img src="img/website/checklist.png" alt="DIP OPD">
+            <p>{{ __('messages.public_info_list') }}</p>
+        </a>
+        <a href="{{ url('/layanan/cek-status-permohonan-informasi') }}" class="layanan-item">
+            <img src="img/website/search.png" alt="Status Permohonan">
+            <p>{{ __('messages.check_request_status') }}</p>
+        </a>
+        <a href="{{ url('/layanan/cek-status-pengajuan-keberatan') }}" class="layanan-item">
+            <img src="img/website/health-check.png" alt="Status Keberatan">
+            <p>{{ __('messages.check_objection_status') }}</p>
+        </a>
+        <a href="{{ url('/laporan/statistik-layanan-informasi-publik') }}" class="layanan-item">
+            <img src="img/website/order-tracking.png" alt="Status Layanan">
+            <p>{{ __('messages.public_service_stats') }}</p>
+        </a>
+        <a href="{{ url('/layanan/kanal-pengaduan-resmi') }}" class="layanan-item">
+            <img src="img/website/web-apps.png" alt="Kanal Pengaduan">
+            <p>{{ __('messages.official_complaint_channel') }}</p>
+        </a>
+    </div>
+</section>
+
+<section class="permohonan">
+    <h2>{{ __('messages.ppid_requests') }}</h2>
+    <div class="permohonan-items">
+        <a href="{{ url('/layanan/permohonan-informasi') }}" class="permohonan-item">
+            <img src="img/website/checklist.png" alt="permohonan-informasi">
+            <p>{{ __('messages.form_permohonan_informasi') }}</p>
+        </a>
+        <a href="{{ url('/layanan/pengajuan-keberatan') }}" class="permohonan-item">
+            <img src="img/website/search.png" alt="Status Permohonan">
+            <p>{{ __('messages.form_pengajuan_keberatan') }}</p>
+        </a>
+    </div>
+</section>
+
+<section class="satu-data">
+    <h2>{{ __('messages.satu_data_title') }}</h2>
+    <div class="satu-data-items">
+        <a href="https://data.semarangkab.go.id/satupeta/petadua" target="_blank" class="satu-data-item">
+            <img src="img/website/satu-peta.png" alt="Satu Peta">
+            <p>{{ __('messages.satu_peta') }}</p>
+        </a>
+        <a href="http://gis.semarangkab.go.id/" target="_blank" class="satu-data-item">
+            <img src="img/website/geo-portal.png" alt="Geoportal">
+            <p>{{ __('messages.geoportal') }}</p>
+        </a>
+        <a href="https://statistikkominfo.semarangkab.go.id/" target="_blank" class="satu-data-item">
+            <img src="img/website/statistik-sektoral.png" alt="Statistik Sektoral">
+            <p>{{ __('messages.statistik_sektoral') }}</p>
+        </a>
+        <a href="https://data.semarangkab.go.id/bps" target="_blank" class="satu-data-item">
+            <img src="img/website/bps.png" alt="BPS">
+            <p>{{ __('messages.bps') }}</p>
+        </a>
+    </div>
+</section>
+
+<section class="berita">
+    <div class="berita-kab-list">
+        <h2>{{ __('messages.berita_pemkab') }}</h2>
+        <div class="berita-kab-items">
+            @include('components.berita-slider', ['beritaList' => $beritaPemkab])
         </div>
-    </section>
-    <section class="permohonan">
-            <h2>Permohonan PPID Kabupaten Semarang</h2>
-            <div class="permohonan-items">
-                <a href="{{ url('/informasi-publik/permohonan-informasi') }}" class="permohonan-item">
-                    <img src="img/website/checklist.png" alt="permohonan-informasi">
-                    <p>Form Permohonan Informasi Publik</p>
+    </div>
+    <div class="berita-ppid-list">
+        <h2>{{ __('messages.berita_ppid') }}</h2>
+        <div class="berita-ppid-items">
+            @include('components.berita-slider-ppid', ['beritaPPID' => $beritaPPID])
+        </div>
+    </div>
+</section>
+
+<section class="region-gallery">
+    <div class="region-list">
+        <h2>{{ __('messages.website_terkait') }}</h2>
+        <div class="region-items">
+            <div class="region-item">
+                <a href="https://main.semarangkab.go.id/" target="_blank">
+                    <img src="img/Website/1.png" alt="Logo Pemkab">
+                    <p>{{ __('messages.kab_semarang') }}</p>
                 </a>
-                <a href="{{ url('/informasi-publik/pengajuan-keberatan') }}" class="permohonan-item">
-                    <img src="img/website/search.png" alt="Status Permohonan">
-                    <p>Form Pengajuan Keberatan</p>
+            </div>
+            <div class="region-item">
+                <a href="https://diskominfo.semarangkab.go.id/" target="_blank">
+                    <img src="img/Website/2.png" alt="Logo Kominfo">
+                    <p>{{ __('messages.diskominfo') }}</p>
                 </a>
             </div>
-        </section>
-    <section class="satu-data">
-        <h2>Satu Data Kabupaten Semarang</h2>
-        <div class="satu-data-items">
-            <a href="https://data.semarangkab.go.id/satupeta/petadua" target="_blank" class="satu-data-item">
-                <img src="img/website/satu-peta.png" alt="Satu Peta">
-                <p>Satu Peta</p>
-            </a>
-            <a href="http://gis.semarangkab.go.id/" target="_blank" class="satu-data-item">
-                <img src="img/website/geo-portal.png" alt="Geoportal">
-                <p>Geoportal</p>
-            </a>
-            <a href="https://statistikkominfo.semarangkab.go.id/" target="_blank" class="satu-data-item">
-                <img src="img/website/statistik-sektoral.png" alt="Statistik Sektoral">
-                <p>Statistik Sektoral</p>
-            </a>
-            <a href="https://data.semarangkab.go.id/bps" target="_blank" class="satu-data-item">
-                <img src="img/website/bps.png" alt="BPS">
-                <p>BPS</p>
-            </a>
-        </div>
-    </section>
-
-    <section class="berita">
-        <div class="berita-kab-list">
-            <h2>BERITA PEMKAB SEMARANG</h2>
-            <div class="berita-kab-items">
-                @include('components.berita-slider', ['beritaList' => $beritaPemkab])
+            <div class="region-item">
+                <a href="https://data.semarangkab.go.id/" target="_blank">
+                    <img src="img/Website/3.png" alt="Logo Satu data">
+                    <p>{{ __('messages.satu_data') }}</p>
+                </a>
+            </div>
+            <div class="region-item">
+                <a href="https://jdih.semarangkab.go.id/" target="_blank">
+                    <img src="img/Website/4.png" alt="Logo JDIH">
+                    <p>{{ __('messages.jdih') }}</p>
+                </a>
             </div>
         </div>
-        <div class="berita-ppid-list">
-            <h2>BERITA PPID KABUPATEN SEMARANG</h2>
-            <div class="berita-ppid-items">
-                @include('components.berita-slider-ppid', ['beritaPPID' => $beritaPPID])
+    </div>
+
+    <div class="gallery-list">
+        <h2>{{ __('messages.gallery') }}</h2>
+        <div class="gallery-items">
+            <div class="gallery-item">
+                <img src="img/website/gallery1.png" alt="Podcast SIP">
+                <p>{{ __('messages.podcast') }}</p>
+            </div>
+            <div class="gallery-item">
+                <img src="img/website/gallery2.png" alt="Video Informasi">
+                <p>{{ __('messages.video_info') }}</p>
+            </div>
+            <div class="gallery-item">
+                <img src="img/website/gallery3.png" alt="Kegiatan">
+                <p>{{ __('messages.kegiatan') }}</p>
+            </div>
+            <div class="gallery-item">
+                <img src="img/website/gallery4.png" alt="Pelayanan">
+                <p>{{ __('messages.layanan_publik') }}</p>
             </div>
         </div>
-
-    </section>
-
-    <section class="region-gallery">
-        <div class="region-list">
-            <h2>WEBSITE TERKAIT</h2>
-            <div class="region-items">
-                <div class="region-item">
-                    <a href="https://main.semarangkab.go.id/" target="_blank">
-                        <img src="img/Website/1.png" alt="Logo Pemkab">
-                        <p>Kab Semarang</p>
-                    </a>
-                </div>
-                <div class="region-item">
-                    <a href="https://diskominfo.semarangkab.go.id/" target="_blank">
-                        <img src="img/Website/2.png" alt="Logo Kominfo">
-                        <p>Diskominfo</p>
-                    </a>
-                </div>
-                <div class="region-item">
-                    <a href="https://data.semarangkab.go.id/" target="_blank">
-                        <img src="img/Website/3.png" alt="Logo Satu data">
-                        <p>Satu Data</p>
-                    </a>
-                </div>
-                <div class="region-item">
-                    <a href="https://jdih.semarangkab.go.id/" target="_blank">
-                        <img src="img/Website/4.png" alt="Logo JDIH">
-                        <p>JDIH</p>
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <div class="gallery-list">
-            <h2>GALERI</h2>
-            <div class="gallery-items">
-                <div class="gallery-item">
-                    <img src="img/website/gallery1.png" alt="Podcast SIP">
-                    <p>Podcast Pemkab Semarang</p>
-                </div>
-                <div class="gallery-item">
-                    <img src="img/website/gallery2.png" alt="Video Informasi">
-                    <p>Video Informasi Publik</p>
-                </div>
-                <div class="gallery-item">
-                    <img src="img/website/gallery3.png" alt="Kegiatan">
-                    <p>Kegiatan Pemkab</p>
-                </div>
-                <div class="gallery-item">
-                    <img src="img/website/gallery4.png" alt="Pelayanan">
-                    <p>Layanan Publik</p>
-                </div>
-            </div>
-            <p class="see-all">( Lihat Semua )</p>
-        </div>
-    </section>
+        <p class="see-all">( {{ __('messages.see_all') }} )</p>
+    </div>
+</section>
 @endsection
+
 
 @push('scripts')
     <script>

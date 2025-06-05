@@ -1,34 +1,43 @@
 <?php
 
 use App\Http\Controllers\HomeController;
-use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Http;
 use App\Http\Controllers\PageController;
-use App\Http\Middleware\GuestTokenMiddleware;
-use Illuminate\Support\Facades\Response;
 use App\Http\Controllers\KeberatanController;
 use App\Http\Controllers\PermohonanInformasiController;
+use App\Http\Middleware\GuestTokenMiddleware;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Response;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Log;
 
 /*
 |--------------------------------------------------------------------------
 | Web Routes
 |--------------------------------------------------------------------------
 */
-// routes/web.php
 
-Route::get('/lang/{locale}', function ($locale) {
-    if (in_array($locale, ['en', 'id'])) {
-        session()->put('locale', $locale);
+// ✅ Route untuk mengubah bahasa
+Route::get('/set-language/{lang}', function ($lang) {
+    Log::info("Route setLanguage dipanggil dengan: $lang");
+
+    if (in_array($lang, ['id', 'en'])) {
+        session(['locale' => $lang]);
+        Session::save(); // ✅ Pastikan session disimpan sebelum redirect
+        Log::info("Locale diset ke: $lang");
     }
-    return back();
-});
 
+    return redirect()->back(); // atau ->route('home')
+})->name('setLanguage');
 
-// dengan token tamu
+// Homepage
+Route::get('/', [HomeController::class, 'index'])->name('home');
+
+// Route token tamu
 Route::get('/token', [PageController::class, 'getGuestToken']);
 
-// route untuk menampilkan file preview dip OPD
-Route::get('/preview-file/{type}/{uuid}', function ($type,$uuid) {
+// Preview file OPD
+Route::get('/preview-file/{type}/{uuid}', function ($type, $uuid) {
     $baseUrl = config('api.base_url');
     $token = config('api.token');
 
@@ -46,17 +55,15 @@ Route::get('/preview-file/{type}/{uuid}', function ($type,$uuid) {
 
     $data = $response->json('data');
 
-    // Validasi konten file
     if (empty($data['file_core'])) {
         abort(404, 'Konten file tidak tersedia');
     }
-    // Decode base64 content
+
     $fileBinary = base64_decode($data['file_core']);
     $nama_file = $data['nama_dokumen'] ?? $data['judul'] ?? 'file';
-    // Siapkan nama file dan tipe MIME
     $mime = $data['file_mime'] ?? 'application/octet-stream';
     $ext = $data['file_extension'] ?? 'pdf';
-    $filename = preg_replace('/[^A-Za-z0-9_\-]/', '_', $nama_file ?? 'file') . '.' . $ext;
+    $filename = preg_replace('/[^A-Za-z0-9_\-]/', '_', $nama_file) . '.' . $ext;
 
     return Response::make($fileBinary, 200, [
         'Content-Type' => $mime,
@@ -66,49 +73,29 @@ Route::get('/preview-file/{type}/{uuid}', function ($type,$uuid) {
     ]);
 });
 
-// Route untuk API data OPD
-Route::get('/data/opd', [PageController::class, 'getDataOpd'])
-    ->middleware(GuestTokenMiddleware::class)
-    ->name('opd.data');
-// Route untuk API data dip instansi
-Route::get('/data/dip-instansi', [PageController::class, 'getDataDIPinstansi'])
-    ->middleware(GuestTokenMiddleware::class)
-    ->name('dipinstansi.data');
-// Route untuk API data dip OPD
-Route::get('/data/dip-opd', [PageController::class, 'getDataDIPopd'])
-->middleware(GuestTokenMiddleware::class)
-->name('dipopd.data');
-// Route untuk API data dokumen informasi publik
-Route::get('/data/docip', [PageController::class, 'getDataDocip'])
-->middleware(GuestTokenMiddleware::class)
-->name('docip.data');
+// Data API (gunakan middleware token tamu)
+Route::middleware(GuestTokenMiddleware::class)->group(function () {
+    Route::get('/data/opd', [PageController::class, 'getDataOpd'])->name('opd.data');
+    Route::get('/data/dip-instansi', [PageController::class, 'getDataDIPinstansi'])->name('dipinstansi.data');
+    Route::get('/data/dip-opd', [PageController::class, 'getDataDIPopd'])->name('dipopd.data');
+    Route::get('/data/docip', [PageController::class, 'getDataDocip'])->name('docip.data');
+    Route::get('/data/informasi-publik', [PageController::class, 'getDataInformasiPublik'])->name('informasipublik.data');
+});
 
-// Route untuk halaman informasi publik berdasarkan kategori
-Route::get('/informasi-publik/{kategori}', [PageController::class, 'showInformasiKategori'])
-    ->name('informasipublik.kategori');
+// Halaman kategori informasi publik
+Route::get('/informasi-publik/{kategori}', [PageController::class, 'showInformasiKategori'])->name('informasipublik.kategori');
 
-// Route untuk API data  informasi publik
-Route::get('/data/informasi-publik', [PageController::class, 'getDataInformasiPublik'])
-->middleware(GuestTokenMiddleware::class)
-->name('informasipublik.data');
-
-
-// Route untuk Beranda (gunakan controller agar lebih fleksibel)
-Route::get('/', [HomeController::class, 'index'])->name('home');
-
-// Route spesifik untuk halaman berita
+// Halaman berita
 Route::get('/berita', [PageController::class, 'getBerita'])->name('berita.index');
 Route::get('/berita/{slug}', [PageController::class, 'beritaDetail'])->name('berita.show');
 
-
-// ✅ Route untuk permohonan
+// Simpan permohonan dan keberatan
 Route::post('/permohonan', [PermohonanInformasiController::class, 'store'])->name('permohonan.store');
-
-// ✅ Route untuk simpan keberatan
 Route::post('/keberatan/simpan', [KeberatanController::class, 'simpan'])->name('keberatan.simpan');
-// Route khusus untuk halaman detail berdasarkan slug
+
+// Detail halaman
 Route::get('/detail/{slug}', [PageController::class, 'detail'])->name('detail.show');
 
-// Route dinamis untuk semua halaman
-// Route::get('/{slug?}', [PageController::class, 'show'])->where('slug', '.*');
-Route::get('/{slug}', [PageController::class, 'show'])->where('slug', '^(?!api|keberatan|permohonan).*$');
+// Route dinamis (jangan bentrok dengan API/permohonan/keberatan)
+Route::get('/{slug}', [PageController::class, 'show'])
+    ->where('slug', '^(?!api|keberatan|permohonan).*$');

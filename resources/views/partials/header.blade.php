@@ -1,124 +1,102 @@
 <header role="banner">
     <div class="logo">
         <a href="{{ url('/') }}">
-            <img src="{{ asset('img/ppid_semarang.png') }}" alt="Logo PPID Kabupaten Semarang">
+            <img src="{{ asset('img/ppid_semarang.png') }}" alt="{{ __('messages.logo_alt') }}">
         </a>
     </div>
 
-    <nav role="navigation" aria-label="Navigasi utama">
-        <button id="menu-toggle" aria-label="Toggle Menu">☰</button>
+    <nav role="navigation" aria-label="{{ __('messages.main_navigation') }}">
+        <button id="menu-toggle" aria-label="{{ __('messages.toggle_menu') }}">☰</button>
         <ul id="main-menu">
-            <li><a href="{{ route('home') }}">Beranda</a></li>
+            <li><a href="{{ route('home') }}">{{ __('messages.home') }}</a></li>
 
             <li>
-                <a href="#" class="has-submenu">Profil</a>
+                <a href="#" class="has-submenu">{{ __('messages.profile') }}</a>
                 <ul>
                     <li>
-                        <a href="#">Pemerintah Kabupaten Semarang</a>
+                        <a href="#">{{ __('messages.gov_semarang') }}</a>
                         <ul>
-                            <li><a href="{{ url('/visi-misi-pemkab') }}">Visi & Misi</a></li>
-                            <li><a href="{{ url('/sejarah-pemkab') }}">Sejarah</a></li>
-                            <li><a href="{{ url('/lambang-daerah-pemkab') }}">Lambang Daerah</a></li>
+                            <li><a href="{{ url('/visi-misi-pemkab') }}">{{ __('messages.vision_mission') }}</a></li>
+                            <li><a href="{{ url('/sejarah-pemkab') }}">{{ __('messages.history') }}</a></li>
+                            <li><a href="{{ url('/lambang-daerah-pemkab') }}">{{ __('messages.regional_emblem') }}</a></li>
                             <li>
-                                <a href="{{ url('/profil-pimpinan-pemkab') }}" class="has-submenu">Profil Pimpinan</a>
+                                <a href="{{ url('/profil-pimpinan-pemkab') }}" class="has-submenu">{{ __('messages.leaders_profile') }}</a>
                                 <ul>
-                                    <li><a href="{{ url('/bupati-pemkab') }}">Bupati</a></li>
-                                    <li><a href="{{ url('/wakil-bupati-pemkab') }}">Wakil Bupati</a></li>
-                                    <li><a href="{{ url('/sekda-pemkab') }}">Sekretaris Daerah</a></li>
+                                    <li><a href="{{ url('/bupati-pemkab') }}">{{ __('messages.regent') }}</a></li>
+                                    <li><a href="{{ url('/wakil-bupati-pemkab') }}">{{ __('messages.vice_regent') }}</a></li>
+                                    <li><a href="{{ url('/sekda-pemkab') }}">{{ __('messages.regional_secretary') }}</a></li>
                                 </ul>
                             </li>
-                            <li><a href="{{ url('/daftar-opd-pemkab') }}">Daftar OPD</a></li>
+                            <li><a href="{{ url('/daftar-opd-pemkab') }}">{{ __('messages.opd_list') }}</a></li>
                         </ul>
                     </li>
                     <li>
-                        <a href="#">PPID Pemkab Semarang</a>
+                        <a href="#">{{ __('messages.ppid_semarang') }}</a>
                         <ul>
-                            <li><a href="{{ url('/visi-misi-ppid') }}">Visi & Misi PPID</a></li>
-                            <li><a href="{{ url('/tugas-wewenang-ppid') }}">Tugas & Wewenang PPID</a></li>
-                            <li><a href="{{ url('/struktur-organisasi-ppid') }}">Struktur Organisasi PPID</a></li>
+                            <li><a href="{{ url('/visi-misi-ppid') }}">{{ __('messages.vision_mission_ppid') }}</a></li>
+                            <li><a href="{{ url('/tugas-wewenang-ppid') }}">{{ __('messages.tasks_authority_ppid') }}</a></li>
+                            <li><a href="{{ url('/struktur-organisasi-ppid') }}">{{ __('messages.organization_structure_ppid') }}</a></li>
                         </ul>
                     </li>
                 </ul>
             </li>
 
             <li>
-                <a href="#" class="has-submenu">Informasi Publik</a>
+                <a href="#" class="has-submenu">{{ __('messages.public_information') }}</a>
                 <ul>
-                    <li><a href="{{ url('/daftar-informasi-publik-ppid-kabupaten') }}">Daftar Informasi Publik PPID Kabupaten</a>
-                    </li>
-                    <li><a href="{{ url('/daftar-informasi-publik-ppid-opd') }}">Daftar Informasi Publik PPID OPD</a></li>
-                    <li><a href="{{ url('/dokumen-informasi-publik') }}">Dokumen Informasi Publik</a></li>
-                    <li><a href="{{ url('/informasi-publik/berkala') }}">Informasi Berkala</a></li>
-                    <li><a href="{{ url('/informasi-publik/serta-merta') }}">Informasi Serta Merta</a></li>
-                    <li><a href="{{ url('/informasi-publik/setiap-saat') }}">Informasi Setiap Saat</a></li>
-                    <li><a href="{{ url('/informasi-publik/dikecualikan') }}">Informasi Dikecualikan</a></li>
+                    <li><a href="{{ url('/daftar-informasi-publik-ppid-kabupaten') }}">{{ __('messages.list_public_info_ppid_district') }}</a></li>
+                    <li><a href="{{ url('/daftar-informasi-publik-ppid-opd') }}">{{ __('messages.list_public_info_ppid_opd') }}</a></li>
+                    <li><a href="{{ url('/dokumen-informasi-publik') }}">{{ __('messages.public_info_documents') }}</a></li>
+                    <li><a href="{{ url('/informasi-publik/berkala') }}">{{ __('messages.periodic_information') }}</a></li>
+                    <li><a href="{{ url('/informasi-publik/serta-merta') }}">{{ __('messages.immediate_information') }}</a></li>
+                    <li><a href="{{ url('/informasi-publik/setiap-saat') }}">{{ __('messages.every_time_information') }}</a></li>
+                    <li><a href="{{ url('/informasi-publik/dikecualikan') }}">{{ __('messages.excluded_information') }}</a></li>
                 </ul>
             </li>
 
             <li>
-                <a href="#" class="has-submenu">Standar Layanan</a>
+                <a href="#" class="has-submenu">{{ __('messages.service_standards') }}</a>
                 <ul>
-                    <li><a href="{{ url('/standar-layanan/prosedur-permohonan-informasi') }}">Prosedur Permohonan
-                            Informasi Publik</a>
-                    </li>
-                    <li><a href="{{ url('/standar-layanan/prosedur-pengajuan-keberatan') }}">Prosedur Pengajuan
-                            Keberatan</a></li>
-                    <li><a href="{{ url('/standar-layanan/prosedur-penyelesaian-sengketa') }}">Prosedur Permohonan
-                            Penyelesaian
-                            Sengketa Informasi</a></li>
-                    <li><a href="{{ url('/standar-layanan/prosedur-penanganan-sengketa') }}">Prosedur Penanganan
-                            Sengketa Informasi</a>
-                    </li>
-                    <li><a href="{{ url('/standar-layanan/sop-ppid') }}">SOP PPID</a></li>
-                    <li><a href="{{ url('/standar-layanan/kanal-layanan-informasi') }}">Kanal Layanan Informasi</a>
-                    </li>
-                    <li><a href="{{ url('/standar-layanan/waktu-biaya-layanan') }}">Waktu dan Biaya Layanan</a></li>
-                    <li><a href="{{ url('/standar-layanan/maklumat-pelayanan-informasi') }}">Maklumat Pelayanan
-                            Informasi Publik</a>
-                    </li>
-                    {{-- <li><a href="{{ url('/standar-layanan/libur-cuti-bersama') }}">Libur Nasional dan Cuti Bersama</a>
-                    </li> --}}
+                    <li><a href="{{ url('/standar-layanan/prosedur-permohonan-informasi') }}">{{ __('messages.procedure_info_request') }}</a></li>
+                    <li><a href="{{ url('/standar-layanan/prosedur-pengajuan-keberatan') }}">{{ __('messages.procedure_objection_submission') }}</a></li>
+                    <li><a href="{{ url('/standar-layanan/prosedur-penyelesaian-sengketa') }}">{{ __('messages.procedure_dispute_resolution') }}</a></li>
+                    <li><a href="{{ url('/standar-layanan/prosedur-penanganan-sengketa') }}">{{ __('messages.procedure_dispute_handling') }}</a></li>
+                    <li><a href="{{ url('/standar-layanan/sop-ppid') }}">{{ __('messages.sop_ppid') }}</a></li>
+                    <li><a href="{{ url('/standar-layanan/kanal-layanan-informasi') }}">{{ __('messages.information_service_channel') }}</a></li>
+                    <li><a href="{{ url('/standar-layanan/waktu-biaya-layanan') }}">{{ __('messages.service_time_cost') }}</a></li>
+                    <li><a href="{{ url('/standar-layanan/maklumat-pelayanan-informasi') }}">{{ __('messages.service_information_declaration') }}</a></li>
                 </ul>
             </li>
 
-            <li><a href="{{ url('/berita') }}">Berita</a></li>
+            <li><a href="{{ url('/berita') }}">{{ __('messages.news') }}</a></li>
+
             <li>
-                <a href="#" class="has-submenu">Laporan</a>
+                <a href="#" class="has-submenu">{{ __('messages.reports') }}</a>
                 <ul>
                     <li>
-                        <a href="#">Pemerintah Kabupaten Semarang</a>
+                        <a href="#">{{ __('messages.gov_semarang') }}</a>
                         <ul>
-                            <li><a href="{{ url('/laporan/laporan_pemkab') }}">Laporan Pemkab</a></li>
-                            {{-- <li><a href="{{ url('/lhkpn') }}">LHKPN</a></li>
-                            <li><a href="{{ url('/ilppd') }}">ILPPD</a></li>
-                            <li><a href="{{ url('/lkpj-bupati') }}">LKPJ Bupati</a></li>
-                            <li><a href="{{ url('/lkpj-wakil-bupati') }}">LKPJ Wakil Bupati</a></li> --}}
+                            <li><a href="{{ url('/laporan/laporan_pemkab') }}">{{ __('messages.report_pemkab') }}</a></li>
                         </ul>
                     </li>
                     <li>
-                        <a href="#">PPID</a>
+                        <a href="#">{{ __('messages.ppid') }}</a>
                         <ul>
-                            <li><a href="{{ url('/laporan/statistik-layanan-informasi-publik') }}">Statistik Layanan
-                                    Informasi
-                                    Publik</a></li>
-                            <li><a href="{{ url('/laporan/laporan-ppid') }}">Laporan PPID</a></li>
-                            <li><a href="{{ url('/laporan/survey-layanan-ppid') }}">Survey Layanan PPID</a></li>
+                            <li><a href="{{ url('/laporan/statistik-layanan-informasi-publik') }}">{{ __('messages.statistics_public_info_service') }}</a></li>
+                            <li><a href="{{ url('/laporan/laporan-ppid') }}">{{ __('messages.report_ppid') }}</a></li>
+                            <li><a href="{{ url('/laporan/survey-layanan-ppid') }}">{{ __('messages.survey_service_ppid') }}</a></li>
                         </ul>
                     </li>
                 </ul>
             </li>
-            <li><a href="{{ url('/kontak') }}">Kontak</a></li>
+
+            <li><a href="{{ url('/kontak') }}">{{ __('messages.contact') }}</a></li>
         </ul>
-
-
     </nav>
 
-        <div class="language-toggle" role="region" aria-label="Pilih bahasa" style="margin-right: 3%;">
-           <!-- Tombol untuk membuka modal -->
-            <button class="btn" onclick="toggleSearchModal()"><i class="fa fa-search" aria-hidden="true"></i></button>
-            <button onclick="changeLanguage('id')" aria-label="Bahasa Indonesia">ID</button>
-            <button onclick="changeLanguage('en')" aria-label="English">EN</button>
-        </div>
+    <div class="language-toggle" role="region" aria-label="{{ __('messages.select_language') }}" style="margin-right: 3%;">
+        <button class="btn" onclick="toggleSearchModal()"><i class="fa fa-search" aria-hidden="true"></i></button>
+        <button onclick="window.location='{{ route('setLanguage', 'id') }}'" aria-label="{{ __('messages.bahasa_indonesia') }}">ID</button>
+        <button onclick="window.location='{{ route('setLanguage', 'en') }}'" aria-label="{{ __('messages.english') }}">EN</button>
+    </div>
 </header>
-
-
