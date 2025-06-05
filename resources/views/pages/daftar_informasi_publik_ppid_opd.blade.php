@@ -6,8 +6,8 @@
             <h1>Daftar Informasi Publik OPD</h1>
         </div>
 
-        <div class="container-section">
-            <section class="isi-section">
+        <div class="container-section d-flex justify-content-center">
+            <section class="isi-section w-100" >
                 <div class="daftar-informasi-publik-opd">
                     <table id="dip-opd-table" class="datatable table-center-isi table-center-th table-rounded" cellspacing="0"
                         cellpadding="8" width="100%">
@@ -45,6 +45,8 @@
             $('#dip-opd-table').DataTable({
                 processing: true,
                 serverSide: true,
+                responsive: true,
+                autoWidth: false,
                 ajax: {
                     url: '{{ route('dipopd.data') }}',
                     type: 'GET',

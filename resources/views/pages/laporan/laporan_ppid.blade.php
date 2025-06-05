@@ -64,7 +64,7 @@
                 currentItems.forEach(item => {
                     html += `
                     <div class="col laporan-item">
-                        <a href="${item.file_laporan}" target="_blank">
+                        <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#laporanModal" onclick="openLaporanModal('${item.file_laporan}', '${item.title}')">
                             <img src="${item.cover_image}" alt="Cover Laporan">
                         </a>
                         <div class="laporan-title"><center><b>${item.title}</b></center></div>
@@ -108,7 +108,26 @@
     }
 
     document.addEventListener('DOMContentLoaded', loadLaporans);
+
+    function openLaporanModal(fileUrl, title) {
+            document.getElementById('laporanModalLabel').innerText = title;
+            document.getElementById('modalPdf').src = fileUrl;
+        }
 </script>
 @endpush
 
 
+<!-- Modal -->
+<div class="modal fade" id="laporanModal" tabindex="-1" aria-labelledby="laporanModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="laporanModalLabel">Pratinjau Laporan</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body p-0">
+        <iframe id="modalPdf" src="" width="100%" height="600px" style="border: none;"></iframe>
+      </div>
+    </div>
+  </div>
+</div>

@@ -6,8 +6,8 @@
             <h1>Daftar Organisasi Perangkat Daerah (OPD)</h1>
         </div>
 
-        <div class="container-section">
-            <section class="isi-section">
+       <div class="container-section d-flex justify-content-center">
+            <section class="isi-section w-100" >
                 <table id="opd-table" class="display table-center-th table-rounded" width="100%">
                     <thead>
                         <tr>
@@ -41,6 +41,8 @@
             $('#opd-table').DataTable({
                 processing: true,
                 serverSide: true,
+                responsive: true,
+                autoWidth: false,
                 ajax: {
                     url: '{{ route('opd.data') }}',
                     type: 'GET',

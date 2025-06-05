@@ -1,96 +1,133 @@
 @extends('layouts.app')
 
-@push('styles')
-    <style>
-        .card-laporan {
-            border-radius: 12px;
-            overflow: hidden;
-            border: none;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-            transition: transform 0.2s ease-in-out;
-        }
+@section('content')
+<main class="container-ppid">
+    <div class="judul mb-4">
+        <h1 class="text-center">Survey Layanan PPID</h1>
+    </div>
 
-        .card-laporan:hover {
-            transform: translateY(-5px);
-        }
+    <div class="container-section d-flex justify-content-center">
+        <section class="isi-section w-100" style="max-width: 1280px;">
+            <div class="container py-4">
+                <div id="laporan-container" class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4">
+                    <!-- Isi laporan dimuat lewat JavaScript -->
+                </div>
 
-        .card-laporan img {
-            width: 100%;
-            height: 320px;
-            object-fit: cover;
-            border-bottom: 1px solid #eee;
-        }
+                <div class="d-flex justify-content-center mt-4">
+                    <nav style="background-color: white !important; ">
+                        <ul class="pagination" id="pagination" style="gap: 0px !important;"></ul>
+                    </nav>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+@endsection
+@push('scripts')
+<script>
+    async function fetchGuestToken() {
+        const res = await fetch('/token');
+        const json = await res.json();
+        return json.token;
+    }
 
-        .card-laporan .card-body {
-            padding: 1rem;
-        }
+    async function loadLaporans() {
+        const token = await fetchGuestToken();
+        const container = document.getElementById('laporan-container');
+        const pagination = document.getElementById('pagination');
 
-        .card-laporan .card-title {
-            font-size: 1rem;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 0.25rem;
-        }
+        try {
+            const response = await fetch('{{ route('surveyppid.data') }}', {
+                headers: {
+                    'Authorization': 'Bearer ' + token
+                }
+            });
 
-        .card-laporan .card-text {
-            font-size: 0.875rem;
-            color: #666;
-            margin-bottom: 0.5rem;
+            const json = await response.json();
+            const items = json.data || [];
+
+            if (items.length === 0) {
+                container.innerHTML = `<div class="col"><p>Tidak ada laporan ditemukan.</p></div>`;
+                return;
+            }
+
+            const itemsPerPage = 4;
+            let currentPage = 1;
+            const totalPages = Math.ceil(items.length / itemsPerPage);
+
+            function renderPage(page) {
+                const start = (page - 1) * itemsPerPage;
+                const end = start + itemsPerPage;
+                const currentItems = items.slice(start, end);
+
+                let html = '';
+                currentItems.forEach(item => {
+                    html += `
+                    <div class="col laporan-item">
+                         <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#laporanModal" onclick="openLaporanModal('${item.file_laporan}', '${item.title}')">
+                            <img src="${item.cover_image}" alt="Cover Laporan">
+                        </a>
+                        <div class="laporan-title"><center><b>${item.title}</b></center></div>
+                    </div>`;
+                });
+
+                container.innerHTML = html;
+            }
+
+            function renderPagination() {
+                let paginationHtml = '';
+
+                for (let i = 1; i <= totalPages; i++) {
+                    paginationHtml += `
+                        <li class="page-item ${i === currentPage ? 'active' : ''}">
+                            <a class="page-link" href="#">${i}</a>
+                        </li>`;
+                }
+
+                pagination.innerHTML = paginationHtml;
+
+                // Event handler
+                pagination.querySelectorAll('a').forEach((link, index) => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        currentPage = index + 1;
+                        renderPage(currentPage);
+                        renderPagination();
+                    });
+                });
+            }
+
+            // First render
+            renderPage(currentPage);
+            renderPagination();
+
+        } catch (error) {
+            console.error('Gagal mengambil data laporan:', error);
+            container.innerHTML = `<div class="col"><p class="text-danger">Gagal memuat data laporan.</p></div>`;
         }
-    </style>
+    }
+
+    document.addEventListener('DOMContentLoaded', loadLaporans);
+
+    function openLaporanModal(fileUrl, title) {
+            document.getElementById('laporanModalLabel').innerText = title;
+            document.getElementById('modalPdf').src = fileUrl;
+        }
+</script>
 @endpush
 
-@section('content')
-    <main class="container-ppid">
-        <div class="judul mb-4">
-            <h1 class="text-center">Survey Layanan PPID</h1>
-        </div>
 
-        <div class="container-section">
-            <section class="isi-section">
-                <div class="row text-center mx-auto mb-4">
-                    @php
-                        $laporans = [
-                            [
-                                'tahun' => 2024,
-                                'judul' => 'Laporan Layanan Informasi Publik',
-                                'gambar' => 'laporanPPID2024.png',
-                            ],
-                            [
-                                'tahun' => 2023,
-                                'judul' => 'Laporan Layanan Informasi Publik',
-                                'gambar' => 'laporanPPID2024.png',
-                            ],
-                            [
-                                'tahun' => 2022,
-                                'judul' => 'Laporan Layanan Informasi Publik',
-                                'gambar' => 'laporanPPID2024.png',
-                            ],
-                            ['tahun' => 2021, 'judul' => 'Laporan Tahunan PPID', 'gambar' => 'laporanPPID2024.png'],
-                            ['tahun' => 2020, 'judul' => 'Laporan Tahunan PPID', 'gambar' => 'laporanPPID2024.png'],
-                            ['tahun' => 2019, 'judul' => 'Laporan Tahunan PPID', 'gambar' => 'laporanPPID2024.png'],
-                            [
-                                'tahun' => 2018,
-                                'judul' => 'Laporan Pelayanan Informasi dan Dokumentasi Publik',
-                                'gambar' => 'laporanPPID2024.png',
-                            ],
-                            ['tahun' => 2017, 'judul' => 'Laporan Tahunan PPID', 'gambar' => 'laporanPPID2024.png'],
-                        ];
-                    @endphp
-
-                    @foreach ($laporans as $laporan)
-                        <div class="col">
-                            <div class="card card-laporan h-100 text-center">
-                                <div class="card-body">
-                                    <img src="{{ asset('img/laporan/' . $laporan['gambar']) }}"
-                                        alt="Laporan {{ $laporan['tahun'] }}">
-                                    <div class="card-text">Laporan PPID {{ $laporan['tahun'] }}</div>
-                                </div>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-            </section>
-        </div>
-    </main>
-@endsection
+<!-- Modal -->
+<div class="modal fade" id="laporanModal" tabindex="-1" aria-labelledby="laporanModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="laporanModalLabel">Pratinjau Laporan</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body p-0">
+        <iframe id="modalPdf" src="" width="100%" height="600px" style="border: none;"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
