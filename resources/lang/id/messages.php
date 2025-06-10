@@ -1,6 +1,7 @@
 <?php
 
 return [
+    // HEADER
     'ppid' => 'PPID',
     'logo_alt' => 'Logo PPID Kabupaten Semarang',
     'main_navigation' => 'Navigasi Utama',
@@ -48,6 +49,7 @@ return [
     'bahasa_indonesia' => 'Bahasa Indonesia',
     'english' => 'Bahasa Inggris',
 
+    // MAIN
 
     'main_information' => 'Informasi utama',
     'ppid_services' => 'Layanan PPID Kabupaten Semarang',
@@ -78,4 +80,31 @@ return [
     'layanan_publik' => 'Layanan Publik',
     'see_all' => 'Lihat Semua',
 
+    // FOOTER
+
+    'footer_info' => 'Informasi footer',
+    'ppid_title' => 'PPID Kabupaten Semarang',
+    'address' => 'Jl. Diponegoro No. 14, Gedung D, Ungaran, Kab.Semarang',
+    'phone_fax' => 'Telp: (024) 123 4567 / Fax: (024) 123 4568',
+    'email' => 'Email: ppid@semarangkab.go.id',
+    'visit_this_month' => 'Kunjungan Bulan Ini: :count',
+    'social_media' => 'Media Sosial',
+    'copyright' => '© 2025 Dinas Komunikasi, Informatika dan Statistik Kabupaten Semarang',
+
+    'speech_label' => 'Pilihan Play-to-Speech',
+    'listen' => 'Dengarkan',
+    'listen_text' => 'Mainkan teks sebagai suara',
+    'start_all' => 'Mulai Semua',
+    'pause' => 'Jeda',
+    'stop' => 'Hentikan',
+    'select_voice' => 'Pilih Suara',
+    'voice_speed' => 'Kecepatan suara',
+    'speed' => 'Kecepatan',
+
+    'activate_voice_title' => 'Aktifkan Fitur Suara?',
+    'activate_voice_description' => 'Apakah Anda ingin mengaktifkan fitur membaca teks dengan suara untuk memudahkan akses?',
+    'yes' => 'Ya',
+    'no' => 'Tidak',
+
+    'contact_whatsapp' => 'Hubungi PPID via WhatsApp',
 ];

@@ -1,6 +1,8 @@
 <?php
 
 return [
+    // HEADER
+
     'ppid' => 'PPID',
     'logo_alt' => 'PPID Semarang Logo',
     'main_navigation' => 'Main Navigation',
@@ -48,7 +50,7 @@ return [
     'bahasa_indonesia' => 'Indonesian Language',
     'english' => 'English Language',
 
-
+    // MAIN
     
     'main_information' => 'Main Information',
     'ppid_services' => 'Semarang District PPID Services',
@@ -79,5 +81,31 @@ return [
     'layanan_publik' => 'Public Services',
     'see_all' => 'See All',
 
+    // fOOTER
 
+    'footer_info' => 'Footer Information',
+    'ppid_title' => 'PPID of Semarang Regency',
+    'address' => 'Jl. Diponegoro No. 14, Building D, Ungaran, Semarang Regency',
+    'phone_fax' => 'Phone: (024) 123 4567 / Fax: (024) 123 4568',
+    'email' => 'Email: ppid@semarangkab.go.id',
+    'visit_this_month' => 'Visits This Month: :count',
+    'social_media' => 'Social Media',
+    'copyright' => '© 2025 Department of Communication, Informatics and Statistics of Semarang Regency',
+
+    'speech_label' => 'Play-to-Speech Options',
+    'listen' => 'Listen',
+    'listen_text' => 'Play text as speech',
+    'start_all' => 'Start All',
+    'pause' => 'Pause',
+    'stop' => 'Stop',
+    'select_voice' => 'Select Voice',
+    'voice_speed' => 'Speech rate',
+    'speed' => 'Speed',
+
+    'activate_voice_title' => 'Activate Speech Feature?',
+    'activate_voice_description' => 'Would you like to activate text-to-speech to improve accessibility?',
+    'yes' => 'Yes',
+    'no' => 'No',
+
+    'contact_whatsapp' => 'Contact PPID via WhatsApp',
 ];
