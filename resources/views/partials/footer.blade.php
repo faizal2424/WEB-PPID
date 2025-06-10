@@ -2,11 +2,11 @@
 
 <footer role="contentinfo" aria-label="Informasi footer">
     <div class="footer-partners">
-        <img src="{{ asset('img/Website/jateng.png') }}" alt="Logo Partner 1">
-        <img src="{{ asset('img/Website/kabsemarang.png') }}" alt="Logo Partner 2">
-        <img src="{{ asset('img/Website/kemendagri.png') }}" alt="Logo Partner 3">
-        <img src="{{ asset('img/Website/lpse.png') }}" alt="Logo Partner 4">
-        <img src="{{ asset('img/Website/satudata.png') }}" alt="Logo Partner 5">
+        <a href="https://jatengprov.go.id/" target="_blank" aria-label="Jateng"><img src="{{ asset('img/Website/jateng.png') }}" alt="Logo Partner 1"></a>
+        <a href="https://main.semarangkab.go.id/" target="_blank" aria-label="KabSemarang"><img src="{{ asset('img/Website/kabsemarang.png') }}" alt="Logo Partner 2"></a>
+        <a href="https://webropeg.kemendagri.go.id/" target="_blank" aria-label="Kemendagri"><img src="{{ asset('img/Website/kemendagri.png') }}" alt="Logo Partner 3"></a>
+        <a href="https://lpse.semarangkab.go.id/" target="_blank" aria-label="LPSE"><img src="{{ asset('img/Website/lpse.png') }}" alt="Logo Partner 4"></a>
+        <a href="https://data.go.id/" target="_blank" aria-label="SatuData"><img src="{{ asset('img/Website/satudata.png') }}" alt="Logo Partner 5"></a>
     </div>
     <div class="footer-content">
         <div class="footer-info" style="text-align: left;">
@@ -19,13 +19,12 @@
         <div class="footer-social">
             <p>Kunjungan Bulan Ini: 49,746</p>
             <h4>Media Sosial</h4>
-            <a href="#" aria-label="Twitter"><img src="{{ asset('img/icon/twitter.png') }}"
-                    alt="Ikon Twitter"></a>
-            <a href="#" aria-label="Instagram"><img src="{{ asset('img/icon/instagram.png') }}"
+            <a href="https://www.instagram.com/ppidkabsemarang" target="_blank" aria-label="Instagram"><img src="{{ asset('img/icon/instagram.png') }}"
                     alt="Ikon Instagram"></a>
-            <a href="#" aria-label="Email"><img src="{{ asset('img/icon/email.png') }}" alt="Ikon Email"></a>
-            <a href="#" aria-label="Youtube"><img src="{{ asset('img/icon/youtube.png') }}" alt="Ikon Youtube"></a>
-            <a href="#" aria-label="TikTok"><img src="{{ asset('img/icon/tiktok.png') }}" alt="Ikon Tiktok"></a>
+            <a href="https://www.youtube.com/@kominfokabupatensemarang2952" target="_blank" aria-label="Youtube"><img src="{{ asset('img/icon/youtube.png') }}" alt="Ikon Youtube"></a>
+            <a href="https://www.youtube.com/@SuaraSerasiFM" target="_blank" aria-label="Radio"><img src="{{ asset('img/icon/radio.png') }}" alt="Ikon Radio"></a>
+            <a href="https://www.tiktok.com/@diskominfo_kabsemarang?_t=ZS-8wv02rp5l5k&_r=1" target="_blank" aria-label="TikTok"><img src="{{ asset('img/icon/tiktok.png') }}" alt="Ikon Tiktok"></a>
+            <a href=" https://www.facebook.com/diskominfokabsemarang/" target="_blank" aria-label="Facebook"><img src="{{ asset('img/icon/facebook.png') }}" alt="Ikon Facebook"></a>
         </div>
     </div>
     <div class="footer-copyright">
