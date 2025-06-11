@@ -55,7 +55,7 @@
     </div>
 </div>
 
-<a href="https://wa.me/6281234567890?text=Hi%20PPID" class="wa-float" target="_blank"
+<a href="https://wa.me/6289673251295?text=Hi%20PPID" class="wa-float" target="_blank"
     aria-label="{{ __('messages.contact_whatsapp') }}">
     <img src="https://img.icons8.com/ios-filled/50/ffffff/whatsapp.png" alt="WhatsApp">
 </a>

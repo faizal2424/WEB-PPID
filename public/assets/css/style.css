@@ -1,4 +1,3 @@
-
 /* Reset dan Base Styles */
 * {
     margin: 0;
@@ -45,14 +44,12 @@ body {
 header {
     background-color: #800000;
     color: white;
-    padding: 10px 20px;
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
-    align-items: left;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    height: 75px; /* Fixed height for consistency */
+    padding: 10px 5%;
+    gap: 10px;
 }
 
 .container {
@@ -67,8 +64,8 @@ header {
 }
 .logo img {
     height: 60px;
-    vertical-align: middle;
-    /* margin-top: 15px; */
+    max-width: 100%;
+    margin-bottom: 0;
 }
 
 .logo {
@@ -91,6 +88,8 @@ header {
 }
 nav {
     background-color: #800000; /* maroon */
+    flex: 1 1 auto;
+    margin-left: 30px;
     padding: 10px 20px;
     transition: padding 0.3s ease;
 }
@@ -104,7 +103,7 @@ nav {
 .has-submenu::after {
     content: " ▼";
     font-size: 0.7em;
-    margin-left: 4px;
+    margin-left: 1px;
 }
 
 #menu-toggle {
@@ -192,7 +191,7 @@ nav ul li ul li ul {
         flex-direction: column;
         gap: 0;
         width: 100%;
-        margin-top: 50px; /* beri ruang agar tidak tertutup tombol */
+        margin-top: -20px; /* beri ruang agar tidak tertutup tombol */
     }
 
     #main-menu.active {
@@ -369,7 +368,7 @@ table tbody tr:nth-child(even) {
     background-color: #f5f5f5;
     padding: 20px;
     /* border-radius: 12px; */
-    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
     height: fit-content;
     max-width: 32%;
 }
@@ -401,8 +400,11 @@ table tbody tr:nth-child(even) {
 
 .language-toggle {
     display: flex;
-    padding: 10px;
-    gap: 10px;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    flex-wrap: wrap;
+    margin-top: 0;
 }
 
 .language-toggle button {
@@ -424,9 +426,32 @@ table tbody tr:nth-child(even) {
     margin-right: 10%;
 }
 
+.logo,
+.language-toggle,
+.header-top {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
 @media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    nav {
+        margin-left: 0;
+        width: 100%;
+    }
+
     .language-toggle {
-        display: none;
+        margin: 10px 0 0 0;
+        justify-content: flex-start;
+    }
+
+    #main-menu {
+        flex-direction: column;
     }
 }
 /* Hero Slider */
@@ -814,58 +839,58 @@ footer {
 }
 
 /* modal pop up */
- /* Style untuk modal */
-        .modal {
-            display: none; /* Hidden by default */
-            position: fixed;
-            z-index: 1000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            overflow: auto;
-            background-color: rgba(0,0,0,0.5); /* Black background with opacity */
-            justify-content: center;
-            align-items: center;
-        }
+/* Style untuk modal */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5); /* Black background with opacity */
+    justify-content: center;
+    align-items: center;
+}
 
-        .modal-content {
-            background-color: #fff;
-            padding: 20px;
-            width: 100%;
-            max-width: 600px;
-            border-radius: 8px;
-            position: relative;
-        }
+.modal-content {
+    background-color: #fff;
+    padding: 20px;
+    width: 100%;
+    max-width: 600px;
+    border-radius: 8px;
+    position: relative;
+}
 
-        .search-input {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 15px;
-            border-radius: 5px;
-            border: 1px solid #ccc;
-        }
+.search-input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
 
-        .search-list {
-            max-height: 200px;
-            overflow-y: auto;
-            padding-left: 0;
-            list-style: none;
-        }
+.search-list {
+    max-height: 200px;
+    overflow-y: auto;
+    padding-left: 0;
+    list-style: none;
+}
 
-        .search-list li {
-            padding: 8px 0;
-            border-bottom: 1px solid #eee;
-        }
+.search-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
 
-        .search-list li:last-child {
-            border-bottom: none;
-        }
+.search-list li:last-child {
+    border-bottom: none;
+}
 
-        .modal-footer {
-            text-align: right;
-            margin-top: 15px;
-        }
+.modal-footer {
+    text-align: right;
+    margin-top: 15px;
+}
 
 /* spinner loading data */
 .spinner-container {
@@ -887,8 +912,12 @@ footer {
 }
 
 @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
 }
 
 /* Accessibility Widget */
@@ -941,9 +970,26 @@ footer {
     width: 100%;
 }
 
-    .btn-cari, .btn-ajukan { background-color: #800000; color: white; font-weight: 600; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; transition: background-color 0.3s ease; }
-    .btn-cari { margin-top: 10px; margin-bottom: 30px; display: inline-block; }
-    .btn-cari:hover, .btn-ajukan:hover { background-color: #374151; }
+.btn-cari,
+.btn-ajukan {
+    background-color: #800000;
+    color: white;
+    font-weight: 600;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.btn-cari {
+    margin-top: 10px;
+    margin-bottom: 30px;
+    display: inline-block;
+}
+.btn-cari:hover,
+.btn-ajukan:hover {
+    background-color: #374151;
+}
 
 /* Hover Speak Styles */
 [data-lang-id]:hover,
@@ -1557,8 +1603,11 @@ table.dataTable {
 }
 
 .box-berita-sidebar {
-    display: flex; gap: 16px; box-shadow: 0 0 10px #ccc; border-radius: 3px; padding: 16px; background-color: white;
+    display: flex;
+    gap: 16px;
+    box-shadow: 0 0 10px #ccc;
+    border-radius: 3px;
+    padding: 16px;
+    background-color: white;
     margin-bottom: 2%;
 }
-
-
