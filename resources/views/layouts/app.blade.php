@@ -53,6 +53,7 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
+    let currentAbortController = null;
 
     function ucwords(str) {
         return str.toLowerCase().replace(/\b\w/g, char => char.toUpperCase());
@@ -76,20 +77,30 @@
 
         if (query.length < 2) return;
 
+        // Batalkan request sebelumnya
+        if (currentAbortController) {
+            currentAbortController.abort();
+        }
+        currentAbortController = new AbortController();
+
         const token = await fetchGuestToken();
         if (!token) {
             listContainer.innerHTML = '<li>Token tidak tersedia.</li>';
             return;
         }
 
-        fetch(`/data/search?q=${encodeURIComponent(query)}`, {
-            headers: {
-                'Authorization': `Bearer ${token}`
-            }
-        })
-        .then(response => response.json())
-        .then(result => {
+        try {
+            const response = await fetch(`/data/search?q=${encodeURIComponent(query)}`, {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                },
+                signal: currentAbortController.signal
+            });
+
+            const result = await response.json();
             const data = result.data || [];
+            listContainer.innerHTML = '';
+
             if (data.length === 0) {
                 listContainer.innerHTML = '<li>Tidak ditemukan.</li>';
                 return;
@@ -104,13 +115,18 @@
                 li.innerHTML = `<a href="${item.url}" class="search-result-link">${formattedJudul} <span class="search-meta">(${formattedLabel})</span></a>`;
                 listContainer.appendChild(li);
             });
-        })
-        .catch(error => {
+
+        } catch (error) {
+            if (error.name === 'AbortError') {
+                // Request dibatalkan, tidak lakukan apa-apa
+                return;
+            }
             console.error('Error:', error);
             listContainer.innerHTML = '<li>Terjadi kesalahan.</li>';
-        });
+        }
     }
 </script>
+
 
 </body>
 {{-- load js/script.js --}}
