@@ -652,4 +652,38 @@ class PageController extends Controller
         return $result;
     }
 
+
+    public function getSearchData(Request $request)
+    {
+        $baseUrl = env('API_BASE_URL');
+        $search = $request->input('q');
+
+        // Validasi minimal input 2 huruf
+        if (strlen($search) < 2) {
+            return response()->json(['data' => []]);
+        }
+
+        // Endpoint Yii2: /api/search-webpages?q=...
+        $response = Http::get("$baseUrl/api/search-webpages", [
+            'q' => $search
+        ]);
+
+        if (!$response->ok()) {
+            return response()->json(['data' => [], 'error' => 'Gagal mengambil data dari API'], 500);
+        }
+
+        $data = $response->json();
+
+        return response()->json([
+            'data' => collect($data)->map(function ($item) {
+                return [
+                    'judul' => $item['judul'] ?? '',
+                    'url' => $item['url'] ?? '#',
+                    'type' => $item['type'] ?? 'Informasi Publik',
+                    'opd' => $item['opd'] ?? '',
+                ];
+            })->toArray()
+        ]);
+    }
+
 }

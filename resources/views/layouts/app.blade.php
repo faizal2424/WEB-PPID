@@ -42,13 +42,7 @@
 
             <input type="text" id="searchInput" class="search-input" placeholder="Cari Daftar atau Dokumen Informasi Publik" onkeyup="filterSearch()">
 
-            <ul id="searchList" class="search-list">
-                <li>Daftar Informasi Publik Kota Jakarta Selatan</li>
-                <li>Daftar Informasi Publik Badan Pengadaan</li>
-                <li>Daftar Informasi Publik PPID Provinsi DKI</li>
-                <li>Daftar Informasi Publik RSUD Pasar Minggu</li>
-                <li>Daftar Informasi Publik Dinas Kominfo</li>
-            </ul>
+            <ul id="searchList" class="search-list"></ul>
 
             <div class="modal-footer">
                 <button class="btn-ajukan" onclick="toggleSearchModal()">Tutup</button>
@@ -57,6 +51,69 @@
     </div>
     <!-- Sebelum </body> -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+    function ucwords(str) {
+        return str.toLowerCase().replace(/\b\w/g, char => char.toUpperCase());
+    }
+
+    async function fetchGuestToken() {
+        try {
+            const res = await fetch('/token');
+            const json = await res.json();
+            return json.token;
+        } catch (e) {
+            console.error('Gagal ambil token:', e);
+            return null;
+        }
+    }
+
+    async function filterSearch() {
+        const query = document.getElementById('searchInput').value.trim();
+        const listContainer = document.getElementById('searchList');
+        listContainer.innerHTML = '';
+
+        if (query.length < 2) return;
+
+        const token = await fetchGuestToken();
+        if (!token) {
+            listContainer.innerHTML = '<li>Token tidak tersedia.</li>';
+            return;
+        }
+
+        fetch(`/data/search?q=${encodeURIComponent(query)}`, {
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        })
+        .then(response => response.json())
+        .then(result => {
+            const data = result.data || [];
+            if (data.length === 0) {
+                listContainer.innerHTML = '<li>Tidak ditemukan.</li>';
+                return;
+            }
+
+            data.forEach(item => {
+                const li = document.createElement('li');
+                const typeLabel = item.type === 'Dokumen Informasi Publik' ? (item.opd || 'Dokumen') : item.type;
+                const formattedLabel = ucwords(typeLabel || '');
+                const formattedJudul = ucwords(item.judul || '');
+
+                li.innerHTML = `<a href="${item.url}" class="search-result-link">${formattedJudul} <span class="search-meta">(${formattedLabel})</span></a>`;
+                listContainer.appendChild(li);
+            });
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            listContainer.innerHTML = '<li>Terjadi kesalahan.</li>';
+        });
+    }
+</script>
+
+
+
 </body>
 {{-- load js/script.js --}}
 </html>
