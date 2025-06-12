@@ -104,27 +104,5 @@
         });
     });
 
-    async function logVisitor() {
-        try {
-            const token = await fetchGuestToken();
-
-            await fetch('/api/visitor', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
-                },
-                body: JSON.stringify({
-                    url: window.location.href,
-                    referer: document.referrer
-                })
-            });
-        } catch (err) {
-            console.error('Visitor logging failed:', err);
-        }
-    }
-
-    // Jalankan saat load pertama
-    logVisitor();
 
 </script>
