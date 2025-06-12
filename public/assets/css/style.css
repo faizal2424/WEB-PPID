@@ -1617,3 +1617,23 @@ table.dataTable {
     background-color: white;
     margin-bottom: 2%;
 }
+
+
+ .search-result-link {
+        display: block;
+        padding: 8px 12px;
+        color: #333;
+        text-decoration: none;
+        border-bottom: 1px solid #ddd;
+        transition: background-color 0.2s;
+    }
+
+    .search-result-link:hover {
+        background-color: #f0f0f0;
+        color: #000;
+    }
+
+    .search-meta {
+        font-size: 0.9em;
+        color: #666;
+    }
