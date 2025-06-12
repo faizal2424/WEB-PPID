@@ -25,7 +25,27 @@
     <script src="{{ asset('assets/js/script.js') }}?v={{ time() }}"></script>
 
     <script src="https://cdn.userway.org/widget.js" data-account="0DTAPuWwiZ"></script>
+<style>
+    .search-result-link {
+    display: block;
+    padding: 8px 12px;
+    color: #333;
+    text-decoration: none;
+    border-bottom: 1px solid #ddd;
+    transition: background-color 0.2s;
+}
 
+.search-result-link:hover {
+    background-color: #f0f0f0;
+    color: #000;
+}
+
+.search-meta {
+    font-size: 0.9em;
+    color: #666;
+}
+
+    </style>
 
 </head>
 @include('partials.header')
@@ -42,13 +62,7 @@
 
             <input type="text" id="searchInput" class="search-input" placeholder="Cari Daftar atau Dokumen Informasi Publik" onkeyup="filterSearch()">
 
-            <ul id="searchList" class="search-list">
-                <li>Daftar Informasi Publik Kota Jakarta Selatan</li>
-                <li>Daftar Informasi Publik Badan Pengadaan</li>
-                <li>Daftar Informasi Publik PPID Provinsi DKI</li>
-                <li>Daftar Informasi Publik RSUD Pasar Minggu</li>
-                <li>Daftar Informasi Publik Dinas Kominfo</li>
-            </ul>
+            <ul id="searchList" class="search-list"></ul>
 
             <div class="modal-footer">
                 <button class="btn-ajukan" onclick="toggleSearchModal()">Tutup</button>
@@ -57,6 +71,47 @@
     </div>
     <!-- Sebelum </body> -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    const API_BASE_URL = "{{ env('API_BASE_URL') }}";
+
+    function ucwords(str) {
+        return str.toLowerCase().replace(/\b\w/g, char => char.toUpperCase());
+    }
+    function filterSearch() {
+        const query = document.getElementById('searchInput').value.trim();
+        const listContainer = document.getElementById('searchList');
+        listContainer.innerHTML = '';
+
+        if (query.length < 2) return;
+
+        fetch(`${API_BASE_URL}/api/search-webpages?q=${encodeURIComponent(query)}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.length === 0) {
+                    listContainer.innerHTML = '<li>Tidak ditemukan.</li>';
+                    return;
+                }
+
+                data.forEach(item => {
+                    const li = document.createElement('li');
+                    const typeLabel = item.type === 'Dokumen Informasi Publik' ? (item.opd || 'Dokumen') : item.type;
+                    const formattedLabel = ucwords(typeLabel || '');
+                    const formattedJudul = ucwords(item.judul || '');
+
+                    li.innerHTML = `<a href="${item.url}" class="search-result-link">${formattedJudul} <span class="search-meta">(${formattedLabel})</span></a>`;
+
+                    listContainer.appendChild(li);
+                });
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                listContainer.innerHTML = '<li>Terjadi kesalahan.</li>';
+            });
+    }
+</script>
+>
+
 </body>
 {{-- load js/script.js --}}
 </html>
