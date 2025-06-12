@@ -3,49 +3,45 @@
 @section('content')
     <main class="container-ppid">
         <div class="judul text-center">
-            <h1>Statistik Layanan Informasi Publik</h1>
+            <h1>{{ __('statistik_layanan_informasi_publik.title') }}</h1>
         </div>
 
         <div class="container-section mt-4">
             <section class="isi-section">
-                <h2 class="text-center mb-4">( PPID Kabupaten )</h2>
+                <h2 class="text-center mb-4">{{ __('statistik_layanan_informasi_publik.subtitle') }}</h2>
 
                 <div class="row g-4">
-                    <!-- Chart 1 -->
                     <div class="col-md-4">
                         <div class="card shadow-sm h-100">
                             <div class="card-body text-center">
-                                <h5 class="card-title">Persentase Permohonan Selesai</h5>
+                                <h5 class="card-title">{{ __('statistik_layanan_informasi_publik.chart1') }}</h5>
                                 <canvas id="permohonanChart" style="max-height: 300px;"></canvas>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Chart 2 -->
                     <div class="col-md-4">
                         <div class="card shadow-sm h-100">
                             <div class="card-body text-center">
-                                <h5 class="card-title">Informasi Publik Berdasarkan Kategori</h5>
+                                <h5 class="card-title">{{ __('statistik_layanan_informasi_publik.chart2') }}</h5>
                                 <canvas id="kategoriChart" style="max-height: 300px;"></canvas>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Chart 3 -->
                     <div class="col-md-4">
                         <div class="card shadow-sm h-100">
                             <div class="card-body text-center">
-                                <h5 class="card-title">Alasan Permohonan Keberatan</h5>
+                                <h5 class="card-title">{{ __('statistik_layanan_informasi_publik.chart3') }}</h5>
                                 <canvas id="keberatanChart" style="max-height: 300px;"></canvas>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Chart 4 -->
                 <div class="card shadow-sm mt-5">
                     <div class="card-body">
-                        <h5 class="card-title text-center">Statistik Permohonan Selesai 7 Bulan Terakhir</h5>
+                        <h5 class="card-title text-center">{{ __('statistik_layanan_informasi_publik.chart4') }}</h5>
                         <canvas id="statistikBulananChart" style="max-height: 400px;"></canvas>
                     </div>
                 </div>
