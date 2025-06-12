@@ -3,180 +3,94 @@
 @section('content')
     <main class="container-ppid">
         <div class="judul">
-            <h1>Bupati Semarang</h1>
+            <h1>{{ __('bupati_pemkab.title') }}</h1>
         </div>
 
         <div class="container-section">
             <section class="isi-section">
-                <h2>Bupati</h2>
-                <img src="{{ asset('img/pemkab/bupati.jpg') }}" style="max-width: 20%" alt="Bupati Semarang" class="bupati-img">
+                <h2>{{ __('bupati_pemkab.heading') }}</h2>
+                <img src="{{ asset('img/pemkab/bupati.jpg') }}" style="max-width: 20%" alt="{{ __('bupati_pemkab.alt') }}" class="bupati-img">
 
                 <div class="riwayat-hidup">
-                    <h3>Riwayat Hidup</h3>
+                    <h3>{{ __('bupati_pemkab.bio_title') }}</h3>
                     <table>
-                        <tr>
-                            <td class="label">Nama</td>
-                            <td class="value">H. Ngesti Nugraha, S.H., M.H</td>
-                        </tr>
-                        <tr>
-                            <td class="label">Tempat, Tanggal Lahir</td>
-                            <td class="value">Kab. Semarang, 22 November 1970</td>
-                        </tr>
-                        <tr>
-                            <td class="label">Agama</td>
-                            <td class="value">Islam</td>
-                        </tr>
-                        <tr>
-                            <td class="label">Istri</td>
-                            <td class="value">Hj. Peni Yulianingsih</td>
-                        </tr>
-                        <tr>
-                            <td class="label">Alamat</td>
-                            <td class="value">Dusun Gedad RT 10/RW 01, Desa Wates, Kecamatan Getasan, Kabupaten Semarang</td>
-                        </tr>
+                        @foreach(__('bupati_pemkab.bio') as $label => $value)
+                            <tr>
+                                <td class="label">{{ $label }}</td>
+                                <td class="value">{{ $value }}</td>
+                            </tr>
+                        @endforeach
                     </table>
                 </div>
 
                 <div class="riwayat-pendidikan">
-                    <h3>Riwayat Pendidikan</h3>
+                    <h3>{{ __('bupati_pemkab.education_title') }}</h3>
                     <table class="datatable-profil">
                         <thead>
                             <tr>
                                 <th>No</th>
-                                <th>Jenjang</th>
-                                <th>Nama Sekolah</th>
-                                <th>Lulus Tahun</th>
+                                <th>{{ __('bupati_pemkab.education_headers.level') }}</th>
+                                <th>{{ __('bupati_pemkab.education_headers.school') }}</th>
+                                <th>{{ __('bupati_pemkab.education_headers.year') }}</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td>1</td>
-                                <td>SD</td>
-                                <td>SD Negeri Getasan II</td>
-                                <td>1983</td>
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td>SMP</td>
-                                <td>SMP Negeri 1 Getasan</td>
-                                <td>1986</td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td>SMA</td>
-                                <td>SMA Theresiana Salatiga</td>
-                                <td>1989</td>
-                            </tr>
-                            <tr>
-                                <td>4</td>
-                                <td>S1</td>
-                                <td>Universitas Slamet Riyadi Surakarta</td>
-                                <td>2009</td>
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td>S2</td>
-                                <td>Universitas Diponegoro Semarang</td>
-                                <td>2019</td>
-                            </tr>
+                            @foreach(__('bupati_pemkab.education') as $edu)
+                                <tr>
+                                    <td>{{ $loop->iteration }}</td>
+                                    <td>{{ $edu['level'] }}</td>
+                                    <td>{{ $edu['school'] }}</td>
+                                    <td>{{ $edu['year'] }}</td>
+                                </tr>
+                            @endforeach
                         </tbody>
                     </table>
                 </div>
 
                 <div class="riwayat-kerja">
-                    <h3>Pengalaman Kerja</h3>
+                    <h3>{{ __('bupati_pemkab.work_title') }}</h3>
                     <table class="datatable-profil">
                         <thead>
                             <tr>
                                 <th>No</th>
-                                <th>Nama Organisasi</th>
-                                <th>Jabatan</th>
-                                <th>Mulai</th>
+                                <th>{{ __('bupati_pemkab.work_headers.org') }}</th>
+                                <th>{{ __('bupati_pemkab.work_headers.position') }}</th>
+                                <th>{{ __('bupati_pemkab.work_headers.period') }}</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td>1</td>
-                                <td>DPRD Kab. Semarang</td>
-                                <td>Anggota</td>
-                                <td>2004 – 2009</td>
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td>DPRD Kab. Semarang</td>
-                                <td>Sekretaris Komisi C</td>
-                                <td>2009 – 2014</td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td>DPRD Kab. Semarang</td>
-                                <td>Ketua Komisi C</td>
-                                <td>2014 – 2015</td>
-                            </tr>
-                            <tr>
-                                <td>4</td>
-                                <td>Wakil Bupati Semarang</td>
-                                <td>Wakil Bupati</td>
-                                <td>2016 – 2021</td>
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td>Bupati Semarang</td>
-                                <td>Bupati</td>
-                                <td>2021 – 2025</td>
-                            </tr>
+                            @foreach(__('bupati_pemkab.work') as $job)
+                                <tr>
+                                    <td>{{ $loop->iteration }}</td>
+                                    <td>{{ $job['org'] }}</td>
+                                    <td>{{ $job['position'] }}</td>
+                                    <td>{{ $job['period'] }}</td>
+                                </tr>
+                            @endforeach
                         </tbody>
                     </table>
                 </div>
 
                 <div class="riwayat-organisasi">
-                    <h3>Pengalaman Organisasi</h3>
+                    <h3>{{ __('bupati_pemkab.org_title') }}</h3>
                     <table class="datatable-profil">
                         <thead>
                             <tr>
                                 <th>No</th>
-                                <th>Nama Organisasi</th>
-                                <th>Jabatan</th>
-                                <th>Mulai</th>
+                                <th>{{ __('bupati_pemkab.org_headers.org') }}</th>
+                                <th>{{ __('bupati_pemkab.org_headers.position') }}</th>
+                                <th>{{ __('bupati_pemkab.org_headers.year') }}</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td>1</td>
-                                <td>Bankorcam Pdi Promega Kec. Getasan</td>
-                                <td>-</td>
-                                <td>1998</td>
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td>PAC PDI Perjuangan Kec. Getasan</td>
-                                <td>Wakil Ketua</td>
-                                <td>1999</td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td>PAC PDI Perjuangan Kec. Getasan</td>
-                                <td>Ketua</td>
-                                <td>2004</td>
-                            </tr>
-                            <tr>
-                                <td>4</td>
-                                <td>PAC PDI Perjuangan Kec. Getasan</td>
-                                <td>Ketua</td>
-                                <td>2009</td>
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td>DPC PDI Perjuangan Kab. Semarang</td>
-                                <td>Bendahara</td>
-                                <td>2014</td>
-                            </tr>
-                            <tr>
-                                <td>6</td>
-                                <td>DPC PDI Perjuangan Kab. Semarang</td>
-                                <td>Ketua</td>
-                                <td>2019</td>
-                            </tr>
+                            @foreach(__('bupati_pemkab.organization') as $org)
+                                <tr>
+                                    <td>{{ $loop->iteration }}</td>
+                                    <td>{{ $org['org'] }}</td>
+                                    <td>{{ $org['position'] }}</td>
+                                    <td>{{ $org['year'] }}</td>
+                                </tr>
+                            @endforeach
                         </tbody>
                     </table>
                 </div>
@@ -184,7 +98,7 @@
 
             <!-- Sidebar Berita -->
             <aside class="sidebar-kanan">
-                <h2>Berita</h2>
+                <h2>{{ __('bupati_pemkab.news_title') }}</h2>
                 @include('components.berita-slider-ppid', ['beritaPPID' => $beritaPPID])
             </aside>
         </div>
