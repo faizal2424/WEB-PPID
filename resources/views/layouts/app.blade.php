@@ -112,8 +112,6 @@
     }
 </script>
 
-
-
 </body>
 {{-- load js/script.js --}}
 </html>

@@ -16,7 +16,7 @@
         </div>
 
         <div class="footer-social">
-            <p>{{ __('messages.visit_this_month', ['count' => '49,746']) }}</p>
+            <p id="visitorCount">{{ __('messages.visit_this_month', ['count' => '...']) }}</p>
             <h4>{{ __('messages.social_media') }}</h4>
             <a href="https://www.instagram.com/ppidkabsemarang" target="_blank" aria-label="Instagram"><img src="{{ asset('img/icon/instagram.png') }}" alt="Ikon Instagram"></a>
             <a href="https://www.youtube.com/@kominfokabupatensemarang2952" target="_blank" aria-label="Youtube"><img src="{{ asset('img/icon/youtube.png') }}" alt="Ikon Youtube"></a>
@@ -70,4 +70,61 @@
             info: true
         });
     });
+</script>
+
+<script>
+    async function fetchGuestToken() {
+        try {
+            const res = await fetch('/token');
+            const json = await res.json();
+            return json.token;
+        } catch (e) {
+            console.error('Gagal ambil token:', e);
+            return null;
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        const token = await fetchGuestToken();
+        if (!token) return;
+
+        fetch("{{ route('visitor.count') }}", {
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        })
+        .then(res => res.json())
+        .then(data => {
+            const formatted = new Intl.NumberFormat('id-ID').format(data.count || 0);
+            const message = `{{ __('messages.visit_this_month', ['count' => ':count']) }}`.replace(':count', formatted);
+            document.getElementById('visitorCount').innerHTML = message;
+        })
+        .catch(err => {
+            console.error('Gagal ambil visitor count', err);
+        });
+    });
+
+    async function logVisitor() {
+        try {
+            const token = await fetchGuestToken();
+
+            await fetch('/api/visitor', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    url: window.location.href,
+                    referer: document.referrer
+                })
+            });
+        } catch (err) {
+            console.error('Visitor logging failed:', err);
+        }
+    }
+
+    // Jalankan saat load pertama
+    logVisitor();
+
 </script>

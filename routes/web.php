@@ -86,6 +86,15 @@ Route::get('/data/search', [PageController::class, 'getSearchData'])
 ->middleware(GuestTokenMiddleware::class)
 ->name('search.data');
 
+Route::get('/data/visitor', [PageController::class, 'getVisitorData'])
+->middleware(GuestTokenMiddleware::class)
+->name('visitor.data');
+
+
+Route::get('/data/visitor-count', [PageController::class, 'getVisitorCount'])
+    ->middleware(GuestTokenMiddleware::class)
+    ->name('visitor.count');
+
 // Route untuk API data  informasi publik
 Route::get('/data/informasi-publik', [PageController::class, 'getDataInformasiPublik'])
 ->middleware(GuestTokenMiddleware::class)
