@@ -3,7 +3,7 @@
 @section('content')
 <main class="container-ppid">
     <div class="judul mb-4">
-        <h1 class="text-center">Laporan PPID</h1>
+        <h1 class="text-center">{{ __('laporan_ppid.judul') }}</h1>
     </div>
 
     <div class="container-section d-flex justify-content-center">
@@ -14,7 +14,7 @@
                 </div>
 
                 <div class="d-flex justify-content-center mt-4">
-                    <nav style="background-color: white !important; ">
+                    <nav style="background-color: white !important;">
                         <ul class="pagination" id="pagination" style="gap: 0px !important;"></ul>
                     </nav>
                 </div>
@@ -23,6 +23,7 @@
     </div>
 </main>
 @endsection
+
 @push('scripts')
 <script>
     async function fetchGuestToken() {
@@ -47,7 +48,7 @@
             const items = json.data || [];
 
             if (items.length === 0) {
-                container.innerHTML = `<div class="col"><p>Tidak ada laporan ditemukan.</p></div>`;
+                container.innerHTML = `<div class="col"><p>{{ __('laporan_ppid.tidak_ada_data') }}</p></div>`;
                 return;
             }
 
@@ -63,12 +64,14 @@
                 let html = '';
                 currentItems.forEach(item => {
                     html += `
-                    <div class="col laporan-item">
-                        <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#laporanModal" onclick="openLaporanModal('${item.file_laporan}', '${item.title}')">
-                            <img src="${item.cover_image}" alt="Cover Laporan">
-                        </a>
-                        <div class="laporan-title"><center><b>${item.title}</b></center></div>
-                    </div>`;
+                        <div class="col laporan-item">
+                            <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#laporanModal"
+                                onclick="openLaporanModal('${item.file_laporan}', '${item.title}')">
+                                <img src="${item.cover_image}" alt="Cover Laporan">
+                            </a>
+                            <div class="laporan-title"><center><b>${item.title}</b></center></div>
+                        </div>
+                    `;
                 });
 
                 container.innerHTML = html;
@@ -81,12 +84,12 @@
                     paginationHtml += `
                         <li class="page-item ${i === currentPage ? 'active' : ''}">
                             <a class="page-link" href="#">${i}</a>
-                        </li>`;
+                        </li>
+                    `;
                 }
 
                 pagination.innerHTML = paginationHtml;
 
-                // Event handler
                 pagination.querySelectorAll('a').forEach((link, index) => {
                     link.addEventListener('click', (e) => {
                         e.preventDefault();
@@ -97,33 +100,31 @@
                 });
             }
 
-            // First render
             renderPage(currentPage);
             renderPagination();
 
         } catch (error) {
             console.error('Gagal mengambil data laporan:', error);
-            container.innerHTML = `<div class="col"><p class="text-danger">Gagal memuat data laporan.</p></div>`;
+            container.innerHTML = `<div class="col"><p class="text-danger">{{ __('laporan_ppid.gagal_memuat') }}</p></div>`;
         }
     }
 
     document.addEventListener('DOMContentLoaded', loadLaporans);
 
     function openLaporanModal(fileUrl, title) {
-            document.getElementById('laporanModalLabel').innerText = title;
-            document.getElementById('modalPdf').src = fileUrl;
-        }
+        document.getElementById('laporanModalLabel').innerText = title;
+        document.getElementById('modalPdf').src = fileUrl;
+    }
 </script>
 @endpush
-
 
 <!-- Modal -->
 <div class="modal fade" id="laporanModal" tabindex="-1" aria-labelledby="laporanModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-lg modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="laporanModalLabel">Pratinjau Laporan</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        <h5 class="modal-title" id="laporanModalLabel">{{ __('laporan_ppid.modal_judul') }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('laporan_ppid.tutup') }}"></button>
       </div>
       <div class="modal-body p-0">
         <iframe id="modalPdf" src="" width="100%" height="600px" style="border: none;"></iframe>

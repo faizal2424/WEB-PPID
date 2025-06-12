@@ -3,7 +3,7 @@
 @section('content')
     <main class="container-ppid">
         <div class="judul">
-            <h1>Kontak Kami</h1>
+            <h1>{{ __('kontak.title') }}</h1>
         </div>
 
         <div class="container-section">
@@ -16,23 +16,20 @@
                         width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade">
                     </iframe>
-
                 </div>
 
                 <div class="kontak-info" style="margin-top: 20px;">
-                    <h2>PPID Pemerintah Kabupaten Semarang</h2>
-                    <p>
-                        Jl. Diponegoro No. 14, Gedung D, Ungaran, Kab.Semarang
-                    </p>
-                    <p><strong>Telp:</strong> (024) 123 4567 </p>
-                    <p><strong>Fax:</strong> (024) 123 4568</p>
-                    <p><strong>Email:</strong> ppid@semarangkab.go.id</p>
+                    <h2>{{ __('kontak.office_name') }}</h2>
+                    <p>{{ __('kontak.address') }}</p>
+                    <p><strong>{{ __('kontak.phone') }}</strong> {{ __('kontak.phone_number') }}</p>
+                    <p><strong>{{ __('kontak.fax') }}</strong> {{ __('kontak.fax_number') }}</p>
+                    <p><strong>{{ __('kontak.email') }}</strong> <a href="mailto:{{ __('kontak.email_address') }}">{{ __('kontak.email_address') }}</a></p>
                 </div>
             </section>
 
             <!-- Sidebar Berita -->
             <aside class="sidebar-kanan">
-                <h2>Berita</h2>
+                <h2>{{ __('kontak.news_title') }}</h2>
                 @include('components.berita-slider-ppid', ['beritaPPID' => $beritaPPID])
             </aside>
         </div>
