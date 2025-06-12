@@ -3,19 +3,19 @@
 @section('content')
     <main class="container-ppid">
         <div class="judul">
-            <h1>Daftar Organisasi Perangkat Daerah (OPD)</h1>
+            <h1>{{ __('daftar_opd_pemkab.title') }}</h1>
         </div>
 
-       <div class="container-section d-flex justify-content-center">
-            <section class="isi-section w-100" >
+        <div class="container-section d-flex justify-content-center">
+            <section class="isi-section w-100">
                 <table id="opd-table" class="display table-center-th table-rounded" width="100%">
                     <thead>
                         <tr>
                             <th>#</th>
-                            <th>Jenis OPD / Unit Kerja</th>
-                            <th>Nama OPD / Unit Kerja</th>
-                            <th>Alamat</th>
-                            <th>Kontak</th>
+                            <th>{{ __('daftar_opd_pemkab.headers.jenis') }}</th>
+                            <th>{{ __('daftar_opd_pemkab.headers.nama') }}</th>
+                            <th>{{ __('daftar_opd_pemkab.headers.alamat') }}</th>
+                            <th>{{ __('daftar_opd_pemkab.headers.kontak') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -28,58 +28,53 @@
 @endsection
 
 @push('scripts')
-    <script>
-        async function fetchGuestToken() {
-            const res = await fetch('/token');
-            const json = await res.json();
-            return json.token;
-        }
+<script>
+    async function fetchGuestToken() {
+        const res = await fetch('/token');
+        const json = await res.json();
+        return json.token;
+    }
 
-        $(document).ready(async function() {
-            const token = await fetchGuestToken();
+    $(document).ready(async function () {
+        const token = await fetchGuestToken();
 
-            $('#opd-table').DataTable({
-                processing: true,
-                serverSide: true,
-                responsive: true,
-                autoWidth: false,
-                ajax: {
-                    url: '{{ route('opd.data') }}',
-                    type: 'GET',
-                    headers: {
-                        'Authorization': 'Bearer ' + token
-                    },
-                    dataSrc: 'data'
+        $('#opd-table').DataTable({
+            processing: true,
+            serverSide: true,
+            responsive: true,
+            autoWidth: false,
+            ajax: {
+                url: '{{ route('opd.data') }}',
+                type: 'GET',
+                headers: {
+                    'Authorization': 'Bearer ' + token
                 },
-                columns: [{
-                        data: null,
-                        render: function(data, type, row, meta) {
-                            return meta.row + meta.settings._iDisplayStart + 1;
-                        }
-                    },
-                    {
-                        data: 'jenis_opd'
-                    },
-                    {
-                        data: 'nama_opd'
-                    },
-                    {
-                        data: 'alamat'
-                    },
-                    {
-                        data: 'kontak',
-                        render: function(data) {
-                            return `
+                dataSrc: 'data'
+            },
+            columns: [
+                {
+                    data: null,
+                    render: function (data, type, row, meta) {
+                        return meta.row + meta.settings._iDisplayStart + 1;
+                    }
+                },
+                { data: 'jenis_opd' },
+                { data: 'nama_opd' },
+                { data: 'alamat' },
+                {
+                    data: 'kontak',
+                    render: function (data) {
+                        return `
                             📞 ${data.telepon ?? '-'}<br>
                             📱 ${data.whatsapp ?? '-'}<br>
                             📧 <a href="mailto:${data.email}">${data.email}</a><br>
                             🌐 <a href="${data.website}" target="_blank">${data.website}</a>
                         `;
-                        },
-                        orderable: false
-                    }
-                ]
-            });
+                    },
+                    orderable: false
+                }
+            ]
         });
-    </script>
+    });
+</script>
 @endpush
