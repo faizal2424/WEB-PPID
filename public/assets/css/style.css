@@ -264,7 +264,7 @@ nav ul li ul li ul {
     display: block;
     margin: 30px auto;
     border-radius: 8px;
-    box-shadow: 0 4px 12px rgb(0 0 0 / 79%);
+    box-shadow: 4px 4px 20px 4px rgb(0 0 0 / 79%);
 }
 
 .isi-section p,
@@ -1618,22 +1618,21 @@ table.dataTable {
     margin-bottom: 2%;
 }
 
+.search-result-link {
+    display: block;
+    padding: 8px 12px;
+    color: #333;
+    text-decoration: none;
+    border-bottom: 1px solid #ddd;
+    transition: background-color 0.2s;
+}
 
- .search-result-link {
-        display: block;
-        padding: 8px 12px;
-        color: #333;
-        text-decoration: none;
-        border-bottom: 1px solid #ddd;
-        transition: background-color 0.2s;
-    }
+.search-result-link:hover {
+    background-color: #f0f0f0;
+    color: #000;
+}
 
-    .search-result-link:hover {
-        background-color: #f0f0f0;
-        color: #000;
-    }
-
-    .search-meta {
-        font-size: 0.9em;
-        color: #666;
-    }
+.search-meta {
+    font-size: 0.9em;
+    color: #666;
+}
