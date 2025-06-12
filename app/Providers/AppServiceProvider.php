@@ -28,5 +28,9 @@ class AppServiceProvider extends ServiceProvider
             // Tambahkan middleware SetLocale ke semua route 'web'
             Route::pushMiddlewareToGroup('web', SetLocale::class);
         });
+
+         Route::middleware('api')
+        ->prefix('api')
+        ->group(base_path('routes/api.php'));
     }
 }

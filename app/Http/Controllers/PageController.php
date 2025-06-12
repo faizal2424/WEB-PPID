@@ -686,4 +686,72 @@ class PageController extends Controller
         ]);
     }
 
+    public function getVisitorData(Request $request)
+    {
+        $baseUrl = env('API_BASE_URL');
+        $month = date('Y-m'); // Contoh: 2025-06
+
+        $response = Http::get("$baseUrl/api/visitor-stats", [
+            'month' => $month
+        ]);
+
+        if (!$response->ok()) {
+            return response()->json(['data' => [], 'error' => 'Gagal mengambil data visitor'], 500);
+        }
+
+        return response()->json([
+            'data' => $response->json()
+        ]);
+    }
+
+    public function getVisitorCount()
+    {
+        $baseUrl = env('API_BASE_URL');
+        $month = date('Y-m');
+
+        $response = Http::get("$baseUrl/api/visitor-stats", [
+            'month' => $month,
+            'count' => 1,
+            'type' => 'Frontend'
+        ]);
+
+        if (!$response->ok()) {
+            return response()->json(['count' => 0, 'error' => 'Gagal ambil count'], 500);
+        }
+
+        return response()->json([
+            'count' => $response->json()['count'] ?? 0
+        ]);
+    }
+
+    public function sendVisitorData(Request $request)
+    {
+        $baseUrl = env('API_BASE_URL');
+
+        // Ambil data yang dibutuhkan
+        $ipAddress = $request->ip();
+        $userAgent = $request->userAgent();
+        $type = 'Frontend'; // Bisa diubah sesuai kebutuhan atau logika
+
+        $response = Http::asForm()->post("$baseUrl/api/visitor-stats", [
+            'url' => $request->input('url'),
+            'referer' => $request->input('referer'),
+            'userIP' => $ipAddress,
+            'userAgent' => $userAgent,
+            'userType' => $type,
+        ]);
+
+        if (!$response->ok()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Gagal mengirim data ke API visitor',
+                'error' => $response->body(),
+            ], $response->status());
+        }
+
+        return response()->json($response->json());
+    }
+
+
+
 }
