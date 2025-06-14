@@ -98,50 +98,6 @@
         <button class="btn" onclick="toggleSearchModal()"><i class="fa fa-search" aria-hidden="true"></i></button>
         <button onclick="window.location='{{ route('setLanguage', 'id') }}'" aria-label="{{ __('messages.bahasa_indonesia') }}">ID</button>
         <button onclick="window.location='{{ route('setLanguage', 'en') }}'" aria-label="{{ __('messages.english') }}">EN</button>
-
-        <!-- Google Translate Custom Button -->
-        {{-- <div id="google_translate_element" style="display: inline-block;"></div> --}}
     </div>
 
 </header>
-<script type="text/javascript">
-    function googleTranslateElementInit() {
-        new google.translate.TranslateElement({
-            pageLanguage: 'id',
-            includedLanguages: 'id,en,jv', // tambah bahasa sesuai kebutuhan
-            layout: google.translate.TranslateElement.InlineLayout.SIMPLE
-        }, 'google_translate_element');
-    }
-        document.addEventListener('DOMContentLoaded', function () {
-        const menuToggle = document.getElementById('menu-toggle');
-        const mainMenu = document.getElementById('main-menu');
-        menuToggle.addEventListener('click', function () {
-            mainMenu.classList.toggle('active');
-        });
-    });
-</script>
-
-<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-<style>
-    /* Sembunyikan label "Select Language" */
-#google_translate_element .goog-te-gadget span {
-    display: none;
-}
-
-/* Ubah dropdown menjadi tombol bergaya */
-#google_translate_element select {
-    background-color: #8b0719;
-    color: #212529;
-    border: 1px solid #ced4da;
-    border-radius: 4px;
-    padding: 5px 10px;
-    font-size: 14px;
-    cursor: pointer;
-    font-family: inherit;
-    transition: background-color 0.2s ease;
-}
-
-#google_translate_element select:hover {
-    background-color: #e2e6ea;
-}
-</style>

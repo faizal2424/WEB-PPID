@@ -751,7 +751,20 @@ class PageController extends Controller
 
         return response()->json($response->json());
     }
+    public function getDataStatistikLayanan(Request $request)
+    {
+        $baseUrl = env('API_BASE_URL');
 
+        $response = Http::get("$baseUrl/api/webpages-statistik/chart-data");
+
+        if (!$response->ok()) {
+            return response()->json(['data' => [], 'error' => 'Gagal mengambil data statistik'], 500);
+        }
+
+        return response()->json([
+            'data' => $response->json()
+        ]);
+    }
 
 
 }

@@ -68,8 +68,6 @@
                         'Serta Merta': '#FF851B',
                         'Dikecualikan': '#FF4136'
                     };
-
-
                     const alasanColors = {
                         'Penolakan atas permintaan informasi': '#001f3f',
                         'Tidak ditanggapinya permintaan informasi': '#3D9970',
@@ -80,17 +78,31 @@
                         'Pengenaan biaya tidak wajar': '#AAAAAA'
                     };
 
-                    const baseUrlApi = "{{ env('API_BASE_URL') }}";
-                    const url = `${baseUrlApi}/api/webpages-statistik/chart-data`;
+                    const statistikLayananUrl = "{{ route('statistiklayanan.data') }}";
 
-                    $.ajax({
-                        url: url,
-                        method: 'GET',
-                        dataType: 'json',
-                        success: function(response) {
-                            const statusArray = response.status;
+                    async function fetchGuestToken() {
+                        const res = await fetch('/token');
+                        const json = await res.json();
+                        return json.token;
+                    }
 
-                            // Ubah array status menjadi map (nama => jumlah)
+                    async function fetchStatistikLayanan() {
+                        try {
+                            const token = await fetchGuestToken();
+
+                            const response = await fetch(statistikLayananUrl, {
+                                method: 'GET',
+                                headers: {
+                                    'Authorization': `Bearer ${token}`,
+                                    'Accept': 'application/json'
+                                }
+                            });
+
+                            if (!response.ok) throw new Error('Gagal ambil data statistik');
+
+                            const json = await response.json();
+                            const statusArray = json.data.status || [];
+
                             const statusMap = {};
                             let selesai = 0;
                             let dalamProses = 0;
@@ -98,7 +110,6 @@
                             statusArray.forEach(item => {
                                 const status = item.status_verifikasi;
                                 const jumlah = parseInt(item.jumlah);
-
                                 statusMap[status] = jumlah;
 
                                 if (status === 'Disetujui') {
@@ -108,58 +119,19 @@
                                 }
                             });
 
-                            // renderStatusPieChart(statusMap);
                             renderPermohonanChart(selesai, dalamProses);
-
-                            // kategori
-                            const kategoriData = response.kategori;
-                            renderKategoriChart(kategoriData);
-
-                            // alasan
-                            renderAlasanKeberatanChart(response.alasan);
-
-                            // permohonan selesai
-                             renderStatistikBulananChart(response.permohonan_selesai);
-                        },
-                        error: function(xhr, status, error) {
-                            console.error('Gagal memuat data chart:', error);
+                            renderKategoriChart(json.data.kategori || []);
+                            renderAlasanKeberatanChart(json.data.alasan || []);
+                            renderStatistikBulananChart(json.data.permohonan_selesai || []);
+                        } catch (error) {
+                            console.error('Error saat fetch data:', error);
                         }
-                    });
-
-                    function renderStatusPieChart(statusData) {
-                        const labels = [];
-                        const chartData = [];
-                        const colors = [];
-
-                        for (const status of statusTypes) {
-                            const jumlah = statusData[status] || 0;
-                            labels.push(`${status} (${jumlah})`);
-                            chartData.push(jumlah);
-                            colors.push(statusColors[status]);
-                        }
-
-                        new Chart(document.getElementById("statusChart"), {
-                            type: 'doughnut',
-                            data: {
-                                labels: labels,
-                                datasets: [{
-                                    data: chartData,
-                                    backgroundColor: colors,
-                                    hoverOffset: 4
-                                }]
-                            },
-                            options: {
-                                responsive: true,
-                                maintainAspectRatio: false,
-                                plugins: {
-                                    legend: {
-                                        position: 'bottom'
-                                    }
-                                }
-                            }
-                        });
                     }
 
+                    document.addEventListener('DOMContentLoaded', fetchStatistikLayanan);
+                </script>
+
+                <script>
                     function renderPermohonanChart(selesai, dalamProses) {
                         new Chart(document.getElementById("permohonanChart"), {
                             type: 'doughnut',

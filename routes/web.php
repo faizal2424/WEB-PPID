@@ -104,6 +104,10 @@ Route::get('/data/laporan-ppid', [PageController::class, 'getDataLaporanPpid'])
 ->middleware(GuestTokenMiddleware::class)
 ->name('laporanppid.data');
 
+Route::get('/data/statistk-layanan', [PageController::class, 'getDataStatistikLayanan'])
+->middleware(GuestTokenMiddleware::class)
+->name('statistiklayanan.data');
+
 Route::get('/data/survey-ppid', [PageController::class, 'getDataSurveyPpid'])
 ->middleware(GuestTokenMiddleware::class)
 ->name('surveyppid.data');
