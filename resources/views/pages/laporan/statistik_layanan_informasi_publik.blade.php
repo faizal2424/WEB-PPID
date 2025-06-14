@@ -11,15 +11,22 @@
                 <h2 class="text-center mb-4">{{ __('statistik_layanan_informasi_publik.subtitle') }}</h2>
 
                 <div class="row g-4">
-                    <div class="col-md-4">
+                    {{-- <div class="col-md-4">
                         <div class="card shadow-sm h-100">
                             <div class="card-body text-center">
                                 <h5 class="card-title">{{ __('statistik_layanan_informasi_publik.chart1') }}</h5>
                                 <canvas id="statusChart" style="max-height: 300px;"></canvas>
                             </div>
                         </div>
+                    </div> --}}
+                    <div class="col-md-4">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">{{ __('statistik_layanan_informasi_publik.chart1') }}</h5>
+                                <canvas id="permohonanChart" style="max-height: 300px;"></canvas>
+                            </div>
+                        </div>
                     </div>
-
                     <div class="col-md-4">
                         <div class="card shadow-sm h-100">
                             <div class="card-body text-center">
@@ -55,36 +62,80 @@
                         'Disetujui': '#63ff93',
                         'Ditolak': '#FF6384'
                     };
+                    const kategoriColors = {
+                        'Setiap Saat': '#001f3f',
+                        'Berkala': '#0074D9',
+                        'Serta Merta': '#FF851B',
+                        'Dikecualikan': '#FF4136'
+                    };
+
+
+                    const alasanColors = {
+                        'Penolakan atas permintaan informasi': '#001f3f',
+                        'Tidak ditanggapinya permintaan informasi': '#3D9970',
+                        'Tidak dipenuhinya permintaan informasi': '#FFDC00',
+                        'Penyampaian informasi melebihi waktu': '#DDDDDD',
+                        'Tidak disediakannya informasi berkala': '#0074D9',
+                        'Permintaan informasi tidak sesuai': '#FF851B',
+                        'Pengenaan biaya tidak wajar': '#AAAAAA'
+                    };
 
                     const baseUrlApi = "{{ env('API_BASE_URL') }}";
                     const url = `${baseUrlApi}/api/webpages-statistik/chart-data`;
 
-                    // GET data dari API
                     $.ajax({
                         url: url,
                         method: 'GET',
                         dataType: 'json',
-                        success: function(data) {
-                            renderStatusPieChart(data.status);
-                            renderPermohonanChart(data.selesai, data.dalam_proses);
+                        success: function(response) {
+                            const statusArray = response.status;
+
+                            // Ubah array status menjadi map (nama => jumlah)
+                            const statusMap = {};
+                            let selesai = 0;
+                            let dalamProses = 0;
+
+                            statusArray.forEach(item => {
+                                const status = item.status_verifikasi;
+                                const jumlah = parseInt(item.jumlah);
+
+                                statusMap[status] = jumlah;
+
+                                if (status === 'Disetujui') {
+                                    selesai += jumlah;
+                                } else {
+                                    dalamProses += jumlah;
+                                }
+                            });
+
+                            // renderStatusPieChart(statusMap);
+                            renderPermohonanChart(selesai, dalamProses);
+
+                            // kategori
+                            const kategoriData = response.kategori;
+                            renderKategoriChart(kategoriData);
+
+                            // alasan
+                            renderAlasanKeberatanChart(response.alasan);
+
+                            // permohonan selesai
+                             renderStatistikBulananChart(data.permohonan_selesai);
                         },
                         error: function(xhr, status, error) {
                             console.error('Gagal memuat data chart:', error);
                         }
                     });
 
-                    // Chart 1: Status Permohonan Pie Chart
                     function renderStatusPieChart(statusData) {
                         const labels = [];
                         const chartData = [];
                         const colors = [];
 
                         for (const status of statusTypes) {
-                            if (statusData[status] !== undefined) {
-                                labels.push(`${status} (${statusData[status]})`);
-                                chartData.push(statusData[status]);
-                                colors.push(statusColors[status]);
-                            }
+                            const jumlah = statusData[status] || 0;
+                            labels.push(`${status} (${jumlah})`);
+                            chartData.push(jumlah);
+                            colors.push(statusColors[status]);
                         }
 
                         new Chart(document.getElementById("statusChart"), {
@@ -109,105 +160,127 @@
                         });
                     }
 
-                    // Chart 1: Persentase Permohonan Selesai
-                    new Chart(document.getElementById("permohonanChart"), {
-                        type: 'doughnut',
-                        data: {
-                            labels: ['Selesai (4791)', 'Dalam Proses (90)'],
-                            datasets: [{
-                                data: [4791, 90],
-                                backgroundColor: ['#28a745', '#dcdcdc'],
-                                hoverOffset: 4
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            plugins: {
-                                legend: {
-                                    position: 'bottom'
+                    function renderPermohonanChart(selesai, dalamProses) {
+                        new Chart(document.getElementById("permohonanChart"), {
+                            type: 'doughnut',
+                            data: {
+                                labels: [`Selesai (${selesai})`, `Dalam Proses (${dalamProses})`],
+                                datasets: [{
+                                    data: [selesai, dalamProses],
+                                    backgroundColor: ['#28a745', '#ffcfab'],
+                                    hoverOffset: 4
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: {
+                                    legend: {
+                                        position: 'bottom'
+                                    }
                                 }
                             }
-                        }
-                    });
+                        });
+                    }
 
                     // Chart 2: Informasi Publik Berdasarkan Kategori
-                    new Chart(document.getElementById("kategoriChart"), {
-                        type: 'pie',
-                        data: {
-                            labels: ['Tersedia setiap saat (419)', 'Berkala (2695)', 'Serta merta (3176)', 'Dikecualikan (1)'],
-                            datasets: [{
-                                data: [419, 2695, 3176, 1],
-                                backgroundColor: ['#001f3f', '#0074D9', '#FF851B', '#FF4136']
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            plugins: {
-                                legend: {
-                                    position: 'bottom'
+                    function renderKategoriChart(data) {
+                        const labels = [];
+                        const chartData = [];
+                        const colors = [];
+
+                        data.forEach(item => {
+                            const label = `${item.type} (${item.jumlah})`;
+                            labels.push(label);
+                            chartData.push(parseInt(item.jumlah));
+                            colors.push(kategoriColors[item.type] || '#cccccc');
+                        });
+
+                        new Chart(document.getElementById("kategoriChart"), {
+                            type: 'pie',
+                            data: {
+                                labels: labels,
+                                datasets: [{
+                                    data: chartData,
+                                    backgroundColor: colors
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: {
+                                    legend: {
+                                        position: 'bottom'
+                                    }
                                 }
                             }
-                        }
-                    });
+                        });
+                    }
 
                     // Chart 3: Alasan Permohonan Keberatan
-                    new Chart(document.getElementById("keberatanChart"), {
-                        type: 'pie',
-                        data: {
-                            labels: [
-                                'Pengecualian (7)',
-                                'Tidak disediakannya informasi berkala (12)',
-                                'Tidak ditanggapi (31)',
-                                'Tidak ditanggapi sebagaimana yang diminta (135)',
-                                'Tidak dipenuhi (64)',
-                                'Pengenaan biaya yang tidak wajar (0)',
-                                'Melebihi jangka waktu (4)'
-                            ],
-                            datasets: [{
-                                data: [7, 12, 31, 135, 64, 0, 4],
-                                backgroundColor: [
-                                    '#001f3f', '#0074D9', '#3D9970', '#FF851B', '#FFDC00', '#AAAAAA', '#DDDDDD'
-                                ]
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            plugins: {
-                                legend: {
-                                    position: 'bottom'
+                    function renderAlasanKeberatanChart(data) {
+                        const labels = [];
+                        const chartData = [];
+                        const colors = [];
+
+                        data.forEach(item => {
+                            const label = `${item.alasan} (${item.jumlah})`;
+                            labels.push(label);
+                            chartData.push(parseInt(item.jumlah));
+                            colors.push(alasanColors[item.alasan] || '#cccccc');
+                        });
+
+                        new Chart(document.getElementById("keberatanChart"), {
+                            type: 'pie',
+                            data: {
+                                labels: labels,
+                                datasets: [{
+                                    data: chartData,
+                                    backgroundColor: colors
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: {
+                                    legend: {
+                                        position: 'bottom'
+                                    }
                                 }
                             }
-                        }
-                    });
+                        });
+                    }
 
                     // Chart 4: Statistik Permohonan Selesai 7 Bulan Terakhir
-                    new Chart(document.getElementById("statistikBulananChart"), {
-                        type: 'line',
-                        data: {
-                            labels: ['Nov', 'Des', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei'],
-                            datasets: [{
-                                label: 'Jumlah Permohonan Selesai',
-                                data: [240, 190, 220, 265, 278, 243, 225],
-                                fill: false,
-                                borderColor: 'blue',
-                                tension: 0.1,
-                                backgroundColor: 'blue',
-                                pointRadius: 5
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            plugins: {
-                                legend: {
-                                    position: 'bottom'
+                    function renderStatistikBulananChart(data) {
+                        const labels = data.map(item => item.bulan);
+                        const values = data.map(item => item.jumlah);
+
+                        new Chart(document.getElementById("statistikBulananChart"), {
+                            type: 'line',
+                            data: {
+                                labels: labels,
+                                datasets: [{
+                                    label: 'Jumlah Permohonan Selesai',
+                                    data: values,
+                                    fill: false,
+                                    borderColor: 'blue',
+                                    backgroundColor: 'blue',
+                                    tension: 0.1,
+                                    pointRadius: 5
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: {
+                                    legend: {
+                                        position: 'bottom'
+                                    }
                                 }
                             }
-                        }
-                    });
+                        });
+                    }
                 </script>
             </section>
         </div>
