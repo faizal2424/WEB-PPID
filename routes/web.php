@@ -119,8 +119,13 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/berita', [PageController::class, 'getBerita'])->name('berita.index');
 Route::get('/berita/{slug}', [PageController::class, 'beritaDetail'])->name('berita.show');
 
+Route::post('/permohonan/store', [PermohonanInformasiController::class, 'store'])->name('permohonan.store');
+
+Route::get('/cek-status-permohonan', [PageController::class, 'show'])->name('cek-status.form');
+
+Route::post('/cek-status-permohonan', [PermohonanInformasiController::class, 'checkStatus'])->name('cek-status.submit');
+
 // Simpan permohonan dan keberatan
-Route::post('/permohonan', [PermohonanInformasiController::class, 'store'])->name('permohonan.store');
 Route::post('/keberatan/simpan', [KeberatanController::class, 'simpan'])->name('keberatan.simpan');
 
 // Detail halaman
@@ -130,6 +135,6 @@ Route::get('/detail/{slug}', [PageController::class, 'detail'])->name('detail.sh
 Route::get('/informasi-publik/{kategori}', [PageController::class, 'showInformasiKategori'])
     ->name('informasipublik.kategori');
 
-// Route dinamis (jangan bentrok dengan API/permohonan/keberatan)
+// Route dinamis terakhir
 Route::get('/{slug}', [PageController::class, 'show'])
-    ->where('slug', '^(?!api|keberatan|permohonan).*$');
+    ->where('slug', '^(?!api|keberatan|permohonan|cek-status-permohonan|cek-status-permohonan/.*).*$');
