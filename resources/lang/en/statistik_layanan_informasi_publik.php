@@ -6,5 +6,5 @@ return [
     'chart1' => 'Completed Request Percentage',
     'chart2' => 'Public Information by Category',
     'chart3' => 'Reasons for Objection Request',
-    'chart4' => 'Completed Requests in the Last 7 Months',
+    'chart4' => 'Completed Requests in this Year',
 ];

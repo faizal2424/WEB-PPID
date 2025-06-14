@@ -119,7 +119,7 @@
                             renderAlasanKeberatanChart(response.alasan);
 
                             // permohonan selesai
-                             renderStatistikBulananChart(data.permohonan_selesai);
+                             renderStatistikBulananChart(response.permohonan_selesai);
                         },
                         error: function(xhr, status, error) {
                             console.error('Gagal memuat data chart:', error);
@@ -177,6 +177,15 @@
                                 plugins: {
                                     legend: {
                                         position: 'bottom'
+                                    },
+                                     tooltip: {
+                                        callbacks: {
+                                            label: function(context) {
+                                                const label = context.label || '';
+                                                const value = context.parsed;
+                                                return ` ${value} permohonan`;
+                                            }
+                                        }
                                     }
                                 }
                             }
@@ -211,6 +220,15 @@
                                 plugins: {
                                     legend: {
                                         position: 'bottom'
+                                    },
+                                    tooltip: {
+                                        callbacks: {
+                                            label: function(context) {
+                                                const label = context.label || '';
+                                                const value = context.parsed;
+                                                return ` ${value} informasi`;
+                                            }
+                                        }
                                     }
                                 }
                             }
@@ -245,6 +263,15 @@
                                 plugins: {
                                     legend: {
                                         position: 'bottom'
+                                    },
+                                    tooltip: {
+                                        callbacks: {
+                                            label: function(context) {
+                                                const label = context.label || '';
+                                                const value = context.parsed;
+                                                return ` ${value} alasan`;
+                                            }
+                                        }
                                     }
                                 }
                             }
