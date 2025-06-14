@@ -94,10 +94,20 @@
         </ul>
     </nav>
 
-    <div class="language-toggle" role="region" aria-label="{{ __('messages.select_language') }}" style="margin-right: 3%;">
-        <button class="btn" onclick="toggleSearchModal()"><i class="fa fa-search" aria-hidden="true"></i></button>
-        <button onclick="window.location='{{ route('setLanguage', 'id') }}'" aria-label="{{ __('messages.bahasa_indonesia') }}">ID</button>
-        <button onclick="window.location='{{ route('setLanguage', 'en') }}'" aria-label="{{ __('messages.english') }}">EN</button>
+   <div class="language-toggle flex items-center gap-2 mr-4" role="region" aria-label="{{ __('messages.select_language') }}">
+        <button class="btn" onclick="toggleSearchModal()">
+            <i class="fa fa-search" aria-hidden="true"></i>
+        </button>
+
+        @php
+            $currentLang = app()->getLocale();
+            $nextLang = $currentLang === 'id' ? 'en' : 'id';
+            $label = $currentLang === 'id' ? 'EN' : 'ID';
+        @endphp
+
+        <button onclick="window.location='{{ route('setLanguage', $nextLang) }}'" class="btn" aria-label="Ganti Bahasa ke {{ $label }}">
+            {{ $label }}
+        </button>
     </div>
 
 </header>

@@ -11,14 +11,7 @@
                 <h2 class="text-center mb-4">{{ __('statistik_layanan_informasi_publik.subtitle') }}</h2>
 
                 <div class="row g-4">
-                    {{-- <div class="col-md-4">
-                        <div class="card shadow-sm h-100">
-                            <div class="card-body text-center">
-                                <h5 class="card-title">{{ __('statistik_layanan_informasi_publik.chart1') }}</h5>
-                                <canvas id="statusChart" style="max-height: 300px;"></canvas>
-                            </div>
-                        </div>
-                    </div> --}}
+
                     <div class="col-md-4">
                         <div class="card shadow-sm h-100">
                             <div class="card-body text-center">
