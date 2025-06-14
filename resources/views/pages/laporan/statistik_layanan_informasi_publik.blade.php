@@ -15,7 +15,7 @@
                         <div class="card shadow-sm h-100">
                             <div class="card-body text-center">
                                 <h5 class="card-title">{{ __('statistik_layanan_informasi_publik.chart1') }}</h5>
-                                <canvas id="permohonanChart" style="max-height: 300px;"></canvas>
+                                <canvas id="statusChart" style="max-height: 300px;"></canvas>
                             </div>
                         </div>
                     </div>
@@ -48,6 +48,67 @@
 
                 <!-- Script Section -->
                 <script>
+                    const statusTypes = ['Menunggu', 'Diproses', 'Disetujui', 'Ditolak'];
+                    const statusColors = {
+                        'Menunggu': '#36A2EB',
+                        'Diproses': '#FFCE56',
+                        'Disetujui': '#63ff93',
+                        'Ditolak': '#FF6384'
+                    };
+
+                    const baseUrlApi = "{{ env('API_BASE_URL') }}";
+                    const url = `${baseUrlApi}/api/webpages-statistik/chart-data`;
+
+                    // GET data dari API
+                    $.ajax({
+                        url: url,
+                        method: 'GET',
+                        dataType: 'json',
+                        success: function(data) {
+                            renderStatusPieChart(data.status);
+                            renderPermohonanChart(data.selesai, data.dalam_proses);
+                        },
+                        error: function(xhr, status, error) {
+                            console.error('Gagal memuat data chart:', error);
+                        }
+                    });
+
+                    // Chart 1: Status Permohonan Pie Chart
+                    function renderStatusPieChart(statusData) {
+                        const labels = [];
+                        const chartData = [];
+                        const colors = [];
+
+                        for (const status of statusTypes) {
+                            if (statusData[status] !== undefined) {
+                                labels.push(`${status} (${statusData[status]})`);
+                                chartData.push(statusData[status]);
+                                colors.push(statusColors[status]);
+                            }
+                        }
+
+                        new Chart(document.getElementById("statusChart"), {
+                            type: 'doughnut',
+                            data: {
+                                labels: labels,
+                                datasets: [{
+                                    data: chartData,
+                                    backgroundColor: colors,
+                                    hoverOffset: 4
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: {
+                                    legend: {
+                                        position: 'bottom'
+                                    }
+                                }
+                            }
+                        });
+                    }
+
                     // Chart 1: Persentase Permohonan Selesai
                     new Chart(document.getElementById("permohonanChart"), {
                         type: 'doughnut',
