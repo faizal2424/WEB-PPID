@@ -4,11 +4,13 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Http;
 
 class PermohonanInformasiController extends Controller
 {
+
+
    public function store(Request $request)
     {
         // Validasi umum
@@ -109,31 +111,76 @@ class PermohonanInformasiController extends Controller
         $nik = $request->input('nik');
         $kode = $request->input('kode_permohonan');
 
-        $response = Http::asForm()->post(config('api.base_url') . '/api/webpages-permohonan-informasi/check-permohonan', [
-            'nik' => $nik,
-            'kode_permohonan' => $kode,
-        ]);
+        try {
+            $response = Http::asForm()->post(config('api.base_url') . '/api/webpages-permohonan-informasi/check-permohonan', [
+                'nik' => $request->nik,
+                'kode_permohonan' => $request->kode_permohonan,
+            ]);
 
-        if ($response->successful()) {
-            $data = $response->json();
+            if ($response->successful()) {
+                $json = $response->json();
 
-            if ($data['status'] === 'success' && isset($data['data'])) {
-                return view('pages.layanan.cek_status_permohonan_informasi', [
-                    'result' => $data['data'],
-                    'beritaPPID' => [],
-                ]);
+                if ($json['status'] === 'success' && isset($json['data'])) {
+
+                    $beritaPPID = $this->getBeritaPPID();
+
+                    return view('pages.layanan.cek_status_permohonan_informasi', [
+                        'result' => $json['data'],
+                        'beritaPPID' => $beritaPPID // isi jika ada
+                    ]);
+                }
             }
 
-            return back()->withErrors([
-                'status' => $data['message'] ?? 'Permohonan tidak ditemukan.',
-            ])->withInput();
+            return redirect()->route('cek-status.form')
+                ->withErrors(['status' => 'Data tidak ditemukan.'])
+                ->withInput();
+
+        } catch (\Exception $e) {
+            // Log jika perlu
+            Log::error('Gagal cek status permohonan: ' . $e->getMessage());
+
+            return redirect()->route('cek-status.form')
+                ->withErrors(['status' => 'Terjadi kesalahan saat menghubungi server.'])
+                ->withInput();
         }
 
-        // Jika request ke API gagal (misalnya 500, timeout, dll)
-        return redirect()->route('cek-status.form')
-        ->withErrors(['status' => 'Data tidak ditemukan atau terjadi kesalahan.'])
-        ->withInput();
-        }
+    }
+
+
+
+    public function formStatus()
+    {
+         $beritaPPID = $this->getBeritaPPID();
+
+        return view('pages.layanan.cek_status_permohonan_informasi', [
+            'result' => null,
+            'beritaPPID' => $beritaPPID,// isi jika ada data berita
+        ]);
+    }
+
+
+
+    private function getBeritaPPID(): array
+    {
+        $baseUrl = config('api.base_url');
+        $key = env('TOKEN_SECRET_KEY', 'default_key');
+        $timeSlot = floor(time() / 300);
+        $token = hash_hmac('sha256', $timeSlot, $key);
+
+        $response = Http::withHeaders([
+            'Authorization' => 'Bearer ' . $token,
+        ])->get("$baseUrl/api/berita/list");
+
+        if (!$response->ok()) return [];
+
+        $berita = $response->json() ?? [];
+
+        usort($berita, function ($a, $b) {
+            return strtotime($b['modified'] ?? '1970-01-01') <=> strtotime($a['modified'] ?? '1970-01-01');
+        });
+
+        return $berita;
+    }
 
 
 }

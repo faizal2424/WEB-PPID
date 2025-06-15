@@ -12,23 +12,8 @@ class PageController extends Controller
 {
     public function show($slug = 'home')
     {
-        $baseUrl = env('API_BASE_URL');
-        // Ambil token tamu (jika diperlukan untuk otentikasi)
-        $key = env('TOKEN_SECRET_KEY', 'default_key');
-        $timeSlot = floor(time() / 300); // per 5 menit
-        $token = hash_hmac('sha256', $timeSlot, $key);
+        $beritaPPID = $this->getBeritaPPID();
 
-        // Ambil data berita list dari API eksternal
-        $beritaListResponse = Http::withHeaders([
-            'Authorization' => 'Bearer ' . $token,
-        ])->get("$baseUrl/api/berita/list");
-
-        // Jika sukses ambil datanya, jika gagal set kosong
-        $beritaPPID = $beritaListResponse->ok() ? ($beritaListResponse->json() ?? []) : [];
-        // Sort data berdasarkan kolom 'modified' (descending)
-        usort($beritaPPID, function ($a, $b) {
-            return strtotime($b['modified'] ?? '1970-01-01') <=> strtotime($a['modified'] ?? '1970-01-01');
-        });
         // Ubah slug menjadi format path view
         $view = str_replace('-', '_', $slug);
         $viewPath = 'pages.' . str_replace('/', '.', $view);
@@ -44,6 +29,28 @@ class PageController extends Controller
 
         // Jika view tidak ditemukan
         abort(404, 'Halaman tidak ditemukan.');
+    }
+
+    private function getBeritaPPID(): array
+    {
+        $baseUrl = config('api.base_url');
+        $key = env('TOKEN_SECRET_KEY', 'default_key');
+        $timeSlot = floor(time() / 300);
+        $token = hash_hmac('sha256', $timeSlot, $key);
+
+        $response = Http::withHeaders([
+            'Authorization' => 'Bearer ' . $token,
+        ])->get("$baseUrl/api/berita/list");
+
+        if (!$response->ok()) return [];
+
+        $berita = $response->json() ?? [];
+
+        usort($berita, function ($a, $b) {
+            return strtotime($b['modified'] ?? '1970-01-01') <=> strtotime($a['modified'] ?? '1970-01-01');
+        });
+
+        return $berita;
     }
 
     // app/Http/Controllers/PageController.php

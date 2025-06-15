@@ -21,11 +21,11 @@
             <img src="img/website/checklist.png" alt="DIP OPD">
             <p>{{ __('messages.public_info_list') }}</p>
         </a>
-        <a href="{{ url('/layanan/cek-status-permohonan-informasi') }}" class="layanan-item">
+        <a href="{{ url('/cek-status-permohonan') }}" class="layanan-item">
             <img src="img/website/search.png" alt="Status Permohonan">
             <p>{{ __('messages.check_request_status') }}</p>
         </a>
-        <a href="{{ url('/layanan/cek-status-pengajuan-keberatan') }}" class="layanan-item">
+        <a href="{{ url('/cek-status-pengajuan-keberatan') }}" class="layanan-item">
             <img src="img/website/health-check.png" alt="Status Keberatan">
             <p>{{ __('messages.check_objection_status') }}</p>
         </a>

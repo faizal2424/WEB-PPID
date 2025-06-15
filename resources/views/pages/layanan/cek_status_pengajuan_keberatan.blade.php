@@ -12,7 +12,7 @@
             <div class="card shadow-sm border-0" style="max-width: 100%; margin: auto;">
                 <div class="card-body">
                     <h5 class="card-title mb-4">Form Pencarian Keberatan</h5>
-                    <form method="POST" action="">
+                    <form method="POST" action="{{ route('cek-keberatan.submit') }}">
                         @csrf
                         <div class="form-group mb-3">
                             <label for="nik" class="form-label">NIK/No.Identitas</label>
@@ -26,6 +26,68 @@
 
                         <button type="submit" class="btn btn-danger w-100">Cek Status Keberatan</button>
                     </form>
+                    @if (isset($result))
+                        <div class="mt-5">
+                            <h5>Hasil Pencarian Permohonan</h5>
+                            <div class="table-responsive mt-3">
+                                <table class="table table-bordered">
+                                    <tbody>
+                                        <tr>
+                                            <th>Nama Pemohon</th>
+                                            <td>{{ $result['nama'] ?? '-' }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Kode Permohonan</th>
+                                            <td>{{ $result['kode'] ?? '-' }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>NIK</th>
+                                            <td>{{ $result['nik'] ?? '-' }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Tanggal Permohonan</th>
+                                            <td>{{ \Carbon\Carbon::parse($result['tanggal'])->format('d-m-Y') }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Kategori Permohonan</th>
+                                            <td>{{ $result['kategori'] ?? '-' }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Status Permohonan</th>
+                                            <td>
+                                                @php
+                                                    $status = strtolower($result['status_verifikasi']);
+                                                    $badge = match($status) {
+                                                        'disetujui' => 'success',
+                                                        'ditolak' => 'danger',
+                                                        'proses' => 'warning',
+                                                        default => 'secondary',
+                                                    };
+
+                                                    $catatan = $result['statusAkhir'] ?? '-';
+                                                    $tanggal = $result['tanggalStatusAkhir']
+                                                        ? \Carbon\Carbon::parse($result['tanggalStatusAkhir'])->translatedFormat('d F Y, H:i')
+                                                        : '-';
+                                                @endphp
+
+                                                <div class="d-flex flex-column">
+                                                    <span class="badge bg-{{ $badge }} px-3 py-2 w-fit" style="max-width: fit-content">
+                                                        {{ ucfirst($status) }}
+                                                    </span>
+                                                    <small class="text-muted mt-1">
+                                                        {{ $catatan }} <br>
+                                                        <i class="fas fa-clock me-1"></i>{{ $tanggal }}
+                                                    </small>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    @endif
+
                 </div>
             </div>
         </section>

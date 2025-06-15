@@ -8,12 +8,14 @@
 
     <div class="form-layout">
         <div class="form-keberatan">
-           <form id="form-keberatan" method="POST" action="{{ route('keberatan.simpan') }}" enctype="multipart/form-data">
+            <form id="form-keberatan" method="POST" action="{{ route('keberatan.submit') }}" enctype="multipart/form-data">
                 @csrf
+
+                <input type="hidden" name="permohonan_id" id="permohonan_id">
 
                 <div class="form-group">
                     <label for="kode_permohonan">Kode Permohonan*</label>
-                    <input type="text" id="kode_permohonan" name="kode_permohonan" placeholder="Masukan Kode Permohonan Anda">
+                    <input type="text" id="kode_permohonan" name="kode_keberatan" placeholder="Masukan Kode Permohonan Anda">
                     <div class="error-message" id="error-kode_permohonan"></div>
                 </div>
 
@@ -23,96 +25,88 @@
                     <div class="error-message" id="error-nik"></div>
                 </div>
 
-                <button type="button" class="btn-cari">Cek Data Permohonan </button>
+                <button type="button" id="btn-cek-permohonan" class="btn-cari">Cek Data Permohonan</button>
 
-                <div class="form-group">
-                    <label>Alasan Pengajuan Keberatan*</label>
-                    <div class="checkbox-group">
-                        @foreach([
-                            'Penolakan atas permintaan informasi',
-                            'Tidak ditanggapinya permintaan informasi',
-                            'Tidak dipenuhinya permintaan informasi',
-                            'Penyampaian informasi melebihi waktu',
-                            'Tidak disediakannya informasi berkala',
-                            'Permintaan informasi tidak sesuai',
-                            'Pengenaan biaya tidak wajar'
-                        ] as $alasan)
-                            <label><input type="checkbox" name="alasan_keberatan[]" value="{{ $alasan }}"> {{ $alasan }}</label>
+                <div id="form-lanjutan" style="display: none;">
+                    <div class="form-group">
+                        <label>Alasan Pengajuan Keberatan*</label>
+                        <div class="checkbox-group">
+                            @foreach([
+                                'Penolakan atas permintaan informasi',
+                                'Tidak ditanggapinya permintaan informasi',
+                                'Tidak dipenuhinya permintaan informasi',
+                                'Penyampaian informasi melebihi waktu',
+                                'Tidak disediakannya informasi berkala',
+                                'Permintaan informasi tidak sesuai',
+                                'Pengenaan biaya tidak wajar'
+                            ] as $alasan)
+                                <label><input type="checkbox" name="alasan_keberatan[]" value="{{ $alasan }}"> {{ $alasan }}</label>
+                            @endforeach
+                        </div>
+                        <div class="error-message" id="error-alasan_keberatan"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="hidden" name="dikuasakan" value="0">
+                            <input type="checkbox" id="dikuasakan" name="dikuasakan" value="1"> Pengajuan Keberatan Dikuasakan (Jika Ada)
+                        </label>
+                    </div>
+
+                    <div id="data-kuasa" style="display: none;">
+                        @foreach ([
+                            'nama_kuasa' => 'Nama Lengkap',
+                            'alamat_kuasa' => 'Alamat',
+                            'telepon_kuasa' => 'Nomor Telepon'
+                        ] as $id => $label)
+                        <div class="form-group">
+                            <label for="{{ $id }}">{{ $label }}</label>
+                            @if(str_contains($id, 'alamat'))
+                            <textarea id="{{ $id }}" name="{{ $id }}" placeholder="Masukan {{ $label }} Anda"></textarea>
+                            @else
+                            <input type="text" id="{{ $id }}" name="{{ $id }}" placeholder="Masukan {{ $label }} Anda">
+                            @endif
+                            <div class="error-message" id="error-{{ $id }}"></div>
+                        </div>
+                        @endforeach
+
+                        @foreach ([
+                            'identitas_kuasa' => 'Identitas Kuasa',
+                            'surat_kuasa' => 'Surat Kuasa'
+                        ] as $id => $label)
+                        <div class="form-group file-upload-box">
+                            <label>Upload {{ $label }}</label>
+                            <div class="upload-area">
+                                <input type="file" id="{{ $id }}" name="{{ $id }}">
+                                <div class="upload-text">
+                                    <img src="{{ asset('img/icon/upload.png') }}" width="60" alt="Upload">
+                                    <p>Upload {{ $label }}<br><strong>atau drag file</strong><br><small>Max 5 MB</small></p>
+                                </div>
+                            </div>
+                            <div class="error-message" id="error-{{ $id }}"></div>
+                        </div>
                         @endforeach
                     </div>
-                    <div class="error-message" id="error-alasan_keberatan"></div>
-                </div>
-
-                <div class="form-group">
-                    <label>
-                        <input type="hidden" name="dikuasakan" value="0">
-                        <input type="checkbox" id="dikuasakan" name="dikuasakan" value="1">
-                        Pengajuan Keberatan Dikuasakan (Jika Ada)
-                    </label>
-                </div>
-
-                <div id="data-kuasa" style="display: none;">
-                    <div class="form-group">
-                        <label for="nama_kuasa">Nama Lengkap</label>
-                        <input type="text" id="nama_kuasa" name="nama_kuasa" placeholder="Masukan Nama Kuasa Anda">
-                        <div class="error-message" id="error-nama_kuasa"></div>
-                    </div>
 
                     <div class="form-group">
-                        <label for="alamat_kuasa">Alamat</label>
-                        <textarea id="alamat_kuasa" name="alamat_kuasa" placeholder="Masukan Alamat Kuasa Anda"></textarea>
-                        <div class="error-message" id="error-alamat_kuasa"></div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="telepon_kuasa">Nomor Telepon</label>
-                        <input type="text" id="telepon_kuasa" name="telepon_kuasa" placeholder="Masukan Nomor Telepon Kuasa Anda">
-                        <div class="error-message" id="error-telepon_kuasa"></div>
+                        <label for="kronologi">Kronologi*</label>
+                        <textarea id="kronologi" name="kronologi" placeholder="Masukan Kronologi Keberatan Anda"></textarea>
+                        <div class="error-message" id="error-kronologi"></div>
                     </div>
 
                     <div class="form-group file-upload-box">
-                        <label>Upload Identitas Kuasa</label>
+                        <label>Upload Surat Keberatan</label>
                         <div class="upload-area">
-                            <input type="file" id="identitas_kuasa" name="identitas_kuasa">
+                            <input type="file" id="surat_keberatan" name="surat_keberatan">
                             <div class="upload-text">
                                 <img src="{{ asset('img/icon/upload.png') }}" width="60" alt="Upload">
-                                <p>Upload Identitas Kuasa<br><strong>atau drag file</strong><br><small>Max 5 MB</small></p>
+                                <p>Upload Surat Keberatan<br><strong>atau drag file</strong><br><small>Max 5 MB</small></p>
                             </div>
                         </div>
-                        <div class="error-message" id="error-identitas_kuasa"></div>
                     </div>
 
-                    <div class="form-group file-upload-box">
-                        <label>Upload Surat Kuasa</label>
-                        <div class="upload-area">
-                            <input type="file" id="surat_kuasa" name="surat_kuasa">
-                            <div class="upload-text">
-                                <img src="{{ asset('img/icon/upload.png') }}" width="60" alt="Upload">
-                                <p>Upload Surat Kuasa<br><strong>atau drag file</strong><br><small>Max 5 MB</small></p>
-                            </div>
-                        </div>
-                        <div class="error-message" id="error-surat_kuasa"></div>
-                    </div>
+                    <button type="submit" id="btn-submit" class="btn-ajukan">Ajukan Keberatan</button>
                 </div>
-
-                <div class="form-group">
-                    <label for="kronologi">Kronologi*</label>
-                    <textarea id="kronologi" name="kronologi" placeholder="Masukan Kronologi Keberatan Anda"></textarea>
-                    <div class="error-message" id="error-kronologi"></div>
-                </div>
-
-                <div class="form-group file-upload-box">
-                    <label>Upload Surat Keberatan</label>
-                    <div class="upload-area">
-                        <input type="file" id="surat_keberatan" name="surat_keberatan">
-                        <div class="upload-text">
-                            <img src="{{ asset('img/icon/upload.png') }}" width="60" alt="Upload">
-                            <p>Upload Surat Keberatan<br><strong>atau drag file</strong><br><small>Max 5 MB</small></p>
-                        </div>
-                    </div>
-                </div>
-
-                <button type="submit" id="btn-submit" class="btn-ajukan">Ajukan Keberatan</button>
             </form>
         </div>
 
@@ -121,56 +115,44 @@
             @include('components.berita-slider-ppid', ['beritaPPID' => $beritaPPID])
         </aside>
     </div>
-
 </main>
 
 <script>
     document.getElementById('dikuasakan').addEventListener('change', function () {
-        setTimeout(() => {
-            document.getElementById('data-kuasa').style.display = this.checked ? 'block' : 'none';
-        }, 100);
+        document.getElementById('data-kuasa').style.display = this.checked ? 'block' : 'none';
     });
 
-    document.getElementById('btn-submit').addEventListener('click', function (e) {
-        document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
-        document.querySelectorAll('input, textarea').forEach(el => el.style.borderColor = '');
-
-        let isValid = true;
-
-        function showError(id, message) {
-            const err = document.getElementById('error-' + id);
-            const input = document.getElementById(id);
-            if (err) err.textContent = message;
-            if (input) input.style.borderColor = 'red';
-            isValid = false;
-        }
-
-        const kode = document.getElementById('kode_permohonan').value.trim();
+    document.getElementById('btn-cek-permohonan').addEventListener('click', function () {
         const nik = document.getElementById('nik').value.trim();
-        const kronologi = document.getElementById('kronologi').value.trim();
-        const alasanChecked = document.querySelectorAll('input[name="alasan_keberatan[]"]:checked');
-        const isKuasa = document.getElementById('dikuasakan').checked;
+        const kode = document.getElementById('kode_permohonan').value.trim();
 
-        if (!kode) showError('kode_permohonan', 'Kode permohonan wajib diisi');
-        if (!nik) showError('nik', 'NIK wajib diisi');
-        if (!kronologi) showError('kronologi', 'Kronologi wajib diisi');
-        if (alasanChecked.length === 0) {
-            showError('alasan_keberatan', 'Pilih minimal satu alasan keberatan');
+        if (!nik || !kode) {
+            if (!nik) document.getElementById('error-nik').textContent = 'NIK wajib diisi';
+            if (!kode) document.getElementById('error-kode_permohonan').textContent = 'Kode permohonan wajib diisi';
+            return;
         }
 
-        if (isKuasa) {
-            const nama = document.getElementById('nama_kuasa').value.trim();
-            const alamat = document.getElementById('alamat_kuasa').value.trim();
-            const telepon = document.getElementById('telepon_kuasa').value.trim();
-            if (!nama) showError('nama_kuasa', 'Nama kuasa wajib diisi');
-            if (!alamat) showError('alamat_kuasa', 'Alamat kuasa wajib diisi');
-            if (!telepon) showError('telepon_kuasa', 'Nomor telepon kuasa wajib diisi');
-        }
-
-        if (!isValid) {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+        fetch("{{ route('cek-keberatan.submit') }}", {
+            method: "POST",
+            headers: {
+                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                'Accept': 'application/json',
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ nik: nik, kode_keberatan: kode })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.status === 'success') {
+                document.getElementById('permohonan_id').value = data.data.id;
+                document.getElementById('btn-cek-permohonan').style.display = 'none';
+                document.getElementById('form-lanjutan').style.display = 'block';
+                alert('Data permohonan ditemukan. Silakan lanjutkan pengisian.');
+            } else {
+                alert(data.message || 'Data permohonan tidak ditemukan.');
+            }
+        })
+        .catch(() => alert('Terjadi kesalahan saat menghubungi server.'));
     });
 </script>
 
@@ -186,7 +168,6 @@
     .checkbox-group { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
     .checkbox-group label { font-weight: 400; display: flex; align-items: center; gap: 10px; }
     input[type="checkbox"] { accent-color: #800000; width: 18px; height: 18px; }
-
     .file-upload-box .upload-area { border: 2px dashed #ccc; border-radius: 6px; padding: 20px; text-align: center; position: relative; }
     .file-upload-box input[type="file"] { opacity: 0; position: absolute; top: 0; left: 0; width: 100%; height: 100%; cursor: pointer; }
     .upload-text { font-size: 14px; pointer-events: none; }
