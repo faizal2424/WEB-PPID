@@ -163,6 +163,47 @@ class PageController extends Controller
         return $statuses;
     }
 
+
+    public function getAgenda()
+    {
+        $baseUrl = env('API_BASE_URL');
+        $token = $this->fetchToken();
+
+        $agendaResponse = Http::withHeaders([
+            'Authorization' => 'Bearer ' . $token,
+        ])->get("$baseUrl/api/agenda-kegiatan");
+
+        $agendaKegiatan = $agendaResponse->ok() ? $agendaResponse->json() ?? [] : [];
+
+        // Tambahkan slug dari judul
+        foreach ($agendaKegiatan as &$item) {
+            $item['slug'] = Str::slug($item['judul'], '-');
+        }
+
+        return view('agenda.index', compact('agendaKegiatan'));
+    }
+
+   public function agendaDetail($slug)
+    {
+        $baseUrl = env('API_BASE_URL');
+        $token = $this->fetchToken();
+
+        $response = Http::withHeaders([
+            'Authorization' => 'Bearer ' . $token,
+        ])->get("$baseUrl/api/agenda-kegiatan");
+
+        $agendaKegiatan = $response->ok() ? $response->json() : [];
+
+        // Cari data sesuai slug
+        $agenda = collect($agendaKegiatan)->firstWhere(fn ($item) => Str::slug($item['judul']) === $slug);
+
+        // Ambil 4 lainnya selain yang aktif
+        $agendaLainnya = collect($agendaKegiatan)
+            ->reject(fn ($item) => Str::slug($item['judul']) === $slug)
+            ->take(4);
+
+        return view('agenda.detail', compact('agenda', 'agendaLainnya'));
+    }
     public function getBerita()
     {
         $baseUrl = env('API_BASE_URL');

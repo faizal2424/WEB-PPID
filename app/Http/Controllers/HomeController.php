@@ -12,7 +12,7 @@ class HomeController extends Controller
         $beritaPemkab = array_slice($this->fetchBeritaPemkab(), 1, 4);
         $beritaPPID   = array_slice($this->fetchBeritaPPID(), 0, 4);
         $data_slider  = $this->fetchSlider();
-        $agendaKegiatan = $this->fetchAgenda();
+        $agendaKegiatan = array_slice($this->fetchAgenda(), 0, 4);
 
 
         $this->logVisitorToApi($request);

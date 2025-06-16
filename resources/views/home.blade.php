@@ -143,7 +143,9 @@
             @endforeach
 
         </div>
-        <p class="see-all">( {{ __('messages.see_all') }} )</p>
+        <p class="see-all">( <a href="{{ route('agenda.index') }}" style=" color: #fff; text-decoration: none;">
+                {{ __('messages.see_all') }}
+            </a>  )</p>
     </div>
 </section>
 @endsection

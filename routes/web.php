@@ -121,6 +121,11 @@ Route::get('/preview/thumbnail', [HomeController::class, 'showThumbnail'])->name
 Route::get('/berita', [PageController::class, 'getBerita'])->name('berita.index');
 Route::get('/berita/{slug}', [PageController::class, 'beritaDetail'])->name('berita.show');
 
+// halaman Agenda Kegiatan
+Route::get('/agenda-kegiatan', [PageController::class, 'getAgenda'])->name('agenda.index');
+Route::get('/agenda-kegiatan/{slug}', [PageController::class, 'agendaDetail'])->name('agenda.show');
+
+// permohonan simpan
 Route::post('/permohonan/store', [PermohonanInformasiController::class, 'store'])->name('permohonan.store');
 
 // Tampilkan form
