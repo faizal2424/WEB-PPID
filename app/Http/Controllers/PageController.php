@@ -34,9 +34,8 @@ class PageController extends Controller
     private function getBeritaPPID(): array
     {
         $baseUrl = config('api.base_url');
-        $key = env('TOKEN_SECRET_KEY', 'default_key');
-        $timeSlot = floor(time() / 300);
-        $token = hash_hmac('sha256', $timeSlot, $key);
+        // Ambil token tamu (jika diperlukan untuk otentikasi)
+        $token = $this->fetchToken();
 
         $response = Http::withHeaders([
             'Authorization' => 'Bearer ' . $token,
@@ -59,9 +58,7 @@ class PageController extends Controller
     {
         $baseUrl = env('API_BASE_URL');
         // Ambil token tamu (jika diperlukan untuk otentikasi)
-        $key = env('TOKEN_SECRET_KEY', 'default_key');
-        $timeSlot = floor(time() / 300); // per 5 menit
-        $token = hash_hmac('sha256', $timeSlot, $key);
+        $token = $this->fetchToken();
 
         // Ambil data berita list dari API eksternal
         $beritaListResponse = Http::withHeaders([
@@ -170,9 +167,7 @@ class PageController extends Controller
     {
         $baseUrl = env('API_BASE_URL');
         // Ambil token tamu (kalau diperlukan untuk otentikasi)
-        $key = env('TOKEN_SECRET_KEY', 'default_key');
-        $timeSlot = floor(time() / 300);
-        $token = hash_hmac('sha256', $timeSlot, $key);
+        $token = $this->fetchToken();
 
         // Ambil berita highlight langsung dari API
         $highlightResponse = Http::withHeaders([
@@ -207,9 +202,7 @@ class PageController extends Controller
     {
         $baseUrl = env('API_BASE_URL');
         // Ambil token tamu (kalau diperlukan untuk otentikasi)
-        $key = env('TOKEN_SECRET_KEY', 'default_key');
-        $timeSlot = floor(time() / 300);
-        $token = hash_hmac('sha256', $timeSlot, $key);
+        $token = $this->fetchToken();
 
         // Ambil semua berita langsung dari API (tanpa cache)
         $response = Http::withHeaders([
@@ -502,6 +495,12 @@ class PageController extends Controller
             'token' => $token,
             'expired_in' => (300 - (time() % 300)) . ' detik'
         ]);
+    }
+
+    private function fetchToken()
+    {
+        $baseUrl = env('API_BASE_URL');
+        return Http::get("{$baseUrl}/api/token")->json()['token'];
     }
 
     public function getDataInformasiPublik(Request $request)
