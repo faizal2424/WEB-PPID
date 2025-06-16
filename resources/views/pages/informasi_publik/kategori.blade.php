@@ -3,7 +3,7 @@
 @section('content')
  <main class="container-ppid">
         <div class="judul">
-            <h1>{{ __('kategori.judul') }} {{ __('kategori.' . $kategoriNama, [], 'en') ?? $kategoriNama }}</h1>
+            <h1>{{ __('kategori.judul') }} {{ __('kategori.' . $kategoriNama) }}</h1>
 
         </div>
 
