@@ -16,6 +16,7 @@ class KeberatanController extends Controller
         $response = Http::asForm()->post(config('api.base_url') . '/api/webpages-permohonan-informasi/check-permohonan', [
                     'nik' => $request->nik,
                     'kode_permohonan' => $request->kode_permohonan,
+                    'from_keberatan' => 1
                 ]);
 
         $result = $response->json();
@@ -39,7 +40,7 @@ class KeberatanController extends Controller
 
         return response()->json([
             'status' => 'error',
-            'message' => 'Permohonan tidak valid, tidak ditemukan, atau belum ditolak.'
+            'message' => ($response->json('message') ?? 'Permohonan tidak valid, tidak ditemukan, atau belum ditolak.')
         ]);
     }
 
