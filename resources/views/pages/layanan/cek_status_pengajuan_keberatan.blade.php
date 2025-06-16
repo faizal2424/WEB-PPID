@@ -37,7 +37,7 @@
                                             <td>{{ $result['nama'] ?? '-' }}</td>
                                         </tr>
                                         <tr>
-                                            <th>Kode Permohonan</th>
+                                            <th>Kode Keberatan</th>
                                             <td>{{ $result['kode'] ?? '-' }}</td>
                                         </tr>
                                         <tr>
@@ -45,15 +45,11 @@
                                             <td>{{ $result['nik'] ?? '-' }}</td>
                                         </tr>
                                         <tr>
-                                            <th>Tanggal Permohonan</th>
+                                            <th>Tanggal Pengajuan Keberatan</th>
                                             <td>{{ \Carbon\Carbon::parse($result['tanggal'])->format('d-m-Y') }}</td>
                                         </tr>
                                         <tr>
-                                            <th>Kategori Permohonan</th>
-                                            <td>{{ $result['kategori'] ?? '-' }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th>Status Permohonan</th>
+                                            <th>Status Pengajuan Keberatan</th>
                                             <td>
                                                 @php
                                                     $status = strtolower($result['status_verifikasi']);

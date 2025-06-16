@@ -8,41 +8,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Http;
 class KeberatanController extends Controller
 {
-    public function cekPermohonan(Request $request)
-    {
-        $nik = $request->nik;
-        $kode = $request->kode_permohonan;
 
-        $response = Http::asForm()->post(config('api.base_url') . '/api/webpages-permohonan-informasi/check-permohonan', [
-                    'nik' => $request->nik,
-                    'kode_permohonan' => $request->kode_permohonan,
-                    'from_keberatan' => 1
-                ]);
-
-        $result = $response->json();
-
-        Log::debug('RESPON YII2 cek data permohonan:', $result); // Debugging response
-
-        // Cek apakah 'data' dan 'status_verifikasi' ada
-        if (
-            $response->ok() &&
-            isset($result['data']) &&
-            isset($result['data']['status_verifikasi']) &&
-            $result['data']['status_verifikasi'] === 'Ditolak'
-        ) {
-            return response()->json([
-                'status' => 'success',
-                'data' => [
-                    'id' => $result['data']['id']
-                ]
-            ]);
-        }
-
-        return response()->json([
-            'status' => 'error',
-            'message' => ($response->json('message') ?? 'Permohonan tidak valid, tidak ditemukan, atau belum ditolak.')
-        ]);
-    }
 
     public function store(Request $request)
     {
@@ -114,6 +80,41 @@ class KeberatanController extends Controller
         }
     }
 
+    public function cekPermohonan(Request $request)
+    {
+        $nik = $request->nik;
+        $kode = $request->kode_permohonan;
+
+        $response = Http::asForm()->post(config('api.base_url') . '/api/webpages-permohonan-informasi/check-permohonan', [
+                    'nik' => $request->nik,
+                    'kode_permohonan' => $request->kode_permohonan,
+                    'from_keberatan' => 1
+                ]);
+
+        $result = $response->json();
+
+        Log::debug('RESPON YII2 cek data permohonan:', $result); // Debugging response
+
+        // Cek apakah 'data' dan 'status_verifikasi' ada
+        if (
+            $response->ok() &&
+            isset($result['data']) &&
+            isset($result['data']['status_verifikasi']) &&
+            $result['data']['status_verifikasi'] === 'Ditolak'
+        ) {
+            return response()->json([
+                'status' => 'success',
+                'data' => [
+                    'id' => $result['data']['id']
+                ]
+            ]);
+        }
+
+        return response()->json([
+            'status' => 'error',
+            'message' => ($response->json('message') ?? 'Permohonan tidak valid, tidak ditemukan, atau belum ditolak.')
+        ]);
+    }
 
     public function checkKeberatan(Request $request)
     {
@@ -128,11 +129,15 @@ class KeberatanController extends Controller
                 'kode_keberatan' => $request->kode_keberatan,
             ]);
 
+            $data = $response->json();
+            Log::debug('RESPON YII2 cek data keberatan :', $data); // Debugging response
+
             if ($response->successful()) {
-                $data = $response->json();
+
 
                 // Jika sukses dan ada data → tampilkan view
                 if ($data['status'] === 'success' && isset($data['data'])) {
+
                     $beritaPPID = $this->getBeritaPPID();
 
                     return view('pages.layanan.cek_status_pengajuan_keberatan', [
