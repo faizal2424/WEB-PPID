@@ -8,71 +8,101 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Http;
 class KeberatanController extends Controller
 {
+    public function cekPermohonan(Request $request)
+    {
+        $nik = $request->nik;
+        $kode = $request->kode_permohonan;
+
+        $response = Http::asForm()->post(config('api.base_url') . '/api/webpages-permohonan-informasi/check-permohonan', [
+                    'nik' => $request->nik,
+                    'kode_permohonan' => $request->kode_permohonan,
+                ]);
+
+        $result = $response->json();
+
+        Log::debug('RESPON YII2 cek data permohonan:', $result); // Debugging response
+
+        // Cek apakah 'data' dan 'status_verifikasi' ada
+        if (
+            $response->ok() &&
+            isset($result['data']) &&
+            isset($result['data']['status_verifikasi']) &&
+            $result['data']['status_verifikasi'] === 'Ditolak'
+        ) {
+            return response()->json([
+                'status' => 'success',
+                'data' => [
+                    'id' => $result['data']['id']
+                ]
+            ]);
+        }
+
+        return response()->json([
+            'status' => 'error',
+            'message' => 'Permohonan tidak valid, tidak ditemukan, atau belum ditolak.'
+        ]);
+    }
+
     public function store(Request $request)
     {
-        $request->validate([
-            'permohonan_id' => 'required|numeric',
-            'kronologi' => 'required|string',
-            'alasan_keberatan' => 'required|array|min:1',
-            'surat_keberatan' => 'required|file|max:5120', // 5 MB
-
-            'dikuasakan' => 'nullable|in:0,1',
-            'nama_kuasa' => 'required_if:dikuasakan,1|string|nullable',
-            'alamat_kuasa' => 'required_if:dikuasakan,1|string|nullable',
-            'telepon_kuasa' => 'required_if:dikuasakan,1|string|nullable',
-            'identitas_kuasa' => 'required_if:dikuasakan,1|file|max:5120|nullable',
-            'surat_kuasa' => 'required_if:dikuasakan,1|file|max:5120|nullable',
-        ]);
-
         try {
-            // Susun body multipart
-            $multipart = [
-                ['name' => 'permohonan_id', 'contents' => $request->permohonan_id],
-                ['name' => 'kronologi', 'contents' => $request->kronologi],
-                ['name' => 'alasan', 'contents' => json_encode($request->alasan_keberatan)],
-                ['name' => 'dikuasakan', 'contents' => $request->dikuasakan ?? 0],
-                [
-                    'name'     => 'upload_surat_keberatan',
-                    'contents' => fopen($request->file('surat_keberatan')->getPathname(), 'r'),
-                    'filename' => $request->file('surat_keberatan')->getClientOriginalName(),
-                ],
+            // ✅ Validasi
+            $request->validate([
+                'permohonan_id' => 'required|numeric',
+                'kronologi' => 'required|string',
+                'alasan_keberatan' => 'required|array|min:1',
+                'surat_keberatan' => 'required|file|max:2048',
+                'dikuasakan' => 'nullable|in:0,1',
+                'nama_kuasa' => 'required_if:dikuasakan,1|string|nullable',
+                'alamat_kuasa' => 'required_if:dikuasakan,1|string|nullable',
+                'telepon_kuasa' => 'required_if:dikuasakan,1|string|nullable',
+                'identitas_kuasa' => 'required_if:dikuasakan,1|file|max:2048|nullable',
+                'surat_kuasa' => 'required_if:dikuasakan,1|file|max:2048|nullable',
+            ]);
+
+            // ✅ Data dasar
+            $postData = [
+                'id_permohonan' => $request->permohonan_id,
+                'kronologi' => $request->kronologi,
+                'alasan' => json_encode($request->alasan_keberatan),
+                'dikuasakan' => $request->dikuasakan ?? 0,
             ];
 
             if ($request->dikuasakan == 1) {
-                $multipart[] = ['name' => 'nama_kuasa', 'contents' => $request->nama_kuasa];
-                $multipart[] = ['name' => 'alamat_kuasa', 'contents' => $request->alamat_kuasa];
-                $multipart[] = ['name' => 'telp_kuasa', 'contents' => $request->telepon_kuasa];
-
-                $multipart[] = [
-                    'name'     => 'identitas_kuasa',
-                    'contents' => fopen($request->file('identitas_kuasa')->getPathname(), 'r'),
-                    'filename' => $request->file('identitas_kuasa')->getClientOriginalName(),
-                ];
-                $multipart[] = [
-                    'name'     => 'surat_kuasa',
-                    'contents' => fopen($request->file('surat_kuasa')->getPathname(), 'r'),
-                    'filename' => $request->file('surat_kuasa')->getClientOriginalName(),
-                ];
+                $postData['nama_kuasa'] = $request->nama_kuasa;
+                $postData['alamat_kuasa'] = $request->alamat_kuasa;
+                $postData['telepon_kuasa'] = $request->telepon_kuasa;
             }
 
-            // Buat permintaan manual multipart ke endpoint Yii2
-            $response = Http::timeout(30)
-                ->withHeaders([
-                    'Accept' => 'application/json',
-                    'Content-Type' => 'multipart/form-data'
-                ])
-                ->send('POST', config('api.base_url') . '/api/webpages-permohonan-informasi/create-keberatan', [
-                    'multipart' => $multipart
-                ]);
+            // ✅ Kirim via attach
+            $http = Http::asMultipart();
 
-            $result = $response->json();
+            // Attach surat keberatan
+            $suratKeberatan = $request->file('surat_keberatan');
+            $http->attach('upload_surat_keberatan', file_get_contents($suratKeberatan->getRealPath()), $suratKeberatan->getClientOriginalName());
 
-            if ($response->successful() && $result['status'] === 'success') {
-                return redirect()->route('keberatan.form')->with('success', 'Pengajuan keberatan berhasil dikirim.');
+            // Attach identitas dan surat kuasa jika dikuasakan
+            if ($request->dikuasakan == 1) {
+                if ($request->hasFile('identitas_kuasa')) {
+                    $ktpKuasa = $request->file('identitas_kuasa');
+                    $http->attach('identitas_kuasa', file_get_contents($ktpKuasa->getRealPath()), $ktpKuasa->getClientOriginalName());
+                }
+
+                if ($request->hasFile('surat_kuasa')) {
+                    $suratKuasa = $request->file('surat_kuasa');
+                    $http->attach('surat_kuasa', file_get_contents($suratKuasa->getRealPath()), $suratKuasa->getClientOriginalName());
+                }
             }
 
+            // ✅ Kirim ke backend
+            $response = $http->post(config('api.base_url') . '/api/webpages-permohonan-informasi/create-keberatan', $postData);
+            Log::error('Yii2 Create Keberatan: ' . $response);
+
+            if ($response->successful()) {
+                return back()->with('success', 'Pengajuan Keberatan berhasil dikirim. Silahkan cek email Anda untuk informasi lebih lanjut !');
+            }
             return back()->withErrors([
-                'status' => $result['message'] ?? 'Gagal mengirim keberatan.',
+                'api' => 'Gagal: ' . $response->status() . ' - ' . $response->body()
             ])->withInput();
 
         } catch (\Throwable $e) {
@@ -82,6 +112,7 @@ class KeberatanController extends Controller
             ])->withInput();
         }
     }
+
 
     public function checkKeberatan(Request $request)
     {
