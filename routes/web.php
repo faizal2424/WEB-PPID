@@ -130,6 +130,8 @@ Route::post('/cek-status-permohonan', [PermohonanInformasiController::class, 'ch
 
 Route::post('/keberatan/store', [KeberatanController::class, 'store'])->name('keberatan.submit');
 
+Route::post('/keberatan/cek-permohonan', [KeberatanController::class, 'cekPermohonan'])->name('keberatan.cek');
+
 // Tampilkan form
 Route::get('/cek-status-pengajuan-keberatan', [KeberatanController::class, 'formKeberatan'])->name('cek-keberatan.form');
 
