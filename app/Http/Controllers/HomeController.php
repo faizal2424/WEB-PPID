@@ -9,47 +9,61 @@ class HomeController extends Controller
 {
     public function index(Request $request)
     {
-        $baseUrl = env('API_BASE_URL');
-
-        $token = Http::get("{$baseUrl}/api/token")->json()['token'];
-
-        // Endpoint berita Pemkab Semarang dengan autentikasi
-        $response = Http::withHeaders([
-            'Authorization' => 'Basic QEFkbWluITAzbmdhcmFuOkBTM200cjRuZ2s0YiE=',
-        ])->withOptions([
-            'verify' => false, // <--- Tambahkan ini
-        ])->get('https://main.semarangkab.go.id/apiserasi/newsposts');
+        $beritaPemkab = array_slice($this->fetchBeritaPemkab(), 1, 4);
+        $beritaPPID   = array_slice($this->fetchBeritaPPID(), 0, 4);
+        $data_slider  = $this->fetchSlider();
+        $agendaKegiatan = $this->fetchAgenda();
 
 
-        // Endpoint PPID
-        $responsePPID = Http::withHeaders([
-            'Authorization' => 'Bearer ' . $token,
-        ])->get("{$baseUrl}/api/berita/list");
-
-        // Endpoint Slider
-        $responseSlider = Http::withHeaders([
-            'Authorization' => 'Bearer ' . $token,
-        ])->get("{$baseUrl}/api/slider");
-
-        $data = $response->json();
-        $data_ppid = $responsePPID->json();
-        $data_slider = $responseSlider->json();
-
-        // Sort berdasarkan kolom 'modified' (descending)
-        usort($data_ppid, function ($a, $b) {
-            return strtotime($b['modified'] ?? '1970-01-01') <=> strtotime($a['modified'] ?? '1970-01-01');
-        });
-
-        // 3 berita Pemkab dan 3 berita PPID
-        $beritaPemkab = array_slice($data, 1, 4);
-        $beritaPPID = array_slice($data_ppid, 0, 4);
+        $this->logVisitorToApi($request);
+        $visitorCount = $this->getVisitorCount();
 
         // Kirim log ke API
         $this->logVisitorToApi($request);
         $visitorCount = $this->getVisitorCount();
 
-        return view('home', compact('beritaPemkab', 'beritaPPID', 'data_slider', 'visitorCount'));
+        return view('home', compact('beritaPemkab', 'beritaPPID', 'data_slider', 'visitorCount', 'agendaKegiatan'));
     }
+
+    private function fetchToken()
+    {
+        $baseUrl = env('API_BASE_URL');
+        return Http::get("{$baseUrl}/api/token")->json()['token'];
+    }
+
+    private function fetchBeritaPemkab()
+    {
+        return Http::withHeaders([
+            'Authorization' => 'Basic QEFkbWluITAzbmdhcmFuOkBTM200cjRuZ2s0YiE=',
+        ])->withOptions([
+            'verify' => false,
+        ])->get('https://main.semarangkab.go.id/apiserasi/newsposts')->json();
+    }
+
+    private function fetchBeritaPPID()
+    {
+        $token = $this->fetchToken();
+        return Http::withHeaders([
+            'Authorization' => 'Bearer ' . $token,
+        ])->get(env('API_BASE_URL') . '/api/berita/list')->json();
+    }
+
+    private function fetchAgenda()
+    {
+        $token = $this->fetchToken();
+        return Http::withHeaders([
+            'Authorization' => 'Bearer ' . $token,
+        ])->get(env('API_BASE_URL') . '/api/agenda-kegiatan')->json();
+    }
+
+    private function fetchSlider()
+    {
+        $token = $this->fetchToken();
+        return Http::withHeaders([
+            'Authorization' => 'Bearer ' . $token,
+        ])->get(env('API_BASE_URL') . '/api/slider')->json();
+    }
+
 
     protected function logVisitorToApi(Request $request)
     {
@@ -88,6 +102,31 @@ class HomeController extends Controller
         }
 
         return 0;
+    }
+
+    public function showThumbnail(Request $request)
+    {
+        $path = $request->query('path');
+
+        if (!$path) {
+            abort(404, 'Path tidak ditemukan');
+        }
+
+        // URL lengkap ke Yii2 (ubah sesuai domain/server-mu)
+        $fileUrl = env('API_BASE_URL') . '/' . ltrim($path);
+
+        try {
+            $response = Http::withOptions(['verify' => false])->get($fileUrl);
+
+            if ($response->successful()) {
+                return response($response->body(), 200)
+                    ->header('Content-Type', $response->header('Content-Type'));
+            }
+        } catch (\Exception $e) {
+            return abort(404, 'Gagal mengambil thumbnail');
+        }
+
+        return abort(404, 'Thumbnail tidak ditemukan');
     }
 }
 

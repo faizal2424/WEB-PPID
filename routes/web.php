@@ -115,6 +115,8 @@ Route::get('/data/survey-ppid', [PageController::class, 'getDataSurveyPpid'])
 // Route untuk Beranda (gunakan controller agar lebih fleksibel)
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
+Route::get('/preview/thumbnail', [HomeController::class, 'showThumbnail'])->name('preview.thumbnail');
+
 // Halaman berita
 Route::get('/berita', [PageController::class, 'getBerita'])->name('berita.index');
 Route::get('/berita/{slug}', [PageController::class, 'beritaDetail'])->name('berita.show');

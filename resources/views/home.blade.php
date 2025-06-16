@@ -122,25 +122,26 @@
         </div>
     </div>
 
+    @php
+    $agendaList = $agendaKegiatan ?? []; // pastikan variabel ini dari controller
+    @endphp
+
     <div class="gallery-list">
         <h2>{{ __('messages.gallery') }}</h2>
         <div class="gallery-items">
-            <div class="gallery-item">
-                <img src="img/website/gallery1.png" alt="Podcast SIP">
-                <p>{{ __('messages.podcast') }}</p>
-            </div>
-            <div class="gallery-item">
-                <img src="img/website/gallery2.png" alt="Video Informasi">
-                <p>{{ __('messages.video_info') }}</p>
-            </div>
-            <div class="gallery-item">
-                <img src="img/website/gallery3.png" alt="Kegiatan">
-                <p>{{ __('messages.kegiatan') }}</p>
-            </div>
-            <div class="gallery-item">
-                <img src="img/website/gallery4.png" alt="Pelayanan">
-                <p>{{ __('messages.layanan_publik') }}</p>
-            </div>
+            @foreach($agendaList as $item)
+                @php
+                    $thumbnail = count($item['fotos']) > 0
+                        ? route('preview.thumbnail', ['path' => $item['fotos'][0]['file_path']])
+                        : asset('img/no-photo.png');
+                    $caption = $item['judul'] ?? 'Kegiatan';
+                @endphp
+                <div class="gallery-item">
+                    <img src="{{ $thumbnail }}" alt="{{ $caption }}" >
+                    <p>{{ $caption }}</p>
+                </div>
+            @endforeach
+
         </div>
         <p class="see-all">( {{ __('messages.see_all') }} )</p>
     </div>
