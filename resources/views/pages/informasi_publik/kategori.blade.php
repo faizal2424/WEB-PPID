@@ -1,22 +1,23 @@
 @extends('layouts.app')
 
 @section('content')
-<main class="container-ppid">
-    <div class="judul">
-        <h1>Informasi {{ $kategoriNama }}</h1>
-    </div>
+ <main class="container-ppid">
+        <div class="judul">
+            <h1>{{ __('kategori.judul') }} {{ __('kategori.' . $kategoriNama, [], 'en') ?? $kategoriNama }}</h1>
 
-    <div class="container-section">
-        <section class="isi-section">
-            <div class="daftar-informasi-publik-kabupaten" id="informasi-list">
-                <div class="spinner-container">
-                    <div class="spinner"></div>
-                    <p>Memuat data...</p>
+        </div>
+
+        <div class="container-section">
+            <section class="isi-section">
+                <div class="daftar-informasi-publik-kabupaten" id="informasi-list">
+                    <div class="spinner-container">
+                        <div class="spinner"></div>
+                        <p>{{ __('informasi_kategori.memuat') }}</p>
+                    </div>
                 </div>
-            </div>
-        </section>
-    </div>
-</main>
+            </section>
+        </div>
+    </main>
 @endsection
 
 @push('scripts')

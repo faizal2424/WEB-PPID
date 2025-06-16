@@ -3,7 +3,7 @@
 @section('content')
     <main class="container-ppid">
         <div class="judul">
-            <h1>Dokumen Informasi Publik</h1>
+            <h1>{{ __('dokumen_informasi_publik.judul') }}</h1>
         </div>
 
         <div class="container-section">
@@ -14,25 +14,24 @@
                         width="100%">
                         <thead style="background-color: #001F61; color: white;">
                             <tr>
-                                <th>No</th>
-                                <th>Tanggal</th>
-                                <th>Kategori</th>
-                                <th>Nama OPD</th>
-                                <th>Judul</th>
-                                <th>Tipe File</th>
-                                <th>Ukuran</th>
-                                <th></th>
+                                <th>{{ __('dokumen_informasi_publik.no') }}</th>
+                                <th>{{ __('dokumen_informasi_publik.tanggal') }}</th>
+                                <th>{{ __('dokumen_informasi_publik.kategori') }}</th>
+                                <th>{{ __('dokumen_informasi_publik.nama_opd') }}</th>
+                                <th>{{ __('dokumen_informasi_publik.judul_kolom') }}</th>
+                                <th>{{ __('dokumen_informasi_publik.tipe_file') }}</th>
+                                <th>{{ __('dokumen_informasi_publik.ukuran') }}</th>
+                                <th>{{ __('dokumen_informasi_publik.aksi') }}</th>
                             </tr>
                         </thead>
-                        <tbody>
-
-                        </tbody>
+                        <tbody></tbody>
                     </table>
                 </div>
             </section>
         </div>
     </main>
 @endsection
+
 @push('scripts')
     <script>
         async function fetchGuestToken() {
@@ -41,7 +40,7 @@
             return json.token;
         }
 
-        $(document).ready(async function() {
+        $(document).ready(async function () {
             const token = await fetchGuestToken();
 
             $('#dokument-informasi-publik-table').DataTable({
@@ -55,15 +54,16 @@
                     },
                     dataSrc: 'data'
                 },
-                columns: [{
+                columns: [
+                    {
                         data: null,
-                        render: function(data, type, row, meta) {
+                        render: function (data, type, row, meta) {
                             return meta.row + meta.settings._iDisplayStart + 1;
                         }
                     },
                     {
                         data: 'tanggal',
-                        render: function(data) {
+                        render: function (data) {
                             let date = new Date(data);
                             let tgl = String(date.getDate()).padStart(2, '0');
                             let bln = String(date.getMonth() + 1).padStart(2, '0');
@@ -73,24 +73,18 @@
                             return `${tgl}-${bln}-${thn} ${jam}:${mnt}`;
                         }
                     },
-                    {
-                        data: 'kategori'
-                    },
-                    {
-                        data: 'nama_opd'
-                    },
+                    { data: 'kategori' },
+                    { data: 'nama_opd' },
                     {
                         data: null,
-                        render: function(data) {
+                        render: function (data) {
                             return `<strong>${data.judul}</strong><br><small>${data.keterangan}</small>`;
                         }
                     },
-                    {
-                        data: 'tipe_dokumen'
-                    },
+                    { data: 'tipe_dokumen' },
                     {
                         data: 'ukuran_file',
-                        render: function(data) {
+                        render: function (data) {
                             if (!data || isNaN(data)) return '-';
                             const bytes = parseFloat(data);
                             const kb = bytes / 1024;
@@ -104,18 +98,17 @@
                     {
                         data: null,
                         orderable: false,
-                        render: function(data) {
+                        render: function (data) {
                             if (data.tipe_file === 'url' && data.link) {
                                 return `<a href="${data.link.trim()}" target="_blank" style="text-decoration: none; color: blue;">
-                                <i class="fas fa-link" style="margin-right: 5px;"></i></a>`;
+                                    <i class="fas fa-link" style="margin-right: 5px;"></i></a>`;
                             } else {
                                 return `<a href="/preview-file/dokumen-informasi-publik/${data.id}" target="_blank" style="text-decoration: none; color: blue;">
-                                <i class="fas fa-file-pdf" style="margin-right: 5px;"></i></a>`;
+                                    <i class="fas fa-file-pdf" style="margin-right: 5px;"></i></a>`;
                             }
                         }
                     }
-                ],
-
+                ]
             });
         });
     </script>
