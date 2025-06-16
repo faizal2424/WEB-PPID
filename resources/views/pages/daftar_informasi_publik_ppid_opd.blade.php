@@ -3,27 +3,26 @@
 @section('content')
     <main class="container-ppid">
         <div class="judul">
-            <h1>Daftar Informasi Publik OPD</h1>
+            <h1>{{ __('daftar_informasi_publik_ppid_opd.judul') }}</h1>
         </div>
 
         <div class="container-section d-flex justify-content-center">
-            <section class="isi-section w-100" >
+            <section class="isi-section w-100">
                 <div class="daftar-informasi-publik-opd">
-                    <table id="dip-opd-table" class="datatable table-center-isi table-center-th table-rounded" cellspacing="0"
-                        cellpadding="8" width="100%">
+                    <table id="dip-opd-table" class="datatable table-center-isi table-center-th table-rounded"
+                        cellspacing="0" cellpadding="8" width="100%">
                         <thead style="background-color: #001F61; color: white;">
                             <tr>
-                                <th>No</th>
-                                <th>Nama PD/OKPD</th>
-                                <th>Nama Dokumen</th>
-                                <th>Tahun Pembuatan</th>
-                                <th>Tipe File</th>
-                                <th>Ukuran</th>
-                                <th></th>
+                                <th>{{ __('daftar_informasi_publik_ppid_opd.no') }}</th>
+                                <th>{{ __('daftar_informasi_publik_ppid_opd.nama_opd') }}</th>
+                                <th>{{ __('daftar_informasi_publik_ppid_opd.nama_dokumen') }}</th>
+                                <th>{{ __('daftar_informasi_publik_ppid_opd.tahun') }}</th>
+                                <th>{{ __('daftar_informasi_publik_ppid_opd.tipe_file') }}</th>
+                                <th>{{ __('daftar_informasi_publik_ppid_opd.ukuran_file') }}</th>
+                                <th>{{ __('daftar_informasi_publik_ppid_opd.aksi') }}</th>
                             </tr>
                         </thead>
                         <tbody>
-
                         </tbody>
                     </table>
                 </div>
@@ -31,6 +30,7 @@
         </div>
     </main>
 @endsection
+
 @push('scripts')
     <script>
         async function fetchGuestToken() {
@@ -55,29 +55,21 @@
                     },
                     dataSrc: 'data'
                 },
-                columns: [{
+                columns: [
+                    {
                         data: null,
                         render: function(data, type, row, meta) {
                             return meta.row + meta.settings._iDisplayStart + 1;
                         }
                     },
-                    {
-                        data: 'nama_opd'
-                    },
-                    {
-                        data: 'nama_dokumen'
-                    },
-                    {
-                        data: 'tahun_pembuatan'
-                    },
-                    {
-                        data: 'tipe_file',
-                    },
+                    { data: 'nama_opd' },
+                    { data: 'nama_dokumen' },
+                    { data: 'tahun_pembuatan' },
+                    { data: 'tipe_file' },
                     {
                         data: 'ukuran_file',
                         render: function(data) {
                             if (!data || isNaN(data)) return '-';
-
                             const bytes = parseFloat(data);
                             const kb = bytes / 1024;
                             const mb = kb / 1024;
@@ -98,14 +90,13 @@
                         render: function(data) {
                             if (data.tipe_file === 'url' && data.link) {
                                 return `<a href="${data.link.trim()}" target="_blank" style="text-decoration: none; color: blue;">
-                                <i class="fas fa-link" style="margin-right: 5px;"></i></a>`;
+                                    <i class="fas fa-link" style="margin-right: 5px;"></i></a>`;
                             } else {
                                 return `<a href="/preview-file/daftar-informasi-publik-opd/${data.id}" target="_blank" style="text-decoration: none; color: blue;">
-                                 <i class="fas fa-file-pdf" style="margin-right: 5px; "></i></a>`;
+                                    <i class="fas fa-file-pdf" style="margin-right: 5px;"></i></a>`;
                             }
                         }
-                    },
-
+                    }
                 ]
             });
         });
