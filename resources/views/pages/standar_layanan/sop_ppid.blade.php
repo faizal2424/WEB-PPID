@@ -35,7 +35,6 @@
                     </a>
                 </div>
             </section>
-
             <!-- Sidebar Berita -->
             <aside class="sidebar-kanan">
                 <h2>{{ __('sop_ppid.berita') }}</h2>
