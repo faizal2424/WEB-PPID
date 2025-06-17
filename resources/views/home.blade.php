@@ -18,7 +18,7 @@
     <h2>{{ __('messages.ppid_services') }}</h2>
     <div class="layanan-items">
         <a href="{{ url('/daftar-informasi-publik-ppid-opd') }}" class="layanan-item">
-            <img src="img/website/checklist.png" alt="DIP OPD">
+            <img src="img/website/checklist2.png" alt="DIP OPD">
             <p>{{ __('messages.public_info_list') }}</p>
         </a>
         <a href="{{ url('/cek-status-permohonan') }}" class="layanan-item">
@@ -48,7 +48,7 @@
             <p>{{ __('messages.form_permohonan_informasi') }}</p>
         </a>
         <a href="{{ url('/layanan/pengajuan-keberatan') }}" class="permohonan-item">
-            <img src="img/website/search.png" alt="Status Permohonan">
+            <img src="img/website/keberatan.png" alt="Status Permohonan">
             <p>{{ __('messages.form_pengajuan_keberatan') }}</p>
         </a>
     </div>
