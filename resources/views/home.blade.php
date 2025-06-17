@@ -131,13 +131,18 @@
         <div class="gallery-items">
             @foreach($agendaList as $item)
                 @php
+                 $item['slug'] = Str::slug($item['judul'], '-');
                     $thumbnail = count($item['fotos']) > 0
                         ? route('preview.thumbnail', ['path' => $item['fotos'][0]['file_path']])
                         : asset('img/no-photo.png');
                     $caption = $item['judul'] ?? 'Kegiatan';
                 @endphp
                 <div class="gallery-item">
-                    <img src="{{ $thumbnail }}" alt="{{ $caption }}" >
+                    @if (isset($item['slug']))
+                        <a href="{{ route('agenda.show', ['slug' =>  $item['slug']]) }}">
+                            <img src="{{ $thumbnail }}" alt="{{ $caption }}">
+                        </a>
+                    @endif
                     <p>{{ $caption }}</p>
                 </div>
             @endforeach
