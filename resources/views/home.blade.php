@@ -131,7 +131,7 @@
         <div class="gallery-items">
             @foreach($agendaList as $item)
                 @php
-                $item['slug'] = Str::$item['judul'];
+                 $item['slug'] = Str::slug($item['judul'], '-');
                     $thumbnail = count($item['fotos']) > 0
                         ? route('preview.thumbnail', ['path' => $item['fotos'][0]['file_path']])
                         : asset('img/no-photo.png');
