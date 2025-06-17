@@ -5,4 +5,5 @@ return [
     'subjudul' => 'Prosedur Pengajuan Keberatan',
     'alt' => 'Prosedur Pengajuan Keberatan',
     'berita' => 'Berita',
+    'ajukan' => 'Ajukan Keberatan',
 ];
