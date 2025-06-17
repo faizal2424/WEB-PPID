@@ -138,7 +138,7 @@
                     $caption = $item['judul'] ?? 'Kegiatan';
                 @endphp
                 <div class="gallery-item">
-                    <a href="{{ route(agend.show, ['slug' => $item['slug']])) }}">
+                    <a href="{{ route(agend.show, ['slug' => $item['slug']]) }}">
                     <img src="{{ $thumbnail }}" alt="{{ $caption }}" >
                     </a>
                     <p>{{ $caption }}</p>
