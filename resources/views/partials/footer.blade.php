@@ -39,30 +39,29 @@
             <select id="speech-voice" onchange="changeVoice()">
                 <option value="">{{ __('messages.select_voice') }}</option>
             </select>
-            <input type="range" id="speech-rate" min="0.5" max="2" step="0.1" value="1"
-                onchange="changeRate()" aria-label="{{ __('messages.voice_speed') }}">
+            <input type="range" id="speech-rate" min="0.5" max="2" step="0.1" value="1" onchange="changeRate()" aria-label="{{ __('messages.voice_speed') }}">
             <span>{{ __('messages.speed') }}: <span id="rate-value">1</span>x</span>
         </div>
     </div>
-<button id="backToTop"
-    onclick="scrollToTop()"
-    style="
-        display: none;
-        position: fixed;
-        width: 30px;
-        height: 30px;
-        bottom: 30px;
-        right: 40px;
-        z-index: 999;
-        background: none;
-        border: none;
-        padding: 0;
-        cursor: pointer;
-    ">
-    <img src="img/website/top.png" alt="Back to Top"
-        style="width: 50px; height: 50px; border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
-</button>
 
+    <button id="backToTop"
+        onclick="scrollToTop()"
+        style="
+            display: none;
+            position: fixed;
+            width: 30px;
+            height: 30px;
+            bottom: 30px;
+            right: 40px;
+            z-index: 999;
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+        ">
+        <img src="{{ asset('img/website/top.png') }}" alt="Back to Top"
+            style="width: 50px; height: 50px; border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+    </button>
 </footer>
 
 <div id="speech-popup" class="popup">
@@ -74,13 +73,12 @@
     </div>
 </div>
 
-<a href="https://wa.me/6289673251295?text=Hi%20PPID" class="wa-float" target="_blank"
-    aria-label="{{ __('messages.contact_whatsapp') }}">
+<a href="https://wa.me/6289673251295?text=Hi%20PPID" class="wa-float" target="_blank" aria-label="{{ __('messages.contact_whatsapp') }}">
     <img src="https://img.icons8.com/ios-filled/50/ffffff/whatsapp.png" alt="WhatsApp">
 </a>
 
 <script>
-    $(document).ready(function() {
+    $(document).ready(function () {
         $('.datatable-profil').DataTable({
             responsive: true,
             paging: true,
@@ -89,9 +87,7 @@
             info: true
         });
     });
-</script>
 
-<script>
     async function fetchGuestToken() {
         try {
             const res = await fetch('/token');
@@ -122,28 +118,33 @@
             console.error('Gagal ambil visitor count', err);
         });
     });
+
     function scrollToTop() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function checkIfScrollNeeded() {
-        const btn = document.getElementById('backToTop');
+        const backToTopBtn = document.getElementById('backToTop');
+        const waBtn = document.querySelector('.wa-float');
+
         const scrollHeight = document.documentElement.scrollHeight;
         const clientHeight = document.documentElement.clientHeight;
 
         if (scrollHeight > clientHeight) {
             window.addEventListener('scroll', () => {
                 if (window.scrollY > 100) {
-                    btn.style.display = 'block';
+                    backToTopBtn.style.display = 'block';
+                    if (waBtn) waBtn.classList.add('shift-up');
                 } else {
-                    btn.style.display = 'none';
+                    backToTopBtn.style.display = 'none';
+                    if (waBtn) waBtn.classList.remove('shift-up');
                 }
             });
         } else {
-            btn.style.display = 'none';
+            backToTopBtn.style.display = 'none';
+            if (waBtn) waBtn.classList.remove('shift-up');
         }
     }
 
     document.addEventListener('DOMContentLoaded', checkIfScrollNeeded);
-
 </script>
