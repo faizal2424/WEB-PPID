@@ -176,12 +176,17 @@ class KeberatanController extends Controller
         ]);
     }
 
+    private function fetchToken()
+    {
+        $baseUrl = env('API_BASE_URL');
+        return Http::get("{$baseUrl}/api/token")->json()['token'];
+    }
+
+
     private function getBeritaPPID(): array
     {
         $baseUrl = config('api.base_url');
-        $key = env('TOKEN_SECRET_KEY', 'default_key');
-        $timeSlot = floor(time() / 300);
-        $token = hash_hmac('sha256', $timeSlot, $key);
+        $token = $this->fetchToken();
 
         $response = Http::withHeaders([
             'Authorization' => 'Bearer ' . $token,
