@@ -1386,7 +1386,8 @@ body.high-contrast .footer-social img {
 
 .wa-float {
     position: fixed;
-    bottom: 20px;
+    right: 30px;
+    bottom: 70px;
     right: 20px;
     z-index: 999;
     background-color: #25d366;

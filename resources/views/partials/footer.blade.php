@@ -44,6 +44,25 @@
             <span>{{ __('messages.speed') }}: <span id="rate-value">1</span>x</span>
         </div>
     </div>
+<button id="backToTop"
+    onclick="scrollToTop()"
+    style="
+        display: none;
+        position: fixed;
+        width: 30px;
+        height: 30px;
+        bottom: 30px;
+        right: 40px;
+        z-index: 999;
+        background: none;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+    ">
+    <img src="img/website/top.png" alt="Back to Top"
+        style="width: 50px; height: 50px; border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+</button>
+
 </footer>
 
 <div id="speech-popup" class="popup">
@@ -103,6 +122,28 @@
             console.error('Gagal ambil visitor count', err);
         });
     });
+    function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
+    function checkIfScrollNeeded() {
+        const btn = document.getElementById('backToTop');
+        const scrollHeight = document.documentElement.scrollHeight;
+        const clientHeight = document.documentElement.clientHeight;
+
+        if (scrollHeight > clientHeight) {
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    btn.style.display = 'block';
+                } else {
+                    btn.style.display = 'none';
+                }
+            });
+        } else {
+            btn.style.display = 'none';
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', checkIfScrollNeeded);
 
 </script>
