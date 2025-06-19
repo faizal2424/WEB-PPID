@@ -54,9 +54,7 @@
                     </span>
                     <span style="padding: 0 8px; font-weight: 600; color: #333;">:</span>
                     <span style="flex: 1; color: #000;">
-                        <a href="mailto:{{ __('kontak.email_address') }}" style="color: #0066cc; text-decoration: none;">
                             {{ __('kontak.email_address') }}
-                        </a>
                     </span>
                 </div>
             </div>

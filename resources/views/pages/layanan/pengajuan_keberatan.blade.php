@@ -14,7 +14,7 @@
                 <!-- Bagian 1: Cek Permohonan -->
                 <div class="form-group">
                     <label for="kode_permohonan">Kode Permohonan*</label>
-                    <input type="text" id="kode_permohonan" name="kode_permohonan" placeholder="Masukan Kode Permohonan Anda" required>
+                    <input type="text" id="kode_permohonan" name="kode_permohonan" maxlength="8" placeholder="Masukan Kode Permohonan Anda" required>
                     <div class="error-message" id="error-kode_permohonan"></div>
                 </div>
 
@@ -230,6 +230,15 @@ document.getElementById('btn-submit').addEventListener('click', function (e) {
         document.getElementById('error-kronologi').textContent = 'Kronologi wajib diisi.';
         isValid = false;
     }
+        // Validasi Kode Permohonan maksimal 8 karakter
+    const kodePermohonan = document.getElementById('kode_permohonan')?.value.trim();
+    if (!kodePermohonan) {
+        document.getElementById('error-kode_permohonan').textContent = 'Kode permohonan wajib diisi.';
+        isValid = false;
+    } else if (kodePermohonan.length > 8) {
+        document.getElementById('error-kode_permohonan').textContent = 'Kode permohonan maksimal 8 karakter.';
+        isValid = false;
+    }
     // ✅ Cegah submit jika tidak valid
     if (!isValid) {
         e.preventDefault();
@@ -246,11 +255,23 @@ document.getElementById('btn-submit').addEventListener('click', function (e) {
         document.getElementById('error-nik').textContent = '';
         document.getElementById('error-kode_permohonan').textContent = '';
 
-        if (!nik || !kode) {
-            if (!nik) document.getElementById('error-nik').textContent = 'NIK wajib diisi';
-            if (!kode) document.getElementById('error-kode_permohonan').textContent = 'Kode permohonan wajib diisi';
-            return;
-        }
+            let validCek = true;
+
+            if (!nik) {
+                document.getElementById('error-nik').textContent = 'NIK wajib diisi';
+                validCek = false;
+            }
+
+            if (!kode) {
+                document.getElementById('error-kode_permohonan').textContent = 'Kode permohonan wajib diisi';
+                validCek = false;
+            } else if (kode.length > 8) {
+                document.getElementById('error-kode_permohonan').textContent = 'Kode permohonan maksimal 8 karakter';
+                validCek = false;
+            }
+
+            if (!validCek) return;
+
 
         fetch("{{ route('keberatan.cek') }}", {
             method: "POST",

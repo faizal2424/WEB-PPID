@@ -210,9 +210,10 @@
                             <textarea name="tujuan_penggunaan" required>{{ old('tujuan_penggunaan') }}</textarea>
                         </div>
 
+                        <!-- Cara Memperoleh Informasi -->
                         <div class="form-group">
                             <label><strong>Cara Memperoleh Informasi <span class="text-danger">*</span></strong></label>
-                            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <div style="display: flex; flex-direction: column;">
                                 <label><input type="radio" name="cara_memperoleh" value="Melihat" {{ old('cara_memperoleh') == 'Melihat' ? 'checked' : '' }} required> Melihat</label>
                                 <label><input type="radio" name="cara_memperoleh" value="Membaca" {{ old('cara_memperoleh') == 'Membaca' ? 'checked' : '' }}> Membaca</label>
                                 <label><input type="radio" name="cara_memperoleh" value="Mendengarkan" {{ old('cara_memperoleh') == 'Mendengarkan' ? 'checked' : '' }}> Mendengarkan</label>
@@ -220,16 +221,19 @@
                             </div>
                         </div>
 
+                        <!-- Salinan Informasi -->
                         <div class="form-group">
                             <label><strong>Salinan Informasi <span class="text-danger">*</span></strong></label>
-                            <div style="display: flex; gap: 1rem;">
+                            <div style="display: flex; flex-direction: column;">
                                 <label><input type="radio" name="salinan_informasi" value="Softcopy" {{ old('salinan_informasi') == 'Softcopy' ? 'checked' : '' }} required> Softcopy</label>
                                 <label><input type="radio" name="salinan_informasi" value="Hardcopy" {{ old('salinan_informasi') == 'Hardcopy' ? 'checked' : '' }}> Hardcopy</label>
                             </div>
                         </div>
+
+                        <!-- Cara Mendapatkan Salinan -->
                         <div class="form-group">
                             <label><strong>Cara Mendapatkan Salinan <span class="text-danger">*</span></strong></label>
-                            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <div style="display: flex; flex-direction: column;">
                                 <label><input type="radio" name="cara_mendapatkan" value="Mengambil Langsung" {{ old('cara_mendapatkan') == 'Mengambil Langsung' ? 'checked' : '' }} required> Mengambil Langsung</label>
                                 <label><input type="radio" name="cara_mendapatkan" value="Kurir" {{ old('cara_mendapatkan') == 'Kurir' ? 'checked' : '' }}> Kurir</label>
                                 <label><input type="radio" name="cara_mendapatkan" value="Pos" {{ old('cara_mendapatkan') == 'Pos' ? 'checked' : '' }}> Pos</label>
@@ -237,6 +241,7 @@
                                 <label><input type="radio" name="cara_mendapatkan" value="Email" {{ old('cara_mendapatkan') == 'Email' ? 'checked' : '' }}> Email</label>
                             </div>
                         </div>
+
 
 
                     </div>
@@ -264,55 +269,68 @@
 @section('scripts')
 
 <script>
-    function handlePreview(inputId, containerId, imgId, pdfId, filenameId) {
-        const input = document.getElementById(inputId);
-        const previewContainer = document.getElementById(containerId);
-        const img = document.getElementById(imgId);
-        const pdf = document.getElementById(pdfId);
-        const filenameText = document.getElementById(filenameId);
+function handlePreview(inputId, containerId, imgId, pdfId, filenameId) {
+    const input = document.getElementById(inputId);
+    const previewContainer = document.getElementById(containerId);
+    const img = document.getElementById(imgId);
+    const pdf = document.getElementById(pdfId);
+    const filenameText = document.getElementById(filenameId);
 
-        if (!input || !previewContainer || !img || !pdf || !filenameText) {
-            console.error("Element preview tidak ditemukan. Periksa ID-nya.");
+    if (!input || !previewContainer || !img || !pdf || !filenameText) {
+        console.error("Element preview tidak ditemukan. Periksa ID-nya.");
+        return;
+    }
+
+    input.addEventListener('change', function (e) {
+        const file = e.target.files[0];
+
+        if (!file) {
+            previewContainer.classList.add('d-none');
+            img.classList.add('d-none');
+            pdf.classList.add('d-none');
             return;
         }
 
-        input.addEventListener('change', function (e) {
-            const file = e.target.files[0];
+        // Validasi ukuran maksimal 2 MB
+        const maxSize = 2 * 1024 * 1024; // 2 MB dalam byte
+        if (file.size > maxSize) {
+            alert('Ukuran file tidak boleh lebih dari 2 MB.');
+            e.target.value = ''; // Reset input file
+            previewContainer.classList.add('d-none');
+            img.classList.add('d-none');
+            pdf.classList.add('d-none');
+            filenameText.textContent = '';
+            return;
+        }
 
-            if (!file) {
-                previewContainer.classList.add('d-none');
-                img.classList.add('d-none');
+        const fileType = file.type;
+        filenameText.textContent = "Nama file: " + file.name;
+        previewContainer.classList.remove('d-none');
+
+        if (fileType.startsWith('image/')) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                img.src = e.target.result;
+                img.classList.remove('d-none');
                 pdf.classList.add('d-none');
-                return;
-            }
-
-            const fileType = file.type;
-            filenameText.textContent = "Nama file: " + file.name;
-            previewContainer.classList.remove('d-none');
-
-            if (fileType.startsWith('image/')) {
-                const reader = new FileReader();
-                reader.onload = function (e) {
-                    img.src = e.target.result;
-                    img.classList.remove('d-none');
-                    pdf.classList.add('d-none');
-                };
-                reader.readAsDataURL(file);
-            } else if (fileType === 'application/pdf') {
-                const reader = new FileReader();
-                reader.onload = function (e) {
-                    pdf.src = e.target.result;
-                    pdf.classList.remove('d-none');
-                    img.classList.add('d-none');
-                };
-                reader.readAsDataURL(file);
-            } else {
+            };
+            reader.readAsDataURL(file);
+        } else if (fileType === 'application/pdf') {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                pdf.src = e.target.result;
+                pdf.classList.remove('d-none');
                 img.classList.add('d-none');
-                pdf.classList.add('d-none');
-                filenameText.textContent = "File tidak didukung untuk preview.";
-            }
-        });
+            };
+            reader.readAsDataURL(file);
+        } else {
+            img.classList.add('d-none');
+            pdf.classList.add('d-none');
+            filenameText.textContent = "File tidak didukung untuk preview.";
+        }
+    });
     }
+
 
     function toggleKategoriFields(kategori) {
         const lembagaFields = document.getElementById('lembaga_fields');
@@ -355,6 +373,51 @@
         handlePreview('ktp_pribadi', 'preview_ktp', 'ktp_preview_img', 'ktp_preview_pdf', 'ktp_filename');
         handlePreview('akta_notaris', 'preview_akta', 'akta_preview_img', 'akta_preview_pdf', 'akta_filename');
         handlePreview('surat_kuasa', 'preview_kuasa', 'kuasa_preview_img', 'kuasa_preview_pdf', 'kuasa_filename');
+    });
+        // Validasi NIK
+    const nikInput = document.querySelector('input[name="nik"]');
+    nikInput.addEventListener('input', function () {
+        // Hapus karakter non-angka
+        this.value = this.value.replace(/\D/g, '');
+        // Batasi maksimal 16 karakter
+        if (this.value.length > 16) {
+            this.value = this.value.slice(0, 16);
+        }
+    });
+
+    // Validasi No Whatsapp
+    const waInput = document.querySelector('input[name="telepon"]');
+    waInput.addEventListener('input', function () {
+        // Hapus karakter non-angka
+        this.value = this.value.replace(/\D/g, '');
+        // Batasi maksimal 15 karakter
+        if (this.value.length > 15) {
+            this.value = this.value.slice(0, 15);
+        }
+    });
+
+    // Validasi saat submit
+    const form = document.querySelector('form');
+    form.addEventListener('submit', function (e) {
+        let valid = true;
+        const nikVal = nikInput.value.trim();
+        const waVal = waInput.value.trim();
+
+        // Cek panjang NIK dan hanya angka
+        if (!/^\d{16}$/.test(nikVal)) {
+            valid = false;
+            alert('NIK harus 16 digit angka.');
+        }
+
+        // Cek WhatsApp: mulai dengan 08 dan hanya angka
+        if (!/^08\d{7,13}$/.test(waVal)) {
+            valid = false;
+            alert('Nomor WhatsApp harus dimulai dengan 08 dan maksimal 15 digit angka.');
+        }
+
+        if (!valid) {
+            e.preventDefault(); // Batalkan submit
+        }
     });
 </script>
 
