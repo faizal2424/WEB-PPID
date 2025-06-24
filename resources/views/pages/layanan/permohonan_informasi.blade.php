@@ -731,6 +731,26 @@ if (kategoriSelect && errorKategori) {
         }
     });
 }
+// Live validation untuk jenis kelamin
+const jenisKelaminSelect = document.querySelector('select[name="jenis_kelamin"]');
+const errorJenisKelamin = document.getElementById('error-jenis-kelamin');
+
+if (jenisKelaminSelect && errorJenisKelamin) {
+    jenisKelaminSelect.addEventListener('change', function () {
+        if (this.value !== '') {
+            errorJenisKelamin.textContent = '';
+        } else {
+            errorJenisKelamin.textContent = 'Jenis kelamin wajib dipilih.';
+        }
+    });
+
+    jenisKelaminSelect.addEventListener('blur', function () {
+        if (this.value === '') {
+            errorJenisKelamin.textContent = 'Jenis kelamin wajib dipilih.';
+        }
+    });
+}
+
 </script>
 <style>
     .error-message {
