@@ -382,7 +382,6 @@
 document.getElementById('btn-ajukan').addEventListener('click', function (e) {
     const form = document.getElementById('form-permohonan');
     const kategori = document.getElementById('kategori_permintaan').value;
-
     let isValid = true;
 
     // --- Validasi Kategori Permintaan ---
@@ -393,12 +392,11 @@ document.getElementById('btn-ajukan').addEventListener('click', function (e) {
         isValid = false;
     }
 
-    // --- Validasi NIK (hanya jika kategori dipilih) ---
+    // --- Validasi NIK ---
     const nik = document.getElementById('nik');
     const errorNik = document.getElementById('error-nik');
     errorNik.textContent = '';
     const nikValue = nik.value.trim();
-
     if (kategori) {
         if (!nikValue) {
             errorNik.textContent = 'NIK wajib diisi.';
@@ -409,21 +407,29 @@ document.getElementById('btn-ajukan').addEventListener('click', function (e) {
         }
     }
 
-    // --- Validasi Nama Lembaga ---
+    // --- Nama berdasarkan kategori ---
+    const namaLengkap = document.getElementById('nama_lengkap');
+    const errorNamaLengkap = document.getElementById('error-nama-lengkap');
     const namaLembaga = document.getElementById('nama_lembaga');
     const errorNamaLembaga = document.getElementById('error-nama-lembaga');
-    if (kategori === 'lembaga' && namaLembaga && errorNamaLembaga) {
+    const namaKelompok = document.getElementById('nama_kelompok');
+    const errorNamaKelompok = document.getElementById('error-nama-kelompok');
+
+    if (kategori === 'perorangan' && namaLengkap) {
+        errorNamaLengkap.textContent = '';
+        if (namaLengkap.value.trim() === '') {
+            errorNamaLengkap.textContent = 'Nama Lengkap wajib diisi.';
+            isValid = false;
+        }
+    }
+    if (kategori === 'lembaga' && namaLembaga) {
         errorNamaLembaga.textContent = '';
         if (namaLembaga.value.trim() === '') {
             errorNamaLembaga.textContent = 'Nama Lembaga wajib diisi.';
             isValid = false;
         }
     }
-
-    // --- Validasi Nama Kelompok ---
-    const namaKelompok = document.getElementById('nama_kelompok');
-    const errorNamaKelompok = document.getElementById('error-nama-kelompok');
-    if (kategori === 'kelompok' && namaKelompok && errorNamaKelompok) {
+    if (kategori === 'kelompok' && namaKelompok) {
         errorNamaKelompok.textContent = '';
         if (namaKelompok.value.trim() === '') {
             errorNamaKelompok.textContent = 'Nama Kelompok wajib diisi.';
@@ -431,215 +437,300 @@ document.getElementById('btn-ajukan').addEventListener('click', function (e) {
         }
     }
 
-    // --- Validasi Nama Lengkap ---
-    const namaLengkap = document.getElementById('nama_lengkap');
-    const errorNamaLengkap = document.getElementById('error-nama-lengkap');
-    if (kategori === 'perorangan' && namaLengkap && errorNamaLengkap) {
-        errorNamaLengkap.textContent = '';
-        if (namaLengkap.value.trim() === '') {
-            errorNamaLengkap.textContent = 'Nama Lengkap wajib diisi.';
+    // --- Jenis Kelamin ---
+    const jenisKelamin = document.querySelector('select[name="jenis_kelamin"]');
+    const errorJenisKelamin = document.getElementById('error-jenis-kelamin');
+    errorJenisKelamin.textContent = '';
+    if (kategori && jenisKelamin && jenisKelamin.value === '') {
+        errorJenisKelamin.textContent = 'Jenis kelamin wajib dipilih.';
+        isValid = false;
+    }
+
+    // --- Alamat, Email, Pekerjaan ---
+    const alamat = document.getElementById('alamat');
+    const errorAlamat = document.getElementById('error-alamat');
+    const email = document.getElementById('email');
+    const errorEmail = document.getElementById('error-email');
+    const pekerjaan = document.querySelector('input[name="pekerjaan"]');
+    const errorPekerjaan = document.getElementById('error-pekerjaan');
+
+    if (kategori) {
+        errorAlamat.textContent = '';
+        if (alamat && alamat.value.trim() === '') {
+            errorAlamat.textContent = 'Alamat wajib diisi.';
+            isValid = false;
+        }
+
+        errorEmail.textContent = '';
+        const emailVal = email.value.trim();
+        if (email && emailVal === '') {
+            errorEmail.textContent = 'Email wajib diisi.';
+            isValid = false;
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+            errorEmail.textContent = 'Format email tidak valid.';
+            isValid = false;
+        }
+
+        errorPekerjaan.textContent = '';
+        if (pekerjaan && pekerjaan.value.trim() === '') {
+            errorPekerjaan.textContent = 'Pekerjaan wajib diisi.';
             isValid = false;
         }
     }
 
-    // --- Validasi Upload KTP (hanya jika kategori dipilih) ---
+    // --- Rincian & Tujuan ---
+    const rincianInformasi = document.getElementById('rincian_informasi');
+    const errorRincian = document.getElementById('error-rincian-informasi');
+    const tujuan = document.getElementById('tujuan_penggunaan');
+    const errorTujuan = document.getElementById('error-tujuan-penggunaan');
+    if (kategori) {
+        errorRincian.textContent = '';
+        if (rincianInformasi && rincianInformasi.value.trim() === '') {
+            errorRincian.textContent = 'Rincian informasi wajib diisi.';
+            isValid = false;
+        }
+        errorTujuan.textContent = '';
+        if (tujuan && tujuan.value.trim() === '') {
+            errorTujuan.textContent = 'Tujuan penggunaan informasi wajib diisi.';
+            isValid = false;
+        }
+    }
+
+    // --- Pilihan Cara Memperoleh, Salinan, Mendapatkan ---
+    const caraMemperoleh = document.querySelector('input[name="cara_memperoleh"]:checked');
+    const errorCara = document.getElementById('error-cara-memperoleh');
+    const salinan = document.querySelector('input[name="salinan_informasi"]:checked');
+    const errorSalinan = document.getElementById('error-salinan-informasi');
+    const caraDapat = document.querySelector('input[name="cara_mendapatkan"]:checked');
+    const errorDapat = document.getElementById('error-cara-mendapatkan');
+
+    if (kategori) {
+        errorCara.textContent = '';
+        if (!caraMemperoleh) {
+            errorCara.textContent = 'Silakan pilih salah satu cara memperoleh informasi.';
+            isValid = false;
+        }
+        errorSalinan.textContent = '';
+        if (!salinan) {
+            errorSalinan.textContent = 'Silakan pilih salah satu jenis salinan informasi.';
+            isValid = false;
+        }
+        errorDapat.textContent = '';
+        if (!caraDapat) {
+            errorDapat.textContent = 'Silakan pilih salah satu cara mendapatkan salinan.';
+            isValid = false;
+        }
+    }
+
+    // --- No. WhatsApp ---
+    const telepon = document.getElementById('telepon');
+    const errorTelp = document.getElementById('error-telepon');
+    errorTelp.textContent = '';
+    if (kategori && telepon) {
+        const telVal = telepon.value.trim();
+        if (telVal === '') {
+            errorTelp.textContent = 'Nomor WhatsApp wajib diisi.';
+            isValid = false;
+        } else if (!/^08[0-9]{8,11}$/.test(telVal)) {
+            errorTelp.textContent = 'Nomor WhatsApp harus diawali 08 dan 10–13 digit angka.';
+            isValid = false;
+        }
+    }
+
+    // --- Validasi Upload KTP ---
     const ktp = document.getElementById('ktp_pribadi');
     const errorKtp = document.getElementById('error-ktp-pribadi');
     errorKtp.textContent = '';
-
-    if (kategori && ktp && errorKtp) {
-        if (!ktp.files || ktp.files.length === 0) {
+    if (kategori && ktp) {
+        if (!ktp.files.length) {
             errorKtp.textContent = 'File KTP wajib diunggah.';
             isValid = false;
         } else {
             const file = ktp.files[0];
-            const allowedTypes = ['application/pdf', 'image/jpeg', 'image/png'];
-            const maxSize = 2 * 1024 * 1024;
-
-            if (!allowedTypes.includes(file.type)) {
-                errorKtp.textContent = 'Format file tidak valid. Hanya PDF, JPG, dan PNG yang diperbolehkan.';
+            if (!['application/pdf', 'image/jpeg', 'image/png'].includes(file.type)) {
+                errorKtp.textContent = 'Format file tidak valid.';
                 isValid = false;
-            } else if (file.size > maxSize) {
+            } else if (file.size > 2 * 1024 * 1024) {
                 errorKtp.textContent = 'Ukuran file melebihi 2 MB.';
                 isValid = false;
             }
         }
     }
 
-    // --- Validasi Upload Akta Notaris (wajib jika kategori == 'lembaga') ---
+    // --- Upload Akta Notaris ---
     const akta = document.getElementById('akta_notaris');
     const errorAkta = document.getElementById('error-akta-notaris');
     errorAkta.textContent = '';
-
-    if (kategori === 'lembaga' && akta && errorAkta) {
-        if (!akta.files || akta.files.length === 0) {
+    if (kategori === 'lembaga' && akta) {
+        if (!akta.files.length) {
             errorAkta.textContent = 'File Akta Notaris wajib diunggah.';
             isValid = false;
         } else {
             const file = akta.files[0];
-            const allowedTypes = ['application/pdf', 'image/jpeg', 'image/png'];
-            const maxSize = 2 * 1024 * 1024; // 2 MB
-
-            if (!allowedTypes.includes(file.type)) {
-                errorAkta.textContent = 'Format file tidak valid. Hanya PDF, JPG, dan PNG yang diperbolehkan.';
+            if (!['application/pdf', 'image/jpeg', 'image/png'].includes(file.type)) {
+                errorAkta.textContent = 'Format file tidak valid.';
                 isValid = false;
-            } else if (file.size > maxSize) {
+            } else if (file.size > 2 * 1024 * 1024) {
                 errorAkta.textContent = 'Ukuran file melebihi 2 MB.';
                 isValid = false;
             }
         }
     }
 
-if (kategori) {
-    // --- Validasi Alamat ---
-    const alamat = document.getElementById('alamat');
-    const errorAlamat = document.getElementById('error-alamat');
-    errorAlamat.textContent = '';
-    if (alamat && alamat.value.trim() === '') {
-        errorAlamat.textContent = 'Alamat wajib diisi.';
-        isValid = false;
-    }
-
-    // --- Validasi Email ---
-    const email = document.getElementById('email');
-    const errorEmail = document.getElementById('error-email');
-    errorEmail.textContent = '';
-    if (email && email.value.trim() === '') {
-        errorEmail.textContent = 'Email wajib diisi.';
-        isValid = false;
-    } else if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
-        errorEmail.textContent = 'Format email tidak valid.';
-        isValid = false;
-    }
-
-
-
-    // --- Validasi Pekerjaan ---
-    const pekerjaan = document.querySelector('input[name="pekerjaan"]');
-    const errorPekerjaan = document.getElementById('error-pekerjaan');
-    errorPekerjaan.textContent = '';
-    if (pekerjaan && pekerjaan.value.trim() === '') {
-        errorPekerjaan.textContent = 'Pekerjaan wajib diisi.';
-        isValid = false;
-    }
-    }
-    if (kategori) {
-    // --- Validasi Rincian Informasi ---
-    const rincianInformasi = document.getElementById('rincian_informasi');
-    const errorRincianInformasi = document.getElementById('error-rincian-informasi');
-    errorRincianInformasi.textContent = '';
-    if (rincianInformasi && rincianInformasi.value.trim() === '') {
-        errorRincianInformasi.textContent = 'Rincian informasi wajib diisi.';
-        isValid = false;
-    }
-
-    // --- Validasi Tujuan Penggunaan Informasi ---
-    const tujuanPenggunaan = document.getElementById('tujuan_penggunaan');
-    const errorTujuanPenggunaan = document.getElementById('error-tujuan-penggunaan');
-    errorTujuanPenggunaan.textContent = '';
-    if (tujuanPenggunaan && tujuanPenggunaan.value.trim() === '') {
-        errorTujuanPenggunaan.textContent = 'Tujuan penggunaan informasi wajib diisi.';
-        isValid = false;
-    }
-}
-
-if (kategori) {
-    // --- Validasi Cara Memperoleh Informasi ---
-    const caraMemperoleh = document.querySelector('input[name="cara_memperoleh"]:checked');
-    const errorCaraMemperoleh = document.getElementById('error-cara-memperoleh');
-    errorCaraMemperoleh.textContent = '';
-    if (!caraMemperoleh) {
-        errorCaraMemperoleh.textContent = 'Silakan pilih salah satu cara memperoleh informasi.';
-        isValid = false;
-    }
-}
-
-if (kategori) {
-    // --- Validasi Salinan Informasi ---
-    const salinanInformasi = document.querySelector('input[name="salinan_informasi"]:checked');
-    const errorSalinanInformasi = document.getElementById('error-salinan-informasi');
-    errorSalinanInformasi.textContent = '';
-    if (!salinanInformasi) {
-        errorSalinanInformasi.textContent = 'Silakan pilih salah satu jenis salinan informasi.';
-        isValid = false;
-    }
-
-    // --- Validasi Cara Mendapatkan Salinan ---
-    const caraMendapatkan = document.querySelector('input[name="cara_mendapatkan"]:checked');
-    const errorCaraMendapatkan = document.getElementById('error-cara-mendapatkan');
-    errorCaraMendapatkan.textContent = '';
-    if (!caraMendapatkan) {
-        errorCaraMendapatkan.textContent = 'Silakan pilih salah satu cara mendapatkan salinan.';
-        isValid = false;
-    }
-}
-
-
-    // --- Validasi Nomor WhatsApp ---
-    const telepon = document.getElementById('telepon');
-    const errorTelepon = document.getElementById('error-telepon');
-    errorTelepon.textContent = '';
-
-    if (kategori && telepon) {
-        const telVal = telepon.value.trim();
-
-        if (telVal === '') {
-            errorTelepon.textContent = 'Nomor WhatsApp wajib diisi.';
-            isValid = false;
-        } else if (!/^08[0-9]{8,11}$/.test(telVal)) {
-            errorTelepon.textContent = 'Nomor WhatsApp harus diawali 08 dan 10–13 digit angka.';
-            isValid = false;
-        }
-    }
-
+    // --- Upload Surat Kuasa ---
     const kuasa = document.getElementById('surat_kuasa');
-const errorKuasa = document.getElementById('error-surat-kuasa');
-errorKuasa.textContent = '';
-
-if (kategori === 'kelompok' && kuasa) {
-    if (!kuasa.files || kuasa.files.length === 0) {
-        errorKuasa.textContent = 'File Surat Kuasa wajib diunggah.';
-        isValid = false;
-    } else {
-        const file = kuasa.files[0];
-        const allowedTypes = ['application/pdf', 'image/jpeg', 'image/png'];
-        const maxSize = 2 * 1024 * 1024; // 2 MB
-
-        if (!allowedTypes.includes(file.type)) {
-            errorKuasa.textContent = 'Format file tidak valid. Hanya PDF, JPG, dan PNG yang diperbolehkan.';
+    const errorKuasa = document.getElementById('error-surat-kuasa');
+    errorKuasa.textContent = '';
+    if (kategori === 'kelompok' && kuasa) {
+        if (!kuasa.files.length) {
+            errorKuasa.textContent = 'File Surat Kuasa wajib diunggah.';
             isValid = false;
-        } else if (file.size > maxSize) {
-            errorKuasa.textContent = 'Ukuran file melebihi 2 MB.';
-            isValid = false;
+        } else {
+            const file = kuasa.files[0];
+            if (!['application/pdf', 'image/jpeg', 'image/png'].includes(file.type)) {
+                errorKuasa.textContent = 'Format file tidak valid.';
+                isValid = false;
+            } else if (file.size > 2 * 1024 * 1024) {
+                errorKuasa.textContent = 'Ukuran file melebihi 2 MB.';
+                isValid = false;
+            }
         }
     }
-}
 
-// --- Validasi Jenis Kelamin ---
-const jenisKelamin = document.querySelector('select[name="jenis_kelamin"]');
-const errorJenisKelamin = document.getElementById('error-jenis-kelamin');
-errorJenisKelamin.textContent = '';
-if (kategori && jenisKelamin && jenisKelamin.value === '') {
-    errorJenisKelamin.textContent = 'Jenis kelamin wajib dipilih.';
-    isValid = false;
-}
-
-
-    // --- Validasi HTML bawaan ---
+    // --- Validasi HTML Bawaan ---
     if (!form.checkValidity()) {
         form.reportValidity();
         e.preventDefault();
         return;
     }
 
-    // --- Cegah submit jika error dari JavaScript ---
     if (!isValid) {
         e.preventDefault();
     }
 });
 
+// ------------------------//
+// LIVE VALIDATION UTILITY //
+// ----------------------- //
+function addLiveValidation(inputId, errorId, validator = null) {
+    const input = document.getElementById(inputId);
+    const error = document.getElementById(errorId);
+
+    if (input && error) {
+        const validate = () => {
+            const value = input.value.trim();
+            // Jika ada validator kustom, jalankan itu. Jika tidak, cek kosong saja.
+            const errorMessage = validator ? validator(value) : (!value ? 'Kolom ini wajib diisi.' : '');
+            error.textContent = errorMessage || '';
+        };
+
+        // Jalankan validasi saat user mengetik atau keluar dari input
+        input.addEventListener('input', validate);
+        input.addEventListener('blur', validate);
+    }
+}
 
 
+
+// Jalankan live validation
+addLiveValidation('nik', 'error-nik', v => {
+    if (!v) return 'NIK wajib diisi.';
+    if (!/^\d{16}$/.test(v)) return 'NIK harus 16 digit angka.';
+    return '';
+});
+
+addLiveValidation('email', 'error-email', v => {
+    if (!v) return 'Email wajib diisi.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'Format email tidak valid.';
+    return '';
+});
+
+addLiveValidation('telepon', 'error-telepon', v => {
+    if (!v) return 'Nomor WhatsApp wajib diisi.';
+    if (!/^08[0-9]{8,11}$/.test(v)) return 'Nomor WhatsApp harus diawali 08 dan 10–13 digit angka.';
+    return '';
+});
+
+// Kolom biasa (dengan validator tambahan)
+addLiveValidation('nama_lengkap', 'error-nama-lengkap', v => !v ? 'Nama Lengkap wajib diisi.' : '');
+addLiveValidation('nama_lembaga', 'error-nama-lembaga', v => !v ? 'Nama Lembaga wajib diisi.' : '');
+addLiveValidation('nama_kelompok', 'error-nama-kelompok', v => !v ? 'Nama Kelompok wajib diisi.' : '');
+addLiveValidation('alamat', 'error-alamat', v => !v ? 'Alamat wajib diisi.' : '');
+addLiveValidation('pekerjaan', 'error-pekerjaan', v => !v ? 'Pekerjaan wajib diisi.' : '');
+addLiveValidation('rincian_informasi', 'error-rincian-informasi', v => !v ? 'Rincian informasi wajib diisi.' : '');
+addLiveValidation('tujuan_penggunaan', 'error-tujuan-penggunaan', v => !v ? 'Tujuan penggunaan informasi wajib diisi.' : '');
+
+
+// Jenis Kelamin
+document.querySelector('select[name="jenis_kelamin"]').addEventListener('change', function () {
+    if (this.value !== '') {
+        document.getElementById('error-jenis-kelamin').textContent = '';
+    }
+});
+
+function addLiveFileValidation(fileId, errorId) {
+    const fileInput = document.getElementById(fileId);
+    const error = document.getElementById(errorId);
+
+    if (fileInput && error) {
+        fileInput.addEventListener('change', () => {
+            error.textContent = '';
+            if (!fileInput.files.length) {
+                error.textContent = 'File wajib diunggah.';
+            } else {
+                const file = fileInput.files[0];
+                const allowedTypes = ['application/pdf', 'image/jpeg', 'image/png'];
+                const maxSize = 2 * 1024 * 1024; // 2MB
+
+                if (!allowedTypes.includes(file.type)) {
+                    error.textContent = 'Format file tidak valid. Hanya PDF, JPG, dan PNG.';
+                } else if (file.size > maxSize) {
+                    error.textContent = 'Ukuran file melebihi 2 MB.';
+                }
+            }
+        });
+    }
+}
+
+
+// Aktifkan live validation untuk file upload
+addLiveFileValidation('ktp_pribadi', 'error-ktp-pribadi');
+addLiveFileValidation('akta_notaris', 'error-akta-notaris');
+addLiveFileValidation('surat_kuasa', 'error-surat-kuasa');
+
+function addLiveRadioValidation(name, errorId, message) {
+    const radios = document.querySelectorAll(`input[name="${name}"]`);
+    const error = document.getElementById(errorId);
+    radios.forEach(r => r.addEventListener('change', () => {
+        if (r.checked) {
+            error.textContent = '';
+        }
+    }));
+}
+
+addLiveRadioValidation('cara_memperoleh', 'error-cara-memperoleh', 'Silakan pilih salah satu.');
+addLiveRadioValidation('salinan_informasi', 'error-salinan-informasi', 'Silakan pilih salah satu.');
+addLiveRadioValidation('cara_mendapatkan', 'error-cara-mendapatkan', 'Silakan pilih salah satu.');
+
+// Live validation untuk kategori permintaan
+const kategoriSelect = document.getElementById('kategori_permintaan');
+const errorKategori = document.getElementById('error-kategori-permintaan');
+
+if (kategoriSelect && errorKategori) {
+    kategoriSelect.addEventListener('change', function () {
+        if (this.value !== '') {
+            errorKategori.textContent = '';
+        } else {
+            errorKategori.textContent = 'Kategori permintaan wajib dipilih.';
+        }
+    });
+
+    kategoriSelect.addEventListener('blur', function () {
+        if (this.value === '') {
+            errorKategori.textContent = 'Kategori permintaan wajib dipilih.';
+        }
+    });
+}
 </script>
 <style>
     .error-message {
