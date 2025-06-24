@@ -65,28 +65,30 @@
                 @csrf
 
                 <div class="form-group">
-                    <label>Kategori Permintaan <span class="text-danger">*</span></label>
+                    <label for="kategori_permintaan" id="label_kategori_permintaan" class="form-label">Kategori Permintaan <span class="text-danger">*</span></label>
                     <select name="kategori_permintaan" id="kategori_permintaan" required>
                         <option value="">Pilih</option>
                         <option value="perorangan" {{ old('kategori_permintaan') == 'perorangan' ? 'selected' : '' }}>Perorangan</option>
                         <option value="lembaga" {{ old('kategori_permintaan') == 'lembaga' ? 'selected' : '' }}>Lembaga</option>
                         <option value="kelompok" {{ old('kategori_permintaan') == 'kelompok' ? 'selected' : '' }}>Kelompok</option>
                     </select>
+                    <div class="error-message" id="error-kategori-permintaan"></div>
                 </div>
 
                 <div class="form-container">
                     <!-- Kolom Kiri: Data Pemohon -->
                     <div class="form-column">
                         <h3>Data Pemohon</h3>
-
-                        <div class="form-group">
-                            <label id="label_nik">NIK <span class="text-danger">*</span></label>
-                            <input type="text" name="nik" required value="{{ old('nik') }}" placeholder="Masukan Nomor Induk Kependudukan Anda">
+                         <div class="form-group">
+                            <label for="nik" id="label_nik" class="form-label">NIK<span class="text-danger">*</span></label>
+                            <input type="text" id="nik" name="nik" class="form-control" maxlength="16" required value="{{ old('nik') }}"
+                            placeholder="Masukan Nomor Induk Kependudukan Anda"
+                            oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                            <div class="error-message" id="error-nik"></div>
                         </div>
                         <div class="form-group">
                             <div class="mb-3">
-                                <label for="ktp_pribadi" class="form-label fw-semibold">Upload KTP <span class="text-danger">*</span></label>
-
+                                <label for="ktp_pribadi" id="label_ktp_pribadi" class="form-label fw-semibold">Upload KTP <span class="text-danger">*</span></label>
                                 <div class="input-group">
                                     <input type="file" class="form-control" id="ktp_pribadi" name="ktp_pribadi" accept=".pdf,.jpg,.jpeg,.png" required>
                                 </div>
@@ -101,18 +103,22 @@
                                     <p id="ktp_filename" class="mt-2 text-muted small"></p>
                                 </div>
                             </div>
+                            <div class="error-message" id="error-ktp-pribadi"></div>
                         </div>
 
 
                         <!-- Tambahan kategori khusus -->
                         <div id="lembaga_fields" style="display:none">
                             <div class="form-group">
-                                <label>Nama Lembaga <span class="text-danger">*</span></label>
-                                <input type="text" name="nama_lembaga" value="{{ old('nama_lembaga') }}">
+                                <label for="nama_lembaga" id="label_nama_lembaga" class="form-label">Nama Lembaga <span class="text-danger">*</span></label>
+                                <input type="text" id="nama_lembaga" name="nama_lembaga" class="form-control" value="{{ old('nama_lembaga') }}"
+                                placeholder="Masukan Nama Lembaga Anda">
+                                <div class="error-message" id="error-nama-lembaga"></div>
                             </div>
+                            
                             <div class="form-group">
                                 <div class="mb-3">
-                                    <label for="akta_notaris" class="form-label fw-semibold">Upload Akta Notaris <span class="text-danger">*</span></label>
+                                    <label for="akta_notaris" id="label_akta_notaris" class="form-label fw-semibold">Upload Akta Notaris <span class="text-danger">*</span></label>
 
                                     <div class="input-group">
                                         <input type="file" class="form-control" id="akta_notaris" name="akta_notaris" accept=".pdf,.jpg,.jpeg,.png">
@@ -128,18 +134,20 @@
                                         <p id="akta_filename" class="mt-2 text-muted small"></p>
                                     </div>
                                 </div>
-
+                                <div class="error-message" id="error-akta-notaris"></div>
                             </div>
                         </div>
 
                         <div id="kelompok_fields" style="display:none">
                             <div class="form-group">
-                                <label>Nama Kelompok <span class="text-danger">*</span></label>
-                                <input type="text" name="nama_kelompok" value="{{ old('nama_kelompok') }}">
+                                <label for="nama_kelompok" id="label_nama_kelompok" class="form-label">Nama Kelompok <span class="text-danger">*</span></label>
+                                <input type="text" id="nama_kelompok" name="nama_kelompok" class="form-control" value="{{ old('nama_kelompok') }}"
+                                placeholder="Masukan Nama Kelompok Anda">
+                                <div class="error-message" id="error-nama-kelompok"></div>
                             </div>
                             <div class="form-group">
                                <div class="mb-3">
-                                    <label for="surat_kuasa" class="form-label fw-semibold">Upload Surat Kuasa <span class="text-danger">*</span></label>
+                                    <label for="surat_kuasa" id="label_surat_kuasa" class="form-label fw-semibold">Upload Surat Kuasa <span class="text-danger">*</span></label>
 
                                     <div class="input-group">
                                         <input type="file" class="form-control" id="surat_kuasa" name="surat_kuasa" accept=".pdf,.jpg,.jpeg,.png">
@@ -155,45 +163,50 @@
                                         <p id="kuasa_filename" class="mt-2 text-muted small"></p>
                                     </div>
                                 </div>
+                                <div class="error-message" id="error-surat-kuasa"></div>
                             </div>
                         </div>
 
                        <div id="perorangan_fields">
                             <div class="form-group">
-                                <label>Nama Lengkap <span class="text-danger">*</span></label>
-                                <input type="text" name="nama_lengkap" value="{{ old('nama_lengkap') }}">
+                                <label  for="nama_lengkap" id="label_nama_lengkap" class="form-label">Nama Lengkap <span class="text-danger">*</span></label>
+                                <input type="text" id="nama_lengkap" name="nama_lengkap" value="{{ old('nama_lengkap') }}"
+                                placeholder="Masukan Nama Lengkap Anda">
+                                <div class="error-message" id="error-nama-lengkap"></div>
                             </div>
-
                             <div class="form-group">
-                                <label>Jenis Kelamin <span class="text-danger">*</span></label>
+                                <label for="jenis_kelamin" id="label_jenis_kelamin" class="form-label">Jenis Kelamin <span class="text-danger">*</span></label>
                                 <select name="jenis_kelamin">
+                                    <option value="">Pilih</option>
                                     <option value="Laki-laki" {{ old('jenis_kelamin') == 'Laki-laki' ? 'selected' : '' }}>Laki-laki</option>
                                     <option value="Perempuan" {{ old('jenis_kelamin') == 'Perempuan' ? 'selected' : '' }}>Perempuan</option>
                                 </select>
+                            <div class="error-message" id="error-jenis-kelamin"></div>      
                             </div>
                         </div>
-
                         <div class="form-group">
-                            <label>Alamat <span class="text-danger">*</span></label>
-                            <textarea name="alamat" required>{{ old('alamat') }}</textarea>
+                            <label for="alamat" id="label_alamat" class="form-label" >Alamat <span class="text-danger">*</span></label>
+                            <textarea name="alamat" id="alamat" class="form-control" required>{{ old('alamat') }}</textarea>
+                            <div class="error-message" id="error-alamat"></div>
                         </div>
 
                         <div class="form-group">
-                            <label>Email <span class="text-danger">*</span></label>
-                            <input type="email" name="email" required value="{{ old('email') }}">
+                            <label for="email" id="label_email" class="form-label">Email <span class="text-danger">*</span></label>
+                            <input type="email" id="email" name="email" required value="{{ old('email') }}">
+                            <div class="error-message" id="error-email"></div>
                         </div>
 
                         <div class="form-group">
-                            <label>No Whatsapp <span class="text-danger">*</span></label>
-                            <input type="text" name="telepon" required value="{{ old('telepon') }}">
+                            <label for="telepon" id="label_telepon" class="form-label">No Whatsapp <span class="text-danger">*</span></label>
+                            <input type="text" id="telepon" name="telepon" required maxlength="13" value="{{ old('telepon') }}"
+                                oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                            <div class="error-message" id="error-telepon"></div>
                         </div>
-
                         <div class="form-group">
-                            <label>Pekerjaan <span class="text-danger">*</span></label>
-                            <input type="text" name="pekerjaan" required value="{{ old('pekerjaan') }}">
+                            <label for="pekerjaan" id="label_pekerjaan" class="form-label">Pekerjaan <span class="text-danger">*</span></label>
+                            <input type="text" id="pekerjaan" name="pekerjaan" required value="{{ old('pekerjaan') }}">
+                            <div class="error-message" id="error-pekerjaan"></div>
                         </div>
-
-
                     </div>
 
                     <!-- Kolom Kanan: Informasi yang Diminta -->
@@ -201,38 +214,42 @@
                         <h3>Informasi yang Diminta</h3>
 
                         <div class="form-group">
-                            <label>Rincian Informasi <span class="text-danger">*</span></label>
-                            <textarea name="rincian_informasi" required>{{ old('rincian_informasi') }}</textarea>
+                            <label for="rincian_informasi" id="label_rincian_informasi" class="form-label">Rincian Informasi <span class="text-danger">*</span></label>
+                            <textarea id= "rincian_informasi" name="rincian_informasi" required>{{ old('rincian_informasi') }}</textarea>
+                            <div class="error-message" id="error-rincian-informasi"></div>
                         </div>
 
                         <div class="form-group">
-                            <label>Tujuan Penggunaan Informasi <span class="text-danger">*</span></label>
-                            <textarea name="tujuan_penggunaan" required>{{ old('tujuan_penggunaan') }}</textarea>
+                            <label for="tujuan_penggunaan" id="label_tujuan_penggunaan" class="form-label">Tujuan Penggunaan Informasi <span class="text-danger">*</span></label>
+                            <textarea id="tujuan_penggunaan" name="tujuan_penggunaan" required>{{ old('tujuan_penggunaan') }}</textarea>
+                            <div class="error-message" id="error-tujuan-penggunaan"></div>
                         </div>
 
                         <!-- Cara Memperoleh Informasi -->
                         <div class="form-group">
-                            <label><strong>Cara Memperoleh Informasi <span class="text-danger">*</span></strong></label>
+                            <label for="cara_memperoleh" id="label_cara_memperoleh" class="form-label"><strong>Cara Memperoleh Informasi <span class="text-danger">*</span></strong></label>
                             <div style="display: flex; flex-direction: column;">
                                 <label><input type="radio" name="cara_memperoleh" value="Melihat" {{ old('cara_memperoleh') == 'Melihat' ? 'checked' : '' }} required> Melihat</label>
                                 <label><input type="radio" name="cara_memperoleh" value="Membaca" {{ old('cara_memperoleh') == 'Membaca' ? 'checked' : '' }}> Membaca</label>
                                 <label><input type="radio" name="cara_memperoleh" value="Mendengarkan" {{ old('cara_memperoleh') == 'Mendengarkan' ? 'checked' : '' }}> Mendengarkan</label>
                                 <label><input type="radio" name="cara_memperoleh" value="Mencatat" {{ old('cara_memperoleh') == 'Mencatat' ? 'checked' : '' }}> Mencatat</label>
+                            <div class="error-message" id="error-cara-memperoleh"></div>
                             </div>
                         </div>
 
                         <!-- Salinan Informasi -->
                         <div class="form-group">
-                            <label><strong>Salinan Informasi <span class="text-danger">*</span></strong></label>
+                            <label for="salinan_informasi" id="label_salinan_informasi" class="form-label"><strong>Salinan Informasi <span class="text-danger">*</span></strong></label>
                             <div style="display: flex; flex-direction: column;">
                                 <label><input type="radio" name="salinan_informasi" value="Softcopy" {{ old('salinan_informasi') == 'Softcopy' ? 'checked' : '' }} required> Softcopy</label>
                                 <label><input type="radio" name="salinan_informasi" value="Hardcopy" {{ old('salinan_informasi') == 'Hardcopy' ? 'checked' : '' }}> Hardcopy</label>
                             </div>
+                            <div class="error-message" id="error-salinan-informasi"></div>
                         </div>
 
                         <!-- Cara Mendapatkan Salinan -->
                         <div class="form-group">
-                            <label><strong>Cara Mendapatkan Salinan <span class="text-danger">*</span></strong></label>
+                            <label for="cara_mendapatkan" id="label_cara_mendapatkan" class="form-label"><strong>Cara Mendapatkan Salinan <span class="text-danger">*</span></strong></label>
                             <div style="display: flex; flex-direction: column;">
                                 <label><input type="radio" name="cara_mendapatkan" value="Mengambil Langsung" {{ old('cara_mendapatkan') == 'Mengambil Langsung' ? 'checked' : '' }} required> Mengambil Langsung</label>
                                 <label><input type="radio" name="cara_mendapatkan" value="Kurir" {{ old('cara_mendapatkan') == 'Kurir' ? 'checked' : '' }}> Kurir</label>
@@ -240,15 +257,13 @@
                                 <label><input type="radio" name="cara_mendapatkan" value="Faksimili" {{ old('cara_mendapatkan') == 'Faksimili' ? 'checked' : '' }}> Faksimili</label>
                                 <label><input type="radio" name="cara_mendapatkan" value="Email" {{ old('cara_mendapatkan') == 'Email' ? 'checked' : '' }}> Email</label>
                             </div>
+                            <div class="error-message" id="error-cara-mendapatkan"></div>
                         </div>
-
-
-
                     </div>
                 </div>
 
                 <div style="margin-top: 1.5rem;">
-                    <button type="submit" class="btn-ajukan">
+                    <button type="submit" class="btn-ajukan" id="btn-ajukan">
                         <span>Ajukan Permohonan</span>
                     </button>
                 </div>
@@ -269,68 +284,57 @@
 @section('scripts')
 
 <script>
-function handlePreview(inputId, containerId, imgId, pdfId, filenameId) {
-    const input = document.getElementById(inputId);
-    const previewContainer = document.getElementById(containerId);
-    const img = document.getElementById(imgId);
-    const pdf = document.getElementById(pdfId);
-    const filenameText = document.getElementById(filenameId);
+    
+    
+    function handlePreview(inputId, containerId, imgId, pdfId, filenameId) {
+        const input = document.getElementById(inputId);
+        const previewContainer = document.getElementById(containerId);
+        const img = document.getElementById(imgId);
+        const pdf = document.getElementById(pdfId);
+        const filenameText = document.getElementById(filenameId);
 
-    if (!input || !previewContainer || !img || !pdf || !filenameText) {
-        console.error("Element preview tidak ditemukan. Periksa ID-nya.");
-        return;
-    }
-
-    input.addEventListener('change', function (e) {
-        const file = e.target.files[0];
-
-        if (!file) {
-            previewContainer.classList.add('d-none');
-            img.classList.add('d-none');
-            pdf.classList.add('d-none');
+        if (!input || !previewContainer || !img || !pdf || !filenameText) {
+            console.error("Element preview tidak ditemukan. Periksa ID-nya.");
             return;
         }
 
-        // Validasi ukuran maksimal 2 MB
-        const maxSize = 2 * 1024 * 1024; // 2 MB dalam byte
-        if (file.size > maxSize) {
-            alert('Ukuran file tidak boleh lebih dari 2 MB.');
-            e.target.value = ''; // Reset input file
-            previewContainer.classList.add('d-none');
-            img.classList.add('d-none');
-            pdf.classList.add('d-none');
-            filenameText.textContent = '';
-            return;
-        }
+        input.addEventListener('change', function (e) {
+            const file = e.target.files[0];
 
-        const fileType = file.type;
-        filenameText.textContent = "Nama file: " + file.name;
-        previewContainer.classList.remove('d-none');
-
-        if (fileType.startsWith('image/')) {
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                img.src = e.target.result;
-                img.classList.remove('d-none');
-                pdf.classList.add('d-none');
-            };
-            reader.readAsDataURL(file);
-        } else if (fileType === 'application/pdf') {
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                pdf.src = e.target.result;
-                pdf.classList.remove('d-none');
+            if (!file) {
+                previewContainer.classList.add('d-none');
                 img.classList.add('d-none');
-            };
-            reader.readAsDataURL(file);
-        } else {
-            img.classList.add('d-none');
-            pdf.classList.add('d-none');
-            filenameText.textContent = "File tidak didukung untuk preview.";
-        }
-    });
-    }
+                pdf.classList.add('d-none');
+                return;
+            }
 
+            const fileType = file.type;
+            filenameText.textContent = "Nama file: " + file.name;
+            previewContainer.classList.remove('d-none');
+
+            if (fileType.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    img.src = e.target.result;
+                    img.classList.remove('d-none');
+                    pdf.classList.add('d-none');
+                };
+                reader.readAsDataURL(file);
+            } else if (fileType === 'application/pdf') {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    pdf.src = e.target.result;
+                    pdf.classList.remove('d-none');
+                    img.classList.add('d-none');
+                };
+                reader.readAsDataURL(file);
+            } else {
+                img.classList.add('d-none');
+                pdf.classList.add('d-none');
+                filenameText.textContent = "File tidak didukung untuk preview.";
+            }
+        });
+    }
 
     function toggleKategoriFields(kategori) {
         const lembagaFields = document.getElementById('lembaga_fields');
@@ -374,51 +378,274 @@ function handlePreview(inputId, containerId, imgId, pdfId, filenameId) {
         handlePreview('akta_notaris', 'preview_akta', 'akta_preview_img', 'akta_preview_pdf', 'akta_filename');
         handlePreview('surat_kuasa', 'preview_kuasa', 'kuasa_preview_img', 'kuasa_preview_pdf', 'kuasa_filename');
     });
-        // Validasi NIK
-    const nikInput = document.querySelector('input[name="nik"]');
-    nikInput.addEventListener('input', function () {
-        // Hapus karakter non-angka
-        this.value = this.value.replace(/\D/g, '');
-        // Batasi maksimal 16 karakter
-        if (this.value.length > 16) {
-            this.value = this.value.slice(0, 16);
-        }
-    });
 
-    // Validasi No Whatsapp
-    const waInput = document.querySelector('input[name="telepon"]');
-    waInput.addEventListener('input', function () {
-        // Hapus karakter non-angka
-        this.value = this.value.replace(/\D/g, '');
-        // Batasi maksimal 15 karakter
-        if (this.value.length > 15) {
-            this.value = this.value.slice(0, 15);
-        }
-    });
+document.getElementById('btn-ajukan').addEventListener('click', function (e) {
+    const form = document.getElementById('form-permohonan');
+    const kategori = document.getElementById('kategori_permintaan').value;
 
-    // Validasi saat submit
-    const form = document.querySelector('form');
-    form.addEventListener('submit', function (e) {
-        let valid = true;
-        const nikVal = nikInput.value.trim();
-        const waVal = waInput.value.trim();
+    let isValid = true;
 
-        // Cek panjang NIK dan hanya angka
-        if (!/^\d{16}$/.test(nikVal)) {
-            valid = false;
-            alert('NIK harus 16 digit angka.');
-        }
+    // --- Validasi Kategori Permintaan ---
+    const errorKategori = document.getElementById('error-kategori-permintaan');
+    errorKategori.textContent = '';
+    if (!kategori) {
+        errorKategori.textContent = 'Kategori permintaan wajib dipilih.';
+        isValid = false;
+    }
 
-        // Cek WhatsApp: mulai dengan 08 dan hanya angka
-        if (!/^08\d{7,13}$/.test(waVal)) {
-            valid = false;
-            alert('Nomor WhatsApp harus dimulai dengan 08 dan maksimal 15 digit angka.');
-        }
+    // --- Validasi NIK (hanya jika kategori dipilih) ---
+    const nik = document.getElementById('nik');
+    const errorNik = document.getElementById('error-nik');
+    errorNik.textContent = '';
+    const nikValue = nik.value.trim();
 
-        if (!valid) {
-            e.preventDefault(); // Batalkan submit
+    if (kategori) {
+        if (!nikValue) {
+            errorNik.textContent = 'NIK wajib diisi.';
+            isValid = false;
+        } else if (!/^\d{16}$/.test(nikValue)) {
+            errorNik.textContent = 'NIK harus 16 digit angka.';
+            isValid = false;
         }
-    });
+    }
+
+    // --- Validasi Nama Lembaga ---
+    const namaLembaga = document.getElementById('nama_lembaga');
+    const errorNamaLembaga = document.getElementById('error-nama-lembaga');
+    if (kategori === 'lembaga' && namaLembaga && errorNamaLembaga) {
+        errorNamaLembaga.textContent = '';
+        if (namaLembaga.value.trim() === '') {
+            errorNamaLembaga.textContent = 'Nama Lembaga wajib diisi.';
+            isValid = false;
+        }
+    }
+
+    // --- Validasi Nama Kelompok ---
+    const namaKelompok = document.getElementById('nama_kelompok');
+    const errorNamaKelompok = document.getElementById('error-nama-kelompok');
+    if (kategori === 'kelompok' && namaKelompok && errorNamaKelompok) {
+        errorNamaKelompok.textContent = '';
+        if (namaKelompok.value.trim() === '') {
+            errorNamaKelompok.textContent = 'Nama Kelompok wajib diisi.';
+            isValid = false;
+        }
+    }
+
+    // --- Validasi Nama Lengkap ---
+    const namaLengkap = document.getElementById('nama_lengkap');
+    const errorNamaLengkap = document.getElementById('error-nama-lengkap');
+    if (kategori === 'perorangan' && namaLengkap && errorNamaLengkap) {
+        errorNamaLengkap.textContent = '';
+        if (namaLengkap.value.trim() === '') {
+            errorNamaLengkap.textContent = 'Nama Lengkap wajib diisi.';
+            isValid = false;
+        }
+    }
+
+    // --- Validasi Upload KTP (hanya jika kategori dipilih) ---
+    const ktp = document.getElementById('ktp_pribadi');
+    const errorKtp = document.getElementById('error-ktp-pribadi');
+    errorKtp.textContent = '';
+
+    if (kategori && ktp && errorKtp) {
+        if (!ktp.files || ktp.files.length === 0) {
+            errorKtp.textContent = 'File KTP wajib diunggah.';
+            isValid = false;
+        } else {
+            const file = ktp.files[0];
+            const allowedTypes = ['application/pdf', 'image/jpeg', 'image/png'];
+            const maxSize = 2 * 1024 * 1024;
+
+            if (!allowedTypes.includes(file.type)) {
+                errorKtp.textContent = 'Format file tidak valid. Hanya PDF, JPG, dan PNG yang diperbolehkan.';
+                isValid = false;
+            } else if (file.size > maxSize) {
+                errorKtp.textContent = 'Ukuran file melebihi 2 MB.';
+                isValid = false;
+            }
+        }
+    }
+
+    // --- Validasi Upload Akta Notaris (wajib jika kategori == 'lembaga') ---
+    const akta = document.getElementById('akta_notaris');
+    const errorAkta = document.getElementById('error-akta-notaris');
+    errorAkta.textContent = '';
+
+    if (kategori === 'lembaga' && akta && errorAkta) {
+        if (!akta.files || akta.files.length === 0) {
+            errorAkta.textContent = 'File Akta Notaris wajib diunggah.';
+            isValid = false;
+        } else {
+            const file = akta.files[0];
+            const allowedTypes = ['application/pdf', 'image/jpeg', 'image/png'];
+            const maxSize = 2 * 1024 * 1024; // 2 MB
+
+            if (!allowedTypes.includes(file.type)) {
+                errorAkta.textContent = 'Format file tidak valid. Hanya PDF, JPG, dan PNG yang diperbolehkan.';
+                isValid = false;
+            } else if (file.size > maxSize) {
+                errorAkta.textContent = 'Ukuran file melebihi 2 MB.';
+                isValid = false;
+            }
+        }
+    }
+
+if (kategori) {
+    // --- Validasi Alamat ---
+    const alamat = document.getElementById('alamat');
+    const errorAlamat = document.getElementById('error-alamat');
+    errorAlamat.textContent = '';
+    if (alamat && alamat.value.trim() === '') {
+        errorAlamat.textContent = 'Alamat wajib diisi.';
+        isValid = false;
+    }
+
+    // --- Validasi Email ---
+    const email = document.getElementById('email');
+    const errorEmail = document.getElementById('error-email');
+    errorEmail.textContent = '';
+    if (email && email.value.trim() === '') {
+        errorEmail.textContent = 'Email wajib diisi.';
+        isValid = false;
+    } else if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+        errorEmail.textContent = 'Format email tidak valid.';
+        isValid = false;
+    }
+
+
+
+    // --- Validasi Pekerjaan ---
+    const pekerjaan = document.querySelector('input[name="pekerjaan"]');
+    const errorPekerjaan = document.getElementById('error-pekerjaan');
+    errorPekerjaan.textContent = '';
+    if (pekerjaan && pekerjaan.value.trim() === '') {
+        errorPekerjaan.textContent = 'Pekerjaan wajib diisi.';
+        isValid = false;
+    }
+    }
+    if (kategori) {
+    // --- Validasi Rincian Informasi ---
+    const rincianInformasi = document.getElementById('rincian_informasi');
+    const errorRincianInformasi = document.getElementById('error-rincian-informasi');
+    errorRincianInformasi.textContent = '';
+    if (rincianInformasi && rincianInformasi.value.trim() === '') {
+        errorRincianInformasi.textContent = 'Rincian informasi wajib diisi.';
+        isValid = false;
+    }
+
+    // --- Validasi Tujuan Penggunaan Informasi ---
+    const tujuanPenggunaan = document.getElementById('tujuan_penggunaan');
+    const errorTujuanPenggunaan = document.getElementById('error-tujuan-penggunaan');
+    errorTujuanPenggunaan.textContent = '';
+    if (tujuanPenggunaan && tujuanPenggunaan.value.trim() === '') {
+        errorTujuanPenggunaan.textContent = 'Tujuan penggunaan informasi wajib diisi.';
+        isValid = false;
+    }
+}
+
+if (kategori) {
+    // --- Validasi Cara Memperoleh Informasi ---
+    const caraMemperoleh = document.querySelector('input[name="cara_memperoleh"]:checked');
+    const errorCaraMemperoleh = document.getElementById('error-cara-memperoleh');
+    errorCaraMemperoleh.textContent = '';
+    if (!caraMemperoleh) {
+        errorCaraMemperoleh.textContent = 'Silakan pilih salah satu cara memperoleh informasi.';
+        isValid = false;
+    }
+}
+
+if (kategori) {
+    // --- Validasi Salinan Informasi ---
+    const salinanInformasi = document.querySelector('input[name="salinan_informasi"]:checked');
+    const errorSalinanInformasi = document.getElementById('error-salinan-informasi');
+    errorSalinanInformasi.textContent = '';
+    if (!salinanInformasi) {
+        errorSalinanInformasi.textContent = 'Silakan pilih salah satu jenis salinan informasi.';
+        isValid = false;
+    }
+
+    // --- Validasi Cara Mendapatkan Salinan ---
+    const caraMendapatkan = document.querySelector('input[name="cara_mendapatkan"]:checked');
+    const errorCaraMendapatkan = document.getElementById('error-cara-mendapatkan');
+    errorCaraMendapatkan.textContent = '';
+    if (!caraMendapatkan) {
+        errorCaraMendapatkan.textContent = 'Silakan pilih salah satu cara mendapatkan salinan.';
+        isValid = false;
+    }
+}
+
+
+    // --- Validasi Nomor WhatsApp ---
+    const telepon = document.getElementById('telepon');
+    const errorTelepon = document.getElementById('error-telepon');
+    errorTelepon.textContent = '';
+
+    if (kategori && telepon) {
+        const telVal = telepon.value.trim();
+
+        if (telVal === '') {
+            errorTelepon.textContent = 'Nomor WhatsApp wajib diisi.';
+            isValid = false;
+        } else if (!/^08[0-9]{8,11}$/.test(telVal)) {
+            errorTelepon.textContent = 'Nomor WhatsApp harus diawali 08 dan 10–13 digit angka.';
+            isValid = false;
+        }
+    }
+
+    const kuasa = document.getElementById('surat_kuasa');
+const errorKuasa = document.getElementById('error-surat-kuasa');
+errorKuasa.textContent = '';
+
+if (kategori === 'kelompok' && kuasa) {
+    if (!kuasa.files || kuasa.files.length === 0) {
+        errorKuasa.textContent = 'File Surat Kuasa wajib diunggah.';
+        isValid = false;
+    } else {
+        const file = kuasa.files[0];
+        const allowedTypes = ['application/pdf', 'image/jpeg', 'image/png'];
+        const maxSize = 2 * 1024 * 1024; // 2 MB
+
+        if (!allowedTypes.includes(file.type)) {
+            errorKuasa.textContent = 'Format file tidak valid. Hanya PDF, JPG, dan PNG yang diperbolehkan.';
+            isValid = false;
+        } else if (file.size > maxSize) {
+            errorKuasa.textContent = 'Ukuran file melebihi 2 MB.';
+            isValid = false;
+        }
+    }
+}
+
+// --- Validasi Jenis Kelamin ---
+const jenisKelamin = document.querySelector('select[name="jenis_kelamin"]');
+const errorJenisKelamin = document.getElementById('error-jenis-kelamin');
+errorJenisKelamin.textContent = '';
+if (kategori && jenisKelamin && jenisKelamin.value === '') {
+    errorJenisKelamin.textContent = 'Jenis kelamin wajib dipilih.';
+    isValid = false;
+}
+
+
+    // --- Validasi HTML bawaan ---
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        e.preventDefault();
+        return;
+    }
+
+    // --- Cegah submit jika error dari JavaScript ---
+    if (!isValid) {
+        e.preventDefault();
+    }
+});
+
+
+
 </script>
-
+<style>
+    .error-message {
+        color: red;
+        font-size: 14px;
+        margin-top: 4px;
+    }
+</style>
 @endsection
