@@ -5,7 +5,8 @@
     <div class="judul">
         <h1>Form Pengajuan Keberatan</h1>
     </div>
-
+    <div class="container-section">
+        <section class="isi-section">
     <div class="form-layout">
         <div class="form-keberatan">
             <form id="form-keberatan" method="POST" action="{{ route('keberatan.submit') }}" enctype="multipart/form-data">
@@ -132,12 +133,14 @@
                     <button type="submit" id="btn-submit" class="btn-ajukan">Ajukan Keberatan</button>
                 </div>
             </form>
+         
         </div>
-
+        </section>
         <aside class="sidebar-kanan">
             <h2>Berita</h2>
             @include('components.berita-slider-ppid', ['beritaPPID' => $beritaPPID])
         </aside>
+    </div>
     </div>
 </main>
 
@@ -374,8 +377,6 @@ handlePreview('surat_kuasa', 'preview_surat_kuasa', 'surat_kuasa_preview_img', '
 
 <style>
     .container-ppid { padding: 40px; font-family: 'Segoe UI', sans-serif; }
-    .judul h1 { font-size: 28px; margin-bottom: 20px; color: #800000; }
-    .form-layout { display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; }
     .form-keberatan { flex: 2; background-color: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
     .form-group { margin-bottom: 20px; }
     label { display: block; font-weight: 600; margin-bottom: 8px; }
@@ -388,6 +389,10 @@ handlePreview('surat_kuasa', 'preview_surat_kuasa', 'surat_kuasa_preview_img', '
     .file-upload-box input[type="file"] { opacity: 0; position: absolute; top: 0; left: 0; width: 100%; height: 100%; cursor: pointer; }
     .upload-text { font-size: 14px; pointer-events: none; }
     .error-message { color: red; font-size: 14px; margin-top: 5px; }
+    .container-section {
+    display: flex;
+    gap: 40px;
+}
     @media screen and (max-width: 992px) {
         .form-layout { flex-direction: column; }
     }
