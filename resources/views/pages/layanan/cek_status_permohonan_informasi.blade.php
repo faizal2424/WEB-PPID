@@ -107,45 +107,56 @@
 <script>
 const messages = @json(__('cek_status_permohonan_informasi.validation'));
 
-document.getElementById('btn-submit').addEventListener('click', function (e) {
-    let isValid = true;
+const nik = document.getElementById('nik');
+const kode = document.getElementById('kode_permohonan');
+const errorNik = document.getElementById('error-nik');
+const errorKode = document.getElementById('error-kode_permohonan');
 
-    const nik = document.getElementById('nik');
-    const kode = document.getElementById('kode_permohonan');
-    const errorNik = document.getElementById('error-nik');
-    const errorKode = document.getElementById('error-kode_permohonan');
-
-    // Reset error
-    errorNik.textContent = '';
-    errorKode.textContent = '';
-
+function validateNik() {
     const nikValue = nik.value.trim();
-    const kodeValue = kode.value.trim();
-
-    // Validasi NIK
+    errorNik.textContent = '';
     if (!nikValue) {
         errorNik.textContent = messages.nik_required;
-        isValid = false;
+        return false;
     } else if (!/^\d{16}$/.test(nikValue)) {
         errorNik.textContent = messages.nik_invalid;
-        isValid = false;
+        return false;
     }
+    return true;
+}
 
-    // Validasi Kode Permohonan
+function validateKode() {
+    const kodeValue = kode.value.trim();
+    errorKode.textContent = '';
     if (!kodeValue) {
         errorKode.textContent = messages.kode_required;
-        isValid = false;
+        return false;
     } else if (kodeValue.length > 8) {
         errorKode.textContent = messages.kode_max;
-        isValid = false;
+        return false;
     }
+    return true;
+}
 
-    if (!isValid) {
+// Live validation saat mengetik atau kehilangan fokus
+nik.addEventListener('input', validateNik);
+nik.addEventListener('blur', validateNik);
+
+kode.addEventListener('input', validateKode);
+kode.addEventListener('blur', validateKode);
+
+// Validasi saat submit
+document.getElementById('btn-submit').addEventListener('click', function (e) {
+    const isNikValid = validateNik();
+    const isKodeValid = validateKode();
+
+    if (!isNikValid || !isKodeValid) {
         e.preventDefault();
     }
 });
 </script>
 @endpush
+
 
 
 <style>
