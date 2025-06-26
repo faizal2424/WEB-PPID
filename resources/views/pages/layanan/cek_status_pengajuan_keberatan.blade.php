@@ -8,7 +8,7 @@
 
     <div class="container-section">
         <section class="isi-section">
-            <div class="card shadow-sm border-0" style="max-width: 100%; margin: auto;">
+            <div class="card shadow-sm border-1" style="max-width: 100%; margin: auto;">
                 <div class="card-body">
                     <h5 class="card-title mb-4">{{ __('cek_status_pengajuan_keberatan.form_title') }}</h5>
                     <form id="form-cek-keberatan" method="POST" action="{{ route('cek-keberatan.submit') }}">
@@ -98,10 +98,12 @@
         </aside>
     </div>
 </main>
-@endsection
+
 
 @push('scripts')
 <script>
+const messages = @json(__('cek_status_pengajuan_keberatan.validation'));
+
 document.getElementById('btn-submit').addEventListener('click', function (e) {
     let isValid = true;
 
@@ -118,19 +120,19 @@ document.getElementById('btn-submit').addEventListener('click', function (e) {
 
     // Validasi NIK
     if (!nikValue) {
-        errorNik.textContent = 'NIK wajib diisi.';
+        errorNik.textContent = messages.nik_required;
         isValid = false;
     } else if (!/^\d{16}$/.test(nikValue)) {
-        errorNik.textContent = 'NIK harus 16 digit angka.';
+        errorNik.textContent = messages.nik_invalid;
         isValid = false;
     }
 
     // Validasi Kode Keberatan
     if (!kodeValue) {
-        errorKode.textContent = 'Kode keberatan wajib diisi.';
+        errorKode.textContent = messages.kode_required;
         isValid = false;
     } else if (kodeValue.length > 8) {
-        errorKode.textContent = 'Kode keberatan maksimal 8 karakter.';
+        errorKode.textContent = messages.kode_max;
         isValid = false;
     }
 
@@ -141,6 +143,7 @@ document.getElementById('btn-submit').addEventListener('click', function (e) {
 </script>
 @endpush
 
+
 <style>
     .error-message {
         color: red;
@@ -148,3 +151,4 @@ document.getElementById('btn-submit').addEventListener('click', function (e) {
         margin-top: 4px;
     }
 </style>
+@endsection

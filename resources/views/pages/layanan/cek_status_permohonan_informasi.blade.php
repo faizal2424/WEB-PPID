@@ -105,6 +105,8 @@
 
 @push('scripts')
 <script>
+const messages = @json(__('cek_status_permohonan_informasi.validation'));
+
 document.getElementById('btn-submit').addEventListener('click', function (e) {
     let isValid = true;
 
@@ -122,19 +124,19 @@ document.getElementById('btn-submit').addEventListener('click', function (e) {
 
     // Validasi NIK
     if (!nikValue) {
-        errorNik.textContent = 'NIK wajib diisi.';
+        errorNik.textContent = messages.nik_required;
         isValid = false;
     } else if (!/^\d{16}$/.test(nikValue)) {
-        errorNik.textContent = 'NIK harus 16 digit angka.';
+        errorNik.textContent = messages.nik_invalid;
         isValid = false;
     }
 
     // Validasi Kode Permohonan
     if (!kodeValue) {
-        errorKode.textContent = 'Kode permohonan wajib diisi.';
+        errorKode.textContent = messages.kode_required;
         isValid = false;
     } else if (kodeValue.length > 8) {
-        errorKode.textContent = 'Kode permohonan maksimal 8 karakter.';
+        errorKode.textContent = messages.kode_max;
         isValid = false;
     }
 
@@ -144,6 +146,7 @@ document.getElementById('btn-submit').addEventListener('click', function (e) {
 });
 </script>
 @endpush
+
 
 <style>
     .error-message {
