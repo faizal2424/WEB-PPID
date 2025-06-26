@@ -46,6 +46,8 @@
             $('#dokument-informasi-publik-table').DataTable({
                 processing: true,
                 serverSide: true,
+                responsive: true,
+                autoWidth: false,
                 ajax: {
                     url: '{{ route('docip.data') }}',
                     type: 'GET',
