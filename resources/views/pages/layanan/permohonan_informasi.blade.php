@@ -758,5 +758,14 @@ if (jenisKelaminSelect && errorJenisKelamin) {
         font-size: 14px;
         margin-top: 4px;
     }
+    @media (max-width: 768px) {
+    .form-container {
+        flex-direction: column;
+    }
+
+    .form-column {
+        width: 100%;
+    }
+}
 </style>
 @endsection
