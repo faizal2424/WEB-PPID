@@ -372,6 +372,201 @@ handlePreview('surat_keberatan', 'preview_surat', 'surat_preview_img', 'surat_pr
 handlePreview('identitas_kuasa', 'preview_identitas_kuasa', 'identitas_kuasa_preview_img', 'identitas_kuasa_preview_pdf', 'identitas_kuasa_filename');
 handlePreview('surat_kuasa', 'preview_surat_kuasa', 'surat_kuasa_preview_img', 'surat_kuasa_preview_pdf', 'surat_kuasa_filename');
 
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('form-keberatan');
+
+    const fields = {
+        kode_permohonan: {
+            element: document.getElementById('kode_permohonan'),
+            errorElement: document.getElementById('error-kode_permohonan'),
+            validate: function () {
+                const val = this.element.value.trim();
+                if (!val) {
+                    this.errorElement.textContent = 'Kode Permohonan wajib diisi.';
+                    return false;
+                } else if (val.length > 8) {
+                    this.errorElement.textContent = 'Kode Permohonan maksimal 8 karakter.';
+                    return false;
+                }
+                this.errorElement.textContent = '';
+                return true;
+            }
+        },
+        nik: {
+            element: document.getElementById('nik'),
+            errorElement: document.getElementById('error-nik'),
+            validate: function () {
+                const val = this.element.value.trim();
+                if (!val) {
+                    this.errorElement.textContent = 'NIK wajib diisi.';
+                    return false;
+                } else if (!/^\d{16}$/.test(val)) {
+                    this.errorElement.textContent = 'NIK harus 16 digit angka.';
+                    return false;
+                }
+                this.errorElement.textContent = '';
+                return true;
+            }
+        },
+        surat_keberatan: {
+            element: document.getElementById('surat_keberatan'),
+            errorElement: document.getElementById('error-surat_keberatan'),
+            validate: function () {
+                if (!this.element.files.length) {
+                    this.errorElement.textContent = 'Upload Surat Keberatan wajib.';
+                    return false;
+                }
+                const file = this.element.files[0];
+                if (file.size > 2 * 1024 * 1024) {
+                    this.errorElement.textContent = 'Ukuran Surat Keberatan maksimal 2 MB.';
+                    return false;
+                }
+                this.errorElement.textContent = '';
+                return true;
+            }
+        },
+        kronologi: {
+            element: document.getElementById('kronologi'),
+            errorElement: document.getElementById('error-kronologi'),
+            validate: function () {
+                const val = this.element.value.trim();
+                if (!val) {
+                    this.errorElement.textContent = 'Kronologi wajib diisi.';
+                    return false;
+                }
+                this.errorElement.textContent = '';
+                return true;
+            }
+        }
+    };
+
+    // Fields data kuasa (optional)
+// Fields data kuasa (optional)
+const kuasaFields = [
+    'nama_kuasa',
+    'alamat_kuasa',
+    'telepon_kuasa',
+    'identitas_kuasa',
+    'surat_kuasa'
+];
+
+kuasaFields.forEach(id => {
+    const el = document.getElementById(id);
+    const errorEl = document.getElementById('error-' + id);
+    if (el) {
+        fields[id] = {
+            element: el,
+            errorElement: errorEl,
+            validate: function () {
+                const isKuasa = document.getElementById('dikuasakan').checked;
+
+                if (isKuasa) {
+                    if (id === 'telepon_kuasa') {
+                const val = el.value.trim();
+                if (!val) {
+                    errorEl.textContent = 'Nomor WhatsApp wajib diisi.';
+                    return false;
+                }
+                if (!/^08[0-9]{8,13}$/.test(val)) {
+                    errorEl.textContent = 'Nomor WhatsApp harus diawali 08 dan panjangnya 10–15 digit angka.';
+                    return false;
+                }
+                errorEl.textContent = '';
+                return true;
+            }
+
+
+                    if (el.type === 'file') {
+                        if (!el.files.length) {
+                            errorEl.textContent = `Upload ${el.name.replace('_', ' ')} wajib diisi.`;
+                            return false;
+                        }
+                        if (el.files[0].size > 5 * 1024 * 1024) {
+                            errorEl.textContent = `Ukuran ${el.name.replace('_', ' ')} maksimal 5 MB.`;
+                            return false;
+                        }
+                    } else {
+                        if (!el.value.trim()) {
+                            errorEl.textContent = `${el.name.replace('_', ' ')} wajib diisi.`;
+                            return false;
+                        }
+                    }
+                    errorEl.textContent = '';
+                } else {
+                    errorEl.textContent = '';
+                }
+                return true;
+            }
+        };
+
+        el.addEventListener('input', fields[id].validate.bind(fields[id]));
+        if (el.type === 'file') {
+            el.addEventListener('change', fields[id].validate.bind(fields[id]));
+        }
+    }
+});
+
+
+    // Live validation untuk setiap field
+    Object.keys(fields).forEach(key => {
+        const field = fields[key];
+        if (field.element) {
+            field.element.addEventListener('input', field.validate.bind(field));
+            if (field.element.type === 'file') {
+                field.element.addEventListener('change', field.validate.bind(field));
+            }
+        }
+    });
+    
+    // Submit handler
+    document.getElementById('btn-submit').addEventListener('click', function (e) {
+        let isValid = true;
+        Object.keys(fields).forEach(key => {
+            if (!fields[key].validate()) {
+                isValid = false;
+            }
+        });
+
+        // Khusus alasan keberatan (checkbox group)
+        const alasanGroup = document.querySelectorAll('input[name="alasan_keberatan[]"]:checked');
+        const alasanError = document.getElementById('error-alasan_keberatan');
+        if (alasanGroup.length === 0) {
+            alasanError.textContent = 'Pilih minimal satu alasan keberatan.';
+            isValid = false;
+        } else {
+            alasanError.textContent = '';
+        }
+
+        if (!isValid) {
+            e.preventDefault();
+        }
+    });
+
+    // Toggle data kuasa
+    const dikuasakanCheckbox = document.getElementById('dikuasakan');
+    if (dikuasakanCheckbox) {
+        dikuasakanCheckbox.addEventListener('change', function () {
+            const kuasaContainer = document.getElementById('data-kuasa');
+            if (this.checked) {
+                kuasaContainer.style.display = 'block';
+            } else {
+                kuasaContainer.style.display = 'none';
+
+                // clear error if kuasa unchecked
+                kuasaFields.forEach(id => {
+                    const errorEl = document.getElementById('error-' + id);
+                    if (errorEl) errorEl.textContent = '';
+                });
+            }
+        });
+    }
+});
+
+// --- No. WhatsApp ---
+
+
+
+
 </script>
 @endpush
 
