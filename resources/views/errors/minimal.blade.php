@@ -12,7 +12,7 @@
     <script>
         Swal.fire({
             icon: 'error',
-            title: @json(trim(View::getSections()['title'] ?? 'Error')),
+            title: @json(trim(View::getSections()['code'] ?? 'Error')),
             text: @json(trim(View::getSections()['message'] ?? 'Halaman yang Anda cari tidak ditemukan.')),
             confirmButtonText: 'Kembali',
         }).then(() => {
