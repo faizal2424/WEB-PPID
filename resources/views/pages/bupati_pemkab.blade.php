@@ -96,6 +96,7 @@
                 </div>
             </section>
 
+
             <!-- Sidebar Berita -->
             <aside class="sidebar-kanan">
                 <h2>{{ __('bupati_pemkab.news_title') }}</h2>

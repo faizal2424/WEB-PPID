@@ -196,7 +196,11 @@ class PageController extends Controller
 
         // Cari data sesuai slug
         $agenda = collect($agendaKegiatan)->firstWhere(fn ($item) => Str::slug($item['judul']) === $slug);
-
+        // jika slug tidak dittemukan maka munculkan 404
+         // Jika tidak ditemukan, abort 404
+        if (!$agenda) {
+            abort(404, 'Halaman tidak ditemukan.');
+        }
         // Ambil 4 lainnya selain yang aktif
         $agendaLainnya = collect($agendaKegiatan)
             ->reject(fn ($item) => Str::slug($item['judul']) === $slug)
