@@ -14,7 +14,7 @@
                 <h2>{{ __('visi_misi_ppid.misi_title') }}</h2>
                 <ol>
                     @foreach(__('visi_misi_ppid.misi_list') as $item)
-                        <li>{{ $item }}</li>
+                        <li><p>{{ $item }}</p></li>
                     @endforeach
                 </ol>
             </section>

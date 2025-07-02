@@ -14,8 +14,12 @@
                 @endphp
                 <img src="{{ asset($gambar) }}" alt="{{ __('prosedur_pengajuan_keberatan.alt') }}"
                      width="80%" height="auto" class="img-fluid">
+                 <a href="{{ url('/layanan/pengajuan-keberatan') }}"
+                   style="display: inline-block; margin-top: 20px; padding: 12px 20px; background-color: #800000; color: #fff;
+                          border-radius: 8px; text-decoration: none; font-weight: bold; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+                    {{ __('prosedur_pengajuan_keberatan.ajukan') }}
+                </a>
             </section>
-
             <!-- Sidebar Berita -->
             <aside class="sidebar-kanan">
                 <h2>{{ __('prosedur_pengajuan_keberatan.berita') }}</h2>

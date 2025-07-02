@@ -17,10 +17,11 @@
                             {{ $berita['author'] }}
                         </div>
                         <h4 style="margin-top: 5px; font-size: 16px; font-weight: bold;">
-                            <a href="{{ $berita['link'] }}"
-                                style="color: #003366; font-weight: bold; text-decoration: none !important;">
-                                {{ $berita['title'] }}
-                            </a>
+                        <a href="{{ $berita['link'] }}" target="_blank" rel="noopener noreferrer"
+                            style="color: #003366; font-weight: bold; text-decoration: none !important;">
+                            {{ $berita['title'] }}
+                        </a>
+
                         </h4>
                         <p style="font-size: 14px; color: #444;">
                             {{ Str::limit(strip_tags($berita['excerpt']), 250) }}

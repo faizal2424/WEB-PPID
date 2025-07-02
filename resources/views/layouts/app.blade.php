@@ -153,6 +153,16 @@
     }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const toggleBtn = document.getElementById("menu-toggle");
+        const menu = document.getElementById("main-menu");
+
+        toggleBtn.addEventListener("click", function () {
+            menu.classList.toggle("active");
+        });
+    });
+</script>
  {{-- Pastikan ini ada di bawah --}}
     @yield('scripts')
 </body>
