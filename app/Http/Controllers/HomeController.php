@@ -27,42 +27,78 @@ class HomeController extends Controller
 
     private function fetchToken()
     {
+        try {
         $baseUrl = env('API_BASE_URL');
         return Http::get("{$baseUrl}/api/token")->json()['token'];
+        } catch (\Exception $e) {
+            // Log error untuk debugging
+            return abort(500, 'Gagal mengambil data');
+
+        }
     }
 
     private function fetchBeritaPemkab()
     {
-        return Http::withHeaders([
-            'Authorization' => 'Basic QEFkbWluITAzbmdhcmFuOkBTM200cjRuZ2s0YiE=',
-        ])->withOptions([
-            'verify' => false,
-        ])->get('https://main.semarangkab.go.id/apiserasi/newsposts')->json();
+        try {
+            $response = Http::withHeaders([
+                'Authorization' => 'Basic QEFkbWluITAzbmdhcmFuOkBTM200cjRuZ2s0YiE=',
+            ])->withOptions([
+                'verify' => false,
+            ])->get('https://main.semarangkab.go.id/apiserasi/newsposts');
+
+            return $response->successful() ? $response->json() : [];
+        } catch (\Exception $e) {
+            // Log error untuk debugging
+            return abort(500, 'Gagal mengambil data');
+
+        }
     }
 
     private function fetchBeritaPPID()
     {
-        $token = $this->fetchToken();
-        return Http::withHeaders([
-            'Authorization' => 'Bearer ' . $token,
-        ])->get(env('API_BASE_URL') . '/api/berita/list')->json();
+        try {
+            $token = $this->fetchToken();
+            return Http::withHeaders([
+                'Authorization' => 'Bearer ' . $token,
+            ])->get(env('API_BASE_URL') . '/api/berita/list')->json();
+        }
+        catch (\Exception $e) {
+            // Log error untuk debugging
+            return abort(500, 'Gagal mengambil data');
+
+        }
     }
 
     private function fetchAgenda()
     {
-        $token = $this->fetchToken();
-        return Http::withHeaders([
-            'Authorization' => 'Bearer ' . $token,
-        ])->get(env('API_BASE_URL') . '/api/agenda-kegiatan')->json();
+        try {
+            $token = $this->fetchToken();
+            return Http::withHeaders([
+                'Authorization' => 'Bearer ' . $token,
+            ])->get(env('API_BASE_URL') . '/api/agenda-kegiatan')->json();
+        } catch (\Exception $e) {
+            // Log error untuk debugging
+            return abort(500, 'Gagal mengambil data');
+
+        }
     }
 
     private function fetchSlider()
     {
-        $token = $this->fetchToken();
-        return Http::withHeaders([
-            'Authorization' => 'Bearer ' . $token,
-        ])->get(env('API_BASE_URL') . '/api/slider')->json();
+        try {
+            $token = $this->fetchToken();
+            return Http::withHeaders([
+                'Authorization' => 'Bearer ' . $token,
+            ])->get(env('API_BASE_URL') . '/api/slider')->json();
+        }
+        catch (\Exception $e) {
+            // Log error untuk debugging
+            // logger()->warning('Gagal fetch Slider : ' . $e->getMessage());
+            // return [];
+            return abort(500, 'Gagal mengambil data');
+        }
     }
+
 
 
     protected function logVisitorToApi(Request $request)

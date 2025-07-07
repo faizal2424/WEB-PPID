@@ -544,8 +544,16 @@ class PageController extends Controller
 
     private function fetchToken()
     {
-        $baseUrl = env('API_BASE_URL');
-        return Http::get("{$baseUrl}/api/token")->json()['token'];
+        try {
+            $baseUrl = env('API_BASE_URL');
+            return Http::get("{$baseUrl}/api/token")->json()['token'];
+        } catch (\Exception $e) {
+            // Log error untuk debugging
+            // logger()->warning('Gagal Fecth token / Periksa koneksi Anda : ' . $e->getMessage());
+            // return [];
+            return abort(500, 'Gagal mengambil data');
+
+        }
     }
 
     public function getDataInformasiPublik(Request $request)
