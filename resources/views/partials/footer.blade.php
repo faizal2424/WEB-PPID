@@ -50,23 +50,13 @@
             <select id="speech-voice" onchange="changeVoice()">
                 <option value="">{{ __('messages.select_voice') }}</option>
             </select>
-<<<<<<< HEAD
             <input type="range" id="speech-rate" min="0.5" max="2" step="0.1" value="1" onchange="changeRate()"
                 aria-label="{{ __('messages.voice_speed') }}">
-=======
-            <input type="range" id="speech-rate" min="0.5" max="2" step="0.1" value="1" onchange="changeRate()" aria-label="{{ __('messages.voice_speed') }}">
->>>>>>> ee7e759d8c7631886cb6af2343c499a3831eb828
             <span>{{ __('messages.speed') }}: <span id="rate-value">1</span>x</span>
         </div>
     </div>
 
-<<<<<<< HEAD
     <button id="backToTop" onclick="scrollToTop()" style="
-=======
-    <button id="backToTop"
-        onclick="scrollToTop()"
-        style="
->>>>>>> ee7e759d8c7631886cb6af2343c499a3831eb828
             display: none;
             position: fixed;
             width: 30px;
