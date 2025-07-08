@@ -50,6 +50,7 @@
                     @if (!empty($data['url']))
                         @php
                             $urls = explode(',', $data['url']);
+                            $no = 1;
                         @endphp
                         <ul class="list-unstyled mt-3">
                             @foreach ($urls as $url)
@@ -57,7 +58,8 @@
                                 @if (!empty($url))
                                     <li class="mb-1">
                                         <i class="fas fa-link text-primary me-1"></i>
-                                        <a href="{{ $url }}" target="_blank" rel="noopener">{{ $url }}</a>
+                                        {{-- <a href="{{ $url }}" target="_blank" rel="noopener">{{ $url }}</a> --}}
+                                        <a href="{{ $url }}" target="_blank" rel="noopener">{{ 'Link Terkait ke '.$no++ }}</a>
                                     </li>
                                 @endif
                             @endforeach
