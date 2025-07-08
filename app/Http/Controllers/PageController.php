@@ -7,7 +7,8 @@ use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
-
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection;
 class PageController extends Controller
 {
     public function show($slug = 'home')
@@ -208,13 +209,11 @@ class PageController extends Controller
 
         return view('agenda.detail', compact('agenda', 'agendaLainnya'));
     }
-    public function getBerita()
+    public function getBerita(Request $request)
     {
         $baseUrl = env('API_BASE_URL');
-        // Ambil token tamu (kalau diperlukan untuk otentikasi)
         $token = $this->fetchToken();
 
-        // Ambil berita highlight langsung dari API
         $highlightResponse = Http::withHeaders([
             'Authorization' => 'Bearer ' . $token,
         ])->get("$baseUrl/api/berita");
@@ -223,27 +222,41 @@ class PageController extends Controller
             return view('errors.berita-error');
         }
 
-        $highlight = $highlightResponse->ok() ? $highlightResponse->json()['data'][0] ?? null : null;
+        $highlight = $highlightResponse->json()['data'][0] ?? null;
 
-        // Ambil berita list langsung dari API
+        // Ambil semua berita list
         $beritaListResponse = Http::withHeaders([
             'Authorization' => 'Bearer ' . $token,
         ])->get("$baseUrl/api/berita/list");
 
         $beritaLain = $beritaListResponse->ok() ? $beritaListResponse->json() ?? [] : [];
 
-        // Filter: jangan tampilkan highlight di list berita lain
+        // Hilangkan highlight dari list
         if ($highlight) {
             $beritaLain = collect($beritaLain)->filter(function ($berita) use ($highlight) {
                 return $berita['id'] !== $highlight['id'];
-            })->values(); // reset index
+            })->values();
+        } else {
+            $beritaLain = collect($beritaLain);
         }
 
-        return view('berita.index', compact('highlight', 'beritaLain'));
+        // PAGINASI MANUAL
+        $perPage = env('PAGINATION_BERITA', null);
+        $currentPage = LengthAwarePaginator::resolveCurrentPage();
+        $currentItems = $beritaLain->slice(($currentPage - 1) * $perPage, $perPage)->values();
+
+        $paginatedBeritaLain = new LengthAwarePaginator(
+            $currentItems,
+            $beritaLain->count(),
+            $perPage,
+            $currentPage,
+            ['path' => $request->url(), 'query' => $request->query()]
+        );
+
+        return view('berita.index', compact('highlight', 'paginatedBeritaLain'));
     }
 
-
-    public function beritaDetail($slug)
+    public function beritaDetail(Request $request, $slug)
     {
         $baseUrl = env('API_BASE_URL');
         // Ambil token tamu (kalau diperlukan untuk otentikasi)
@@ -274,7 +287,21 @@ class PageController extends Controller
             return $item['id'] !== $berita['id'];
         })->values(); // reset index
 
-        return view('berita.detail', compact('berita', 'beritaList'));
+        // PAGINASI MANUAL
+        $perPage = env('PAGINATION_BERITA', null);
+        $currentPage = LengthAwarePaginator::resolveCurrentPage();
+        $currentItems = $beritaList->slice(($currentPage - 1) * $perPage, $perPage)->values();
+
+        $paginatedBeritaLain = new LengthAwarePaginator(
+            $currentItems,
+            $beritaList->count(),
+            $perPage,
+            $currentPage,
+            ['path' => $request->url(), 'query' => $request->query()]
+        );
+
+
+        return view('berita.detail', compact('berita', 'paginatedBeritaLain'));
     }
 
 

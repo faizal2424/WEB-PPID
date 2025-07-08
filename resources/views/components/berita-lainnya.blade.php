@@ -13,8 +13,6 @@
                     <div style="flex: 1;">
                         <div style="font-size: 12px; color: #666;">
                             {{ \Carbon\Carbon::parse($berita['modified'])->locale('id')->translatedFormat('l, d M Y H:i') }}
-                            {{-- |
-                            {{ $berita['author'] }} --}}
                         </div>
                         <h4 style="margin-top: 5px; font-size: 16px; font-weight: bold;">
                             <a href="{{ route('berita.show', $berita['slug']) }}"
@@ -25,8 +23,6 @@
                         <p style="font-size: 14px; color: #444;">
                             {{ Str::limit(strip_tags($berita['excerpt']), 180) }}
                         </p>
-                        {{-- <a href="{{ route('berita.show', $berita['slug']) }}"
-                            class="text-blue-600 hover:underline font-semibold">Baca selengkapnya →</a> --}}
                     </div>
                 </div>
             </div>

@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\SetLocale;
+use Illuminate\Pagination\Paginator;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -32,5 +33,6 @@ class AppServiceProvider extends ServiceProvider
          Route::middleware('api')
         ->prefix('api')
         ->group(base_path('routes/api.php'));
+        Paginator::useBootstrapFive();
     }
 }

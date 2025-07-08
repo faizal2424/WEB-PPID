@@ -38,13 +38,40 @@
                 @endif
             </section>
 
-            @if (count($beritaList) > 0)
+            @if ($paginatedBeritaLain->count() > 0)
                 <aside class="sidebar-kanan">
-                    <h2 class="text-2xl font-semibold mb-3">Berita Lainnya</h2>
-                    @include('components.berita-lainnya', ['beritaLain' => $beritaList])
+                    <h2 class="text-2xl font-semibold mb-3">{{ __('berita.more_news') }}</h2>
+                    <div class="swiper swiper-berita">
+                        <div class="swiper-wrapper">
+                            @foreach ($paginatedBeritaLain as $berita)
+                                @include('components.card-berita', ['berita' => $berita])
+                            @endforeach
+                        </div>
+                        <div class="d-flex justify-content-center mt-2">
+                            <nav style="background-color: #faebd700; !important;">
+                                {{ $paginatedBeritaLain->onEachSide(1)->links('vendor.pagination.simple-bootstrap-5') }}
+                            </nav>
+                        </div>
+                    </div>
+
                 </aside>
             @endif
 
         </div>
     </main>
+    <style>
+        .pagination {
+            gap: 0.25rem !important;
+            /* atau 2px, bisa kamu sesuaikan */
+        }
+
+        .pagination .page-item {
+            margin-right: 0px !important;
+        }
+
+        .pagination .page-link {
+            padding: 0.4rem 0.7rem;
+            font-size: 0.9rem;
+        }
+    </style>
 @endsection
