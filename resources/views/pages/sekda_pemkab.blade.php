@@ -102,5 +102,8 @@
                 @include('components.berita-slider-ppid', ['beritaPPID' => $beritaPPID])
             </aside>
         </div>
+       
+
     </main>
 @endsection
+

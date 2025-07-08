@@ -3,16 +3,14 @@
 return [
     'title' => 'Visi dan Misi PPID',
     'visi_title' => 'Visi',
-    'visi_text' => '“Bersatu, Berdaulat, Berkepribadian, Sejahtera dan Mandiri (BERDIKARI), dengan Semangat Gotong Royong, berdasarkan Pancasila dalam Bingkai Negara Kesatuan Republik Indonesia yang ber-Bhinneka Tunggal Ika“',
+    'visi_text' => '“Terwujudnya pelayanan informasi publik yang cepat, transparan, akuntabel, dan berkualitas untuk mendukung tata kelola pemerintahan yang baik di Kabupaten Semarang.“',
     'misi_title' => 'Misi',
     'misi_list' => [
-        'Meningkatkan kualitas SDM Unggul yang Beriman dan Bertaqwa kepada Tuhan yang Maha Esa, Berkepribadian serta Menguasai Ilmu Pengetahuan dan Teknologi',
-        'Meningkatkan Kemandirian Perekonomian Daerah yang berbasis pada Industri, Pertanian, Pariwisata (INTANPARI), Perdagangan, Jasa serta sektor lain yang Berwawasan Lingkungan',
-        'Meningkatkan Pemerintahan yang baik, bersih, Demokratis dan Bertanggung Jawab, didukung oleh Aparatur yang Kompeten dan Profesional',
-        'Meningkatkan Pemerataan Pembangunan guna menunjang Pengembangan Wilayah, Penyediaan Pelayanan Dasar dan Pertumbuhan Ekonomi Daerah',
-        'Meningkatkan kepastian Hukum, penegakan HAM, mewujudkan Kesetaraan dan Keadilan Gender, serta Perlindungan Anak di semua Bidang Pembangunan',
-        'Meningkatkan Pengelolaan SDA dan Lingkungan Hidup dengan tetap menjaga kelestariannya',
-        'Meningkatkan Pemberdayaan Pemuda, Olahraga serta melestarikan seni dan Budaya Lokal',
+        'Meningkatkan kemudahan akses masyarakat terhadap informasi publik secara cepat, tepat, dan sederhana.',
+        'Menyajikan informasi publik yang akurat, lengkap, dan dapat dipertanggungjawabkan guna meningkatkan kepercayaan masyarakat.',
+        'Mengembangkan sistem informasi berbasis teknologi untuk pelayanan informasi publik yang lebih efektif dan efisien.',
+        'Meningkatkan kompetensi dan profesionalisme pejabat PPID dalam mengelola dan memberikan pelayanan informasi publik.',
+        'Mendorong partisipasi masyarakat dalam pemanfaatan informasi publik serta membangun budaya keterbukaan di lingkungan Pemerintah Kabupaten Semarang.',
     ],
     'news_title' => 'Berita',
 ];

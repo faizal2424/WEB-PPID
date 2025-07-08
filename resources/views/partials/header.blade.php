@@ -20,7 +20,7 @@
                             <li><a href="{{ url('/sejarah-pemkab') }}">{{ __('messages.history') }}</a></li>
                             <li><a href="{{ url('/lambang-daerah-pemkab') }}">{{ __('messages.regional_emblem') }}</a></li>
                             <li>
-                                <a href="{{ url('/profil-pimpinan-pemkab') }}" class="has-submenu">{{ __('messages.leaders_profile') }}</a>
+                                <a href="#" class="has-submenu">{{ __('messages.leaders_profile') }}</a>
                                 <ul>
                                     <li><a href="{{ url('/bupati-pemkab') }}">{{ __('messages.regent') }}</a></li>
                                     <li><a href="{{ url('/wakil-bupati-pemkab') }}">{{ __('messages.vice_regent') }}</a></li>
