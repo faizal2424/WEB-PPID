@@ -83,7 +83,8 @@
     </div>
 </div>
 
-{{-- <a href="https://wa.me/6289673251295?text=Hi%20PPID" class="wa-float" target="_blank" aria-label="{{ __('messages.contact_whatsapp') }}">
+{{-- <a href="https://wa.me/6289673251295?text=Hi%20PPID" class="wa-float" target="_blank"
+    aria-label="{{ __('messages.contact_whatsapp') }}">
     <img src="https://img.icons8.com/ios-filled/50/ffffff/whatsapp.png" alt="WhatsApp">
 </a> --}}
 
@@ -106,7 +107,7 @@
     display: none; /* hanya ini */
     position: fixed;
     bottom: 20px;
-    right: 90px;
+    right: 85px;
     width: 320px;
     height: 450px;
     background-color: #fff;
@@ -132,7 +133,8 @@
                 <button type="submit" class="arjuna-send-button">
                     <i class="fas fa-paper-plane"></i>
                 </button>
-            </div> </form>
+            </div>
+        </form>
     </div>
 </div>
 
@@ -215,39 +217,39 @@
     const messageList = document.getElementById("arjuna-messages");
     const textarea = document.getElementById('arjuna-input');
 
-        textarea.addEventListener('keydown', function (e) {
-            // Jika Enter ditekan tanpa Shift
-            if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault(); // Mencegah baris baru
-                document.querySelector('form').requestSubmit(); // Trigger submit form
-            }
-        });
+    textarea.addEventListener('keydown', function (e) {
+        // Jika Enter ditekan tanpa Shift
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault(); // Mencegah baris baru
+            document.querySelector('form').requestSubmit(); // Trigger submit form
+        }
+    });
 
     function toggleChat() {
-            if (chatBox.style.display === 'none' || chatBox.style.display === '') {
-                chatBox.style.display = 'flex';
-                // appendMessage("Arjuna", "..."); ← bisa taruh greeting di sini kalau mau
-            } else {
-                chatBox.style.display = 'none';
-            }
+        if (chatBox.style.display === 'none' || chatBox.style.display === '') {
+            chatBox.style.display = 'flex';
+            // appendMessage("Arjuna", "..."); ← bisa taruh greeting di sini kalau mau
+        } else {
+            chatBox.style.display = 'none';
         }
+    }
     chatBtn.addEventListener("click", toggleChat);
 
     function appendMessage(sender, text) {
-            const msg = document.createElement("div");
-            msg.classList.add("arjuna-message");
+        const msg = document.createElement("div");
+        msg.classList.add("arjuna-message");
 
-            if (sender === "Anda") {
-                msg.classList.add("arjuna-user");
-            } else {
-                msg.classList.add("arjuna-bot");
-            }
-
-            // msg.innerHTML = `<strong>${sender}:</strong><br>${text}`;
-            msg.innerHTML = `${text}`;
-            messageList.appendChild(msg);
-            messageList.scrollTop = messageList.scrollHeight;
+        if (sender === "Anda") {
+            msg.classList.add("arjuna-user");
+        } else {
+            msg.classList.add("arjuna-bot");
         }
+
+        // msg.innerHTML = `<strong>${sender}:</strong><br>${text}`;
+        msg.innerHTML = `${text}`;
+        messageList.appendChild(msg);
+        messageList.scrollTop = messageList.scrollHeight;
+    }
 
     async function sendArjunaMessage(e) {
         e.preventDefault();
@@ -259,21 +261,18 @@
         input.value = "";
 
         try {
-            const res = await fetch("https://arjuna.semarangkab.go.id/webhook/chatbot", {
+            const res = await fetch("http://128.199.68.132:8095/api/proxy/chat", {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
+                headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ message: text })
             });
 
             const json = await res.json();
-            const reply = json.reply || "Maaf, saya tidak mengerti.";
-
+            const reply = json.reply || json.output || "⚠️ Maaf, saya belum dapat memberikan jawaban yang sesuai. Maklum masih pengembangan !.";
             appendMessage("Arjuna", reply);
         } catch (err) {
-            appendMessage("Arjuna", "Selamat datang 🙏, saya Arjuna — asisten virtual PPID Kab. Semarang. \n\nFitur percakapan ini masih dalam tahap pengembangan, Terima kasih atas pengertiannya.");
-            console.error(err);
+            console.error("Error:", err);
+            appendMessage("Arjuna", "⚠️ Maaf, terjadi gangguan pada server. Silakan coba beberapa saat lagi.");
         }
     }
 </script>
@@ -285,76 +284,81 @@
 </script>
 
 <style>
+    #arjuna-messages {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        font-size: 14px;
+        padding: 10px;
+        padding-bottom: 20px;
+    }
+
     .arjuna-message {
-    display: flex;
-    margin-bottom: 10px;
-    padding: 6px 10px;
-    border-radius: 12px;
-    max-width: 80%;
-    font-size: 14px;
-    line-height: 1.4;
-    word-wrap: break-word;
-}
-.arjuna-user {
-    background-color: #f1f0f0;
-    align-self: flex-end;
-    justify-content: flex-end;
-    margin-left: auto;
-    text-align: right;
-    padding: 8px 12px;
-    border-radius: 10px;
-    margin-bottom: 6px;
-    max-width: 75%;
-    word-wrap: break-word;
-    white-space: pre-wrap;
-}
+        margin-bottom: 10px;
+        padding: 6px 10px;
+        border-radius: 12px;
+        max-width: 80%;
+        font-size: 14px;
+        line-height: 1.4;
+        word-wrap: break-word;
+    }
 
-.arjuna-bot {
-    background-color: #f1f0f0;
-    align-self: flex-start;
-    justify-content: flex-start;
-    margin-right: auto;
-    text-align: left;
-    padding: 8px 12px;
-    border-radius: 10px;
-    margin-bottom: 6px;
-    max-width: 75%;
-    word-wrap: break-word;
-    white-space: pre-wrap;
-}
-.arjuna-chat-input {
-    display: flex;
-    align-items: center;
-    border: 2px solid #800000;
-    border-radius: 12px;
-    padding: 8px;
-    background-color: #fff;
-    position: relative;
-}
+    .arjuna-user {
+        background-color: #d1f0d0;
+        align-self: flex-end;
+        text-align: right;
+        padding: 8px 12px;
+        border-radius: 10px;
+        max-width: 75%;
+        word-wrap: break-word;
+        white-space: pre-wrap;
+    }
 
-.arjuna-chat-textarea {
-    flex: 1;
-    border: none;
-    resize: none;
-    outline: none;
-    font-size: 14px;
-    padding: 6px 8px;
-    border-radius: 8px;
-    min-height: 40px;
-    max-height: 100px;
-}
+    .arjuna-bot {
+        background-color: #f1f0f0;
+        align-self: flex-start;
+        text-align: left;
+        padding: 8px 12px;
+        border-radius: 10px;
+        max-width: 75%;
+        word-wrap: break-word;
+        white-space: pre-wrap;
+    }
 
-.arjuna-send-button {
-    border: none;
-    background: #f0f0f0;
-    padding: 8px;
-    border-radius: 8px;
-    margin-left: 8px;
-    cursor: pointer;
-    transition: background 0.2s;
-}
+    .arjuna-chat-input {
+        display: flex;
+        align-items: center;
+        border: 2px solid #800000;
+        border-radius: 12px;
+        padding: 8px;
+        background-color: #fff;
+        position: relative;
+    }
 
-.arjuna-send-button:hover {
-    background: #e0e0e0;
-}
+    .arjuna-chat-textarea {
+        flex: 1;
+        border: none;
+        resize: none;
+        outline: none;
+        font-size: 14px;
+        padding: 6px 8px;
+        border-radius: 8px;
+        min-height: 40px;
+        max-height: 100px;
+    }
+
+    .arjuna-send-button {
+        border: none;
+        background: #f0f0f0;
+        padding: 8px;
+        border-radius: 8px;
+        margin-left: 8px;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    .arjuna-send-button:hover {
+        background: #e0e0e0;
+    }
 </style>
