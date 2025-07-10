@@ -83,13 +83,13 @@
     </div>
 </div>
 
-{{-- <a href="https://wa.me/6289673251295?text=Hi%20PPID" class="wa-float" target="_blank"
-    aria-label="{{ __('messages.contact_whatsapp') }}">
-    <img src="https://img.icons8.com/ios-filled/50/ffffff/whatsapp.png" alt="WhatsApp">
-</a> --}}
+<!-- WhatsApp Float Button -->
+<a href="https://wa.me/6289673251295?text=Hi%20PPID" class="wa-float" target="_blank" aria-label="Hubungi via WhatsApp" style="width: 50px; height:50px;">
+    <img src="https://img.icons8.com/ios-filled/50/ffffff/whatsapp.png" alt="WhatsApp" />
+</a>
 
 <!-- Floating Chatbot Arjuna -->
-<div id="arjuna-chat-bubble" class="wa-float">
+{{-- <div id="arjuna-chat-bubble" class="wa-float">
     <button id="open-arjuna-chat" aria-label="Buka Chat Arjuna" style="
         width: 53px; height: 53px;
         background-color: #25D366;
@@ -136,7 +136,7 @@
             </div>
         </form>
     </div>
-</div>
+</div> --}}
 
 
 <script>
