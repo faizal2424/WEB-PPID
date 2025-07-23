@@ -369,11 +369,11 @@ class PageController extends Controller
     {
         $baseUrl = env('API_BASE_URL');
         // Caching respon 5 menit
-        $cacheKey = 'dip_instansi_api_cache_' . md5(json_encode($request->all()));
-        $cached = Cache::get($cacheKey);
-        if ($cached) {
-            return $cached;
-        }
+        // $cacheKey = 'dip_instansi_api_cache_' . md5(json_encode($request->all()));
+        // $cached = Cache::get($cacheKey);
+        // if ($cached) {
+        //     return $cached;
+        // }
 
         $response = Http::get("$baseUrl/api/daftar-informasi-publik-instansi");
 
@@ -426,7 +426,7 @@ class PageController extends Controller
             'data' => $paginated
         ]);
 
-        Cache::put($cacheKey, $result, now()->addMinutes(5));
+        // Cache::put($cacheKey, $result, now()->addMinutes(5));
 
         return $result;
     }
@@ -435,11 +435,11 @@ class PageController extends Controller
     {
         $baseUrl = env('API_BASE_URL');
         // Caching respon 5 menit
-        $cacheKey = 'dip_opd_api_cache_' . md5(json_encode($request->all()));
-        $cached = Cache::get($cacheKey);
-        if ($cached) {
-            return $cached;
-        }
+        // $cacheKey = 'dip_opd_api_cache_' . md5(json_encode($request->all()));
+        // $cached = Cache::get($cacheKey);
+        // if ($cached) {
+        //     return $cached;
+        // }
 
         $response = Http::get("$baseUrl/api/daftar-informasi-publik-opd");
 
@@ -488,7 +488,7 @@ class PageController extends Controller
             'data' => $paginated
         ]);
 
-        Cache::put($cacheKey, $result, now()->addMinutes(5));
+        // Cache::put($cacheKey, $result, now()->addMinutes(5));
 
         return $result;
     }
@@ -497,11 +497,11 @@ class PageController extends Controller
     {
         $baseUrl = env('API_BASE_URL');
         // Caching respon 5 menit
-        $cacheKey = 'docip_api_cache_' . md5(json_encode($request->all()));
-        $cached = Cache::get($cacheKey);
-        if ($cached) {
-            return $cached;
-        }
+        // $cacheKey = 'docip_api_cache_' . md5(json_encode($request->all()));
+        // $cached = Cache::get($cacheKey);
+        // if ($cached) {
+        //     return $cached;
+        // }
 
         $response = Http::get("$baseUrl/api/dokumen-informasi-publik");
 
@@ -552,7 +552,7 @@ class PageController extends Controller
             'data' => $paginated
         ]);
 
-        Cache::put($cacheKey, $result, now()->addMinutes(5));
+        // Cache::put($cacheKey, $result, now()->addMinutes(5));
 
         return $result;
     }
@@ -595,10 +595,10 @@ class PageController extends Controller
         }
 
         // Buat cache key berdasar permintaan
-        $cacheKey = 'informasi_publik_cache_' . md5(json_encode($request->all()));
-        if ($cached = Cache::get($cacheKey)) {
-            return $cached;
-        }
+        // $cacheKey = 'informasi_publik_cache_' . md5(json_encode($request->all()));
+        // if ($cached = Cache::get($cacheKey)) {
+        //     return $cached;
+        // }
 
         $response = Http::get("$baseUrl/api/informasi-publik", $query);
 
@@ -633,7 +633,7 @@ class PageController extends Controller
             'data' => $paginated
         ]);
 
-        Cache::put($cacheKey, $result, now()->addMinutes(5));
+        // Cache::put($cacheKey, $result, now()->addMinutes(5));
         return $result;
     }
 
@@ -661,11 +661,11 @@ class PageController extends Controller
         $baseUrl = env('API_BASE_URL');
 
         // Buat cache key unik berdasarkan parameter permintaan
-        $cacheKey = 'laporan_ppid_api_cache_' . md5(json_encode($request->all()));
-        $cached = Cache::get($cacheKey);
-        if ($cached) {
-            return $cached;
-        }
+        // $cacheKey = 'laporan_ppid_api_cache_' . md5(json_encode($request->all()));
+        // $cached = Cache::get($cacheKey);
+        // if ($cached) {
+        //     return $cached;
+        // }
 
         $response = Http::get("$baseUrl/api/laporan-ppid?kategori=laporan");
 
@@ -692,7 +692,7 @@ class PageController extends Controller
         ]);
 
         // Cache hasil selama 5 menit
-        Cache::put($cacheKey, $result, now()->addMinutes(5));
+        // Cache::put($cacheKey, $result, now()->addMinutes(5));
 
         return $result;
     }
@@ -702,11 +702,11 @@ class PageController extends Controller
         $baseUrl = env('API_BASE_URL');
 
         // Buat cache key unik berdasarkan parameter permintaan
-        $cacheKey = 'survey_ppid_api_cache_' . md5(json_encode($request->all()));
-        $cached = Cache::get($cacheKey);
-        if ($cached) {
-            return $cached;
-        }
+        // $cacheKey = 'survey_ppid_api_cache_' . md5(json_encode($request->all()));
+        // $cached = Cache::get($cacheKey);
+        // if ($cached) {
+        //     return $cached;
+        // }
 
         $response = Http::get("$baseUrl/api/laporan-ppid?kategori=survey");
 
@@ -733,7 +733,7 @@ class PageController extends Controller
         ]);
 
         // Cache hasil selama 5 menit
-        Cache::put($cacheKey, $result, now()->addMinutes(5));
+        // Cache::put($cacheKey, $result, now()->addMinutes(5));
 
         return $result;
     }
