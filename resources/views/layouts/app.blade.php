@@ -26,7 +26,9 @@
     <!-- Tambahkan Font Awesome CDN di bagian <head> HTML kamu -->
     {{-- <link rel="stylesheet" href="{{ asset('assets/css/fontawesome/fontawesome.min.css') }}" /> --}}
     <!-- Bisa di layouts/app.blade.php -->
-
+    <script src="{{ asset('assets/js/jquery-3.7.1.min.js') }}"></script>
+    <script src="{{ asset('assets/js/jquery.dataTables.min.js') }}"></script>
+    <script src="{{ asset('assets/js/dataTables.responsive.min.js') }}"></script>
     <script src="https://cdn.userway.org/widget.js" data-account="0DTAPuWwiZ"></script>
 
 
@@ -76,9 +78,7 @@
     @endif
     <!-- Sebelum </body> -->
     <script src="{{ asset('assets/js/script.js') }}?v={{ time() }}"></script>
-    <script src="{{ asset('assets/js/jquery-3.7.1.min.js') }}"></script>
-    <script src="{{ asset('assets/js/jquery.dataTables.min.js') }}"></script>
-    <script src="{{ asset('assets/js/dataTables.responsive.min.js') }}"></script>
+
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="{{ asset('assets/js/bootstrap.bundle.min.js') }}" async></script>
     <script src="{{ asset('assets/js/lightbox.min.js') }}"></script>
