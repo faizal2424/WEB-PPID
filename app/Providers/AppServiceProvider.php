@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\URL;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -24,6 +25,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+	if (env('APP_ENV') === 'production') {
+        	URL::forceScheme('https');
+   	 }
         // Pasang middleware SetLocale secara global untuk semua route web
         Route::middleware('web')->group(function () {
             // Tambahkan middleware SetLocale ke semua route 'web'

@@ -14,7 +14,7 @@ class HomeController extends Controller
         $data_slider  = $this->fetchSlider();
         $agendaKegiatan = array_slice($this->fetchAgenda(), 0, 4);
 
-
+	($data_slider);
         $this->logVisitorToApi($request);
         $visitorCount = $this->getVisitorCount();
 
