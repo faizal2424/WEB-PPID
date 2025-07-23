@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="{{ asset('assets/css/datatables/jquery.dataTables.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/datatables/responsive.dataTables.min.css') }}">
 
-    <link rel="stylesheet" href="{{ asset('assets/css/fontawesome/all.min.css') }}?v={{ time() }}">
+    {{-- <link rel="stylesheet" href="{{ asset('assets/css/fontawesome/all.min.css') }}?v={{ time() }}"> --}}
     <link href="{{ asset('assets/css/lightbox.min.css') }}" rel="stylesheet">
 
     <!-- ✅ Bootstrap CSS -->
@@ -21,8 +21,7 @@
     <!-- di layouts.app -->
 
     <!-- Tambahkan Font Awesome CDN di bagian <head> HTML kamu -->
-    <link rel="stylesheet"
-        href="{{ asset('assets/css/fontawesome/fontawesome.min.css') }}" />
+    {{-- <link rel="stylesheet" href="{{ asset('assets/css/fontawesome/fontawesome.min.css') }}" /> --}}
     <!-- Bisa di layouts/app.blade.php -->
 
     <script src="https://cdn.userway.org/widget.js" data-account="0DTAPuWwiZ"></script>
