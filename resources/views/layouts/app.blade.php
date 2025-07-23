@@ -12,7 +12,8 @@
     <link rel="stylesheet" href="{{ asset('assets/css/datatables/responsive.dataTables.min.css') }}">
 
     {{-- <link rel="stylesheet" href="{{ asset('assets/css/fontawesome/all.min.css') }}?v={{ time() }}"> --}}
-    <link href="{{ asset('assets/css/lightbox.min.css') }}" rel="stylesheet">
+    {{-- <link href="{{ asset('assets/css/lightbox.min.css') }}" rel="stylesheet"> --}}
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css" rel="stylesheet">
 
     <!-- ✅ Bootstrap CSS -->
     <link href="{{ asset('assets/css/bootstrap.min.css') }}" rel="stylesheet">
