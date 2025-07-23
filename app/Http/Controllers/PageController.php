@@ -309,11 +309,11 @@ class PageController extends Controller
     {
         $baseUrl = env('API_BASE_URL');
         // Caching respon 5 menit
-        $cacheKey = 'opd_api_cache_' . md5(json_encode($request->all()));
-        $cached = Cache::get($cacheKey);
-        if ($cached) {
-            return $cached;
-        }
+        // $cacheKey = 'opd_api_cache_' . md5(json_encode($request->all()));
+        // $cached = Cache::get($cacheKey);
+        // if ($cached) {
+        //     return $cached;
+        // }
 
         $response = Http::get("$baseUrl/api/opd");
 
@@ -360,7 +360,7 @@ class PageController extends Controller
             'data' => $paginated
         ]);
 
-        Cache::put($cacheKey, $result, now()->addMinutes(5));
+        // Cache::put($cacheKey, $result, now()->addMinutes(5));
 
         return $result;
     }
