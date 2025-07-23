@@ -261,7 +261,7 @@
         input.value = "";
 
         try {
-            const res = await fetch("https://backppid.semarangkab.cloud/api/proxy/chat", {
+            const res = await fetch("https://webppid.semarangkab.cloud/api/proxy/chat", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ message: text })
