@@ -120,7 +120,7 @@
 ">
     <div style="background: #800000; color: white; padding: 10px; font-weight: bold;">
         <i class="fas fa-comments" style="margin-right: 8px;"></i>
-        Arjuna - Asisten PPID
+        Cerdas - Asisten PPID
         <button onclick="toggleChat()"
             style="float:right; background:none; border:none; color:white; font-size:16px;">×</button>
     </div>
