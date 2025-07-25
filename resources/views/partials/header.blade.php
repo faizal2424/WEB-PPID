@@ -40,7 +40,28 @@
                     </li>
                 </ul>
             </li>
-
+            <li>
+                <a href="#" class="has-submenu">{{ __('messages.reports') }}</a>
+                <ul>
+                    <li>
+                        <a href="#">{{ __('messages.gov_semarang') }}</a>
+                        <ul>
+                            <li><a href="{{ url('/laporan/laporan_pemkab') }}">{{ __('messages.report_pemkab') }}</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#">{{ __('messages.ppid') }}</a>
+                        <ul>
+                            <li><a
+                                    href="{{ url('/laporan/statistik-layanan-informasi-publik') }}">{{ __('messages.statistics_public_info_service') }}</a>
+                            </li>
+                            <li><a href="{{ url('/laporan/laporan-ppid') }}">{{ __('messages.report_ppid') }}</a></li>
+                            <li><a href="{{ url('/laporan/survey-layanan-ppid') }}">{{ __('messages.survey_service_ppid') }}</a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
             <li>
                 <a href="#" class="has-submenu">{{ __('messages.public_information') }}</a>
                 <ul>
@@ -70,25 +91,7 @@
 
             <li><a href="{{ url('/berita') }}">{{ __('messages.news') }}</a></li>
 
-            <li>
-                <a href="#" class="has-submenu">{{ __('messages.reports') }}</a>
-                <ul class="submenu-left">
-                    <li>
-                        <a href="#">{{ __('messages.gov_semarang') }}</a>
-                        <ul>
-                            <li><a href="{{ url('/laporan/laporan_pemkab') }}">{{ __('messages.report_pemkab') }}</a></li>
-                        </ul>
-                    </li>
-                    <li>
-                        <a href="#">{{ __('messages.ppid') }}</a>
-                        <ul>
-                            <li><a href="{{ url('/laporan/statistik-layanan-informasi-publik') }}">{{ __('messages.statistics_public_info_service') }}</a></li>
-                            <li><a href="{{ url('/laporan/laporan-ppid') }}">{{ __('messages.report_ppid') }}</a></li>
-                            <li><a href="{{ url('/laporan/survey-layanan-ppid') }}">{{ __('messages.survey_service_ppid') }}</a></li>
-                        </ul>
-                    </li>
-                </ul>
-            </li>
+
 
             <li><a href="{{ url('/kontak') }}">{{ __('messages.contact') }}</a></li>
         </ul>
