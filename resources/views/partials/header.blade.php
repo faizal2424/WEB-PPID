@@ -72,7 +72,7 @@
 
             <li>
                 <a href="#" class="has-submenu">{{ __('messages.reports') }}</a>
-                <ul>
+                <ul class="submenu-left">
                     <li>
                         <a href="#">{{ __('messages.gov_semarang') }}</a>
                         <ul>
