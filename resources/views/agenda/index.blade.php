@@ -22,7 +22,7 @@
                 @endphp
                 <div class="col laporan-item">
                     <a href="{{ route('agenda.show', $item['slug']) }}" >
-                        <img src="{{ $thumbnail }}" alt="{{ $caption }}" style="width: 100%">
+                        <img src="{{ $thumbnail }}" alt="{{ $caption }}" style="height: 190px">
                     </a>
                     <div class="laporan-title"><center><b>{{ $caption }}</b></center></div>
                 </div>
