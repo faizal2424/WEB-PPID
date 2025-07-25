@@ -43,10 +43,10 @@
             const token = await fetchGuestToken();
 
             $('#dip-opd-table').DataTable({
+                scrollCollapse: true,
+                scrollX: true,
                 processing: true,
                 serverSide: true,
-                responsive: true,
-                autoWidth: false,
                 ajax: {
                     url: '{{ route('dipopd.data') }}',
                     type: 'GET',

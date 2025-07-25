@@ -179,6 +179,12 @@ nav ul li ul li ul {
     top: 0;
 }
 
+/* Submenu dalam laporan dan sb */
+nav ul ul.submenu-left ul {
+    right: 100%;
+    left: auto;
+}
+
 /* Mobile responsive */
 @media (max-width: 768px) {
     /* nav {
