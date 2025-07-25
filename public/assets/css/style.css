@@ -173,17 +173,20 @@ nav ul li ul li a {
     padding: 10px;
 }
 
+
 /* Submenu dalam submenu */
 nav ul li ul li ul {
     left: 100%;
     top: 0;
 }
 
-/* Submenu dalam laporan dan sb */
 nav ul ul.submenu-left ul {
-    right: 100%;
     left: auto;
+    right: 100%;
+    top: 0;
 }
+
+
 
 /* Mobile responsive */
 @media (max-width: 768px) {

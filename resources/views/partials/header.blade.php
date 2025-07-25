@@ -100,9 +100,9 @@
         </button>
 
         @php
-            $currentLang = app()->getLocale();
-            $nextLang = $currentLang === 'id' ? 'en' : 'id';
-            $label = $currentLang === 'id' ? 'EN' : 'ID';
+$currentLang = app()->getLocale();
+$nextLang = $currentLang === 'id' ? 'en' : 'id';
+$label = $currentLang === 'id' ? 'EN' : 'ID';
         @endphp
 
         <button onclick="window.location='{{ route('setLanguage', $nextLang) }}'" class="btn" aria-label="Ganti Bahasa ke {{ $label }}">
