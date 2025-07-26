@@ -98,14 +98,15 @@
     </nav>
 
    <div class="language-toggle flex items-center gap-2 mr-4" role="region" aria-label="{{ __('messages.select_language') }}">
+
         <button class="btn" onclick="toggleSearchModal()">
             <i class="fa fa-search" aria-hidden="true"></i>
         </button>
 
         @php
-$currentLang = app()->getLocale();
-$nextLang = $currentLang === 'id' ? 'en' : 'id';
-$label = $currentLang === 'id' ? 'EN' : 'ID';
+            $currentLang = app()->getLocale();
+            $nextLang = $currentLang === 'id' ? 'en' : 'id';
+            $label = $currentLang === 'id' ? 'EN' : 'ID';
         @endphp
 
         <button onclick="window.location='{{ route('setLanguage', $nextLang) }}'" class="btn" aria-label="Ganti Bahasa ke {{ $label }}">
