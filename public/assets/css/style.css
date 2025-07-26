@@ -765,6 +765,9 @@ footer {
     margin-bottom: 20px;
     text-align: left;
 }
+.footer-info{
+    text-align: left;
+}
 
 .footer-info h3,
 .footer-info p,
@@ -1692,3 +1695,165 @@ table.dataTable {
     font-size: 0.9em;
     color: #666;
 }
+
+
+div.dataTables_wrapper {
+    width: 100%;
+    margin: 0 auto;
+}
+
+table.dataTable {
+    width: 100% !important;
+}
+
+.dataTables_scrollBody {
+    overflow-x: auto !important;
+}
+
+
+.footer {
+    background: #f8f9fa;
+    padding: 30px 20px;
+    font-size: 14px;
+}
+
+.footer__partners {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.footer__partners img {
+    height: 40px;
+    object-fit: contain;
+}
+
+.footer__content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    text-align: left;
+    gap: 20px;
+}
+
+.footer__info,
+.footer__social {
+    flex: 1 1 300px;
+}
+
+.footer__social a img {
+    width: 28px;
+    height: 28px;
+    margin-right: 10px;
+    transition: transform 0.2s;
+}
+
+.footer__social a img:hover {
+    transform: scale(1.1);
+}
+
+.footer__copyright {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 12px;
+    color: #666;
+}
+
+.back-to-top {
+    display: none;
+    position: fixed;
+    bottom: 30px;
+    right: 40px;
+    z-index: 999;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.back-to-top img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+
+ #arjuna-messages {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        font-size: 14px;
+        padding: 10px;
+        padding-bottom: 20px;
+    }
+
+    .arjuna-message {
+        margin-bottom: 10px;
+        padding: 6px 10px;
+        border-radius: 12px;
+        max-width: 80%;
+        font-size: 14px;
+        line-height: 1.4;
+        word-wrap: break-word;
+    }
+
+    .arjuna-user {
+        background-color: #d1f0d0;
+        align-self: flex-end;
+        text-align: right;
+        padding: 8px 12px;
+        border-radius: 10px;
+        max-width: 75%;
+        word-wrap: break-word;
+        white-space: pre-wrap;
+    }
+
+    .arjuna-bot {
+        background-color: #f1f0f0;
+        align-self: flex-start;
+        text-align: left;
+        padding: 8px 12px;
+        border-radius: 10px;
+        max-width: 75%;
+        word-wrap: break-word;
+        white-space: pre-wrap;
+    }
+
+    .arjuna-chat-input {
+        display: flex;
+        align-items: center;
+        border: 2px solid #800000;
+        border-radius: 12px;
+        padding: 8px;
+        background-color: #fff;
+        position: relative;
+    }
+
+    .arjuna-chat-textarea {
+        flex: 1;
+        border: none;
+        resize: none;
+        outline: none;
+        font-size: 14px;
+        padding: 6px 8px;
+        border-radius: 8px;
+        min-height: 40px;
+        max-height: 100px;
+    }
+
+    .arjuna-send-button {
+        border: none;
+        background: #f0f0f0;
+        padding: 8px;
+        border-radius: 8px;
+        margin-left: 8px;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    .arjuna-send-button:hover {
+        background: #e0e0e0;
+    }

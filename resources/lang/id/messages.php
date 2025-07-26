@@ -107,4 +107,5 @@ return [
     'no' => 'Tidak',
 
     'contact_whatsapp' => 'Hubungi PPID via WhatsApp',
+
 ];

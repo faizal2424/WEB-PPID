@@ -109,149 +109,70 @@ function toggleSearchModal() {
             });
         }
 
-// Play-to-Speech Functionality
-let speechSynthesis = window.speechSynthesis;
-let utterance = null;
+// chat-arjuna.js
 let isSpeechActive = localStorage.getItem('speechActive') === 'true';
+let utterance = null;
 
-function populateVoiceList() {
-    const voices = speechSynthesis.getVoices();
-    const voiceSelect = document.getElementById('speech-voice');
-    if (voiceSelect) {
-        voiceSelect.innerHTML = '<option value="">Pilih Suara</option>';
-        voices.forEach(voice => {
-            const option = document.createElement('option');
-            option.value = voice.name;
-            option.textContent = `${voice.name} (${voice.lang})`;
-            voiceSelect.appendChild(option);
-        });
+document.addEventListener('DOMContentLoaded', () => {
+    const popup = document.getElementById('speech-popup');
+    const toggleBtn = document.getElementById('speech-toggle');
+    const statusLabel = document.getElementById('speech-status');
 
-        // Prioritize Indonesian voice (id-ID) for both Chrome and Firefox
-        const indonesianVoice = voices.find(voice => voice.lang.startsWith('id') || voice.lang === 'id-ID');
-        if (indonesianVoice) {
-            voiceSelect.value = indonesianVoice.name;
-        } else {
-            // Fallback to the first available voice if no Indonesian voice is found
-            voiceSelect.value = voices[0]?.name || '';
+    // Tampilkan popup jika belum ada pengaturan
+    if (localStorage.getItem('speechActive') === null) {
+        popup.style.display = 'flex';
+    }
+
+    // Update UI tombol
+    updateToggleButton();
+
+    // Tambahkan event toggle
+    toggleBtn.addEventListener('click', () => {
+        isSpeechActive = !isSpeechActive;
+        localStorage.setItem('speechActive', isSpeechActive);
+        updateToggleButton();
+    });
+
+    // Hover listener untuk semua elemen (delegasi suara)
+    document.body.addEventListener('mouseover', (e) => {
+        if (isSpeechActive && e.target && e.target.textContent) {
+            speakText(e.target.textContent.trim());
         }
-    }
+    });
+});
+
+function activateSpeech(enable) {
+    localStorage.setItem('speechActive', enable);
+    isSpeechActive = enable;
+    document.getElementById('speech-popup').style.display = 'none';
+    updateToggleButton();
 }
 
-function startSpeech() {
-    if (isSpeechActive && utterance && !speechSynthesis.paused) {
-        speechSynthesis.cancel();
-    }
+function updateToggleButton() {
+    const statusLabel = document.getElementById('speech-status');
     if (isSpeechActive) {
-        const text = document.body.innerText;
-        utterance = new SpeechSynthesisUtterance(text);
-        const voiceSelect = document.getElementById('speech-voice');
-        const selectedVoice = voiceSelect ? voiceSelect.value : null;
-        const voices = speechSynthesis.getVoices();
-        const voice = voices.find(v => v.name === selectedVoice) || voices[0];
-        utterance.voice = voice;
-        const speechRate = document.getElementById('speech-rate');
-        utterance.rate = speechRate ? speechRate.value : 1;
-        speechSynthesis.speak(utterance);
+        statusLabel.textContent = 'Turn Off';
+    } else {
+        stopSpeech();
+        statusLabel.textContent = 'Turn On';
     }
 }
 
-function pauseSpeech() {
-    if (isSpeechActive && speechSynthesis.speaking) {
-        speechSynthesis.pause();
-    }
+function speakText(text) {
+    stopSpeech();
+    utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = 1;
+    utterance.lang = 'id-ID';
+    speechSynthesis.speak(utterance);
 }
 
 function stopSpeech() {
-    if (isSpeechActive) {
+    if (speechSynthesis.speaking || speechSynthesis.paused) {
         speechSynthesis.cancel();
     }
+    utterance = null;
 }
 
-function changeVoice() {
-    if (isSpeechActive && utterance) {
-        const voiceSelect = document.getElementById('speech-voice');
-        const selectedVoice = voiceSelect ? voiceSelect.value : null;
-        const voices = speechSynthesis.getVoices();
-        utterance.voice = voices.find(v => v.name === selectedVoice) || voices[0];
-        if (speechSynthesis.paused) {
-            speechSynthesis.resume();
-        }
-    }
-}
-
-function changeRate() {
-    const speechRate = document.getElementById('speech-rate');
-    const rate = speechRate ? speechRate.value : 1;
-    const rateValue = document.getElementById('rate-value');
-    if (rateValue) {
-        rateValue.textContent = rate;
-    }
-    if (isSpeechActive && utterance) {
-        utterance.rate = rate;
-        if (speechSynthesis.paused) {
-            speechSynthesis.resume();
-        }
-    }
-}
-
-function speakOnHover(element) {
-    if (isSpeechActive && utterance && speechSynthesis.speaking) {
-        speechSynthesis.cancel();
-    }
-    if (isSpeechActive) {
-        const text = element.textContent.trim();
-        if (text && !element.querySelector('img') && !element.hasAttribute('aria-hidden')) {
-            utterance = new SpeechSynthesisUtterance(text);
-            const voiceSelect = document.getElementById('speech-voice');
-            const selectedVoice = voiceSelect ? voiceSelect.value : null;
-            const voices = speechSynthesis.getVoices();
-            const voice = voices.find(v => v.name === selectedVoice) || voices[0];
-            utterance.voice = voice;
-            const speechRate = document.getElementById('speech-rate');
-            utterance.rate = speechRate ? speechRate.value : 1;
-            speechSynthesis.speak(utterance);
-        }
-    }
-}
-
-function activateSpeech(active) {
-    isSpeechActive = active;
-    localStorage.setItem('speechActive', active);
-    const popup = document.getElementById('speech-popup');
-    if (popup) {
-        popup.style.display = 'none';
-    }
-    if (active) {
-        startSpeech();
-        const speechToggle = document.getElementById('speech-toggle');
-        const speechControls = document.getElementById('speech-controls');
-        if (speechToggle && speechControls) {
-            speechToggle.setAttribute('aria-expanded', 'true');
-            speechControls.style.display = 'block';
-        }
-        const textElements = document.querySelectorAll('p, a, [data-lang-id], h1, h2, h3, h4, h5, h6, span, div');
-        textElements.forEach(element => {
-            if (element.textContent.trim() && !element.querySelector('img') && !element.hasAttribute('aria-hidden')) {
-                element.addEventListener('mouseenter', () => speakOnHover(element));
-                element.addEventListener('mouseleave', () => {
-                    if (utterance && speechSynthesis.speaking) {
-                        speechSynthesis.cancel();
-                    }
-                });
-                element.addEventListener('focus', () => speakOnHover(element));
-                element.addEventListener('blur', () => {
-                    if (utterance && speechSynthesis.speaking) {
-                        speechSynthesis.cancel();
-                    }
-                });
-            }
-        });
-    } else {
-        if (utterance && speechSynthesis.speaking) {
-            speechSynthesis.cancel();
-        }
-    }
-}
 // toogle button nav
 // document.getElementById("menu-toggle").addEventListener("click", function () {
 //     const menu = document.getElementById("main-menu");
@@ -303,39 +224,44 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    speechSynthesis.onvoiceschanged = populateVoiceList;
-    populateVoiceList();
+});
 
-    // Show popup if not previously set
-    const speechActive = localStorage.getItem('speechActive');
-    // console.log('speechActive:', speechActive); // Debugging
-    const popup = document.getElementById('speech-popup');
-    if (popup && speechActive === null) { // Show popup only if speechActive is not set
-        popup.style.display = 'flex';
-    } else if (isSpeechActive) {
-        startSpeech();
-        if (speechToggle && speechControls) {
-            speechToggle.setAttribute('aria-expanded', 'false'); // Default not expanded
-            speechControls.style.display = 'none'; // Ensure controls are hidden by default
-        }
-        const textElements = document.querySelectorAll('p, a, [data-lang-id], h1, h2, h3, h4, h5, h6, span, div');
-        textElements.forEach(element => {
-            if (element.textContent.trim() && !element.querySelector('img') && !element.hasAttribute('aria-hidden')) {
-                element.addEventListener('mouseenter', () => speakOnHover(element));
-                element.addEventListener('mouseleave', () => {
-                    if (utterance && speechSynthesis.speaking) {
-                        speechSynthesis.cancel();
-                    }
-                });
-                element.addEventListener('focus', () => speakOnHover(element));
-                element.addEventListener('blur', () => {
-                    if (utterance && speechSynthesis.speaking) {
-                        speechSynthesis.cancel();
-                    }
-                });
-            }
+    $(document).ready(function () {
+        $('.datatable-profil').DataTable({
+            responsive: true,
+            paging: true,
+            searching: true,
+            ordering: true,
+            info: true
         });
+    });
+
+
+        function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function checkIfScrollNeeded() {
+        const backToTopBtn = document.getElementById('backToTop');
+        const waBtn = document.querySelector('.wa-float');
 
-});
+        const scrollHeight = document.documentElement.scrollHeight;
+        const clientHeight = document.documentElement.clientHeight;
+
+        if (scrollHeight > clientHeight) {
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    backToTopBtn.style.display = 'block';
+                    if (waBtn) waBtn.classList.add('shift-up');
+                } else {
+                    backToTopBtn.style.display = 'none';
+                    if (waBtn) waBtn.classList.remove('shift-up');
+                }
+            });
+        } else {
+            backToTopBtn.style.display = 'none';
+            if (waBtn) waBtn.classList.remove('shift-up');
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', checkIfScrollNeeded);
