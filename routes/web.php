@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Log;
-
+use Illuminate\Support\Facades\DB;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -23,12 +23,18 @@ Route::get('/set-language/{lang}', function ($lang) {
 
     if (in_array($lang, ['id', 'en'])) {
         session(['locale' => $lang]);
-        Session::save(); // ✅ Pastikan session disimpan sebelum redirect
+        Session::save();
         Log::info("Locale diset ke: $lang");
+
+        // Debug: Lihat semua session
+        $sessionId = Session::getId();
+        $dbSession = DB::table('sessions')->where('id', $sessionId)->first();
+        Log::info("Session ID: $sessionId");
+        Log::info("Isi di DB: " . json_encode($dbSession));
     }
 
-    return redirect()->back(); // atau ->route('home')
-})->name('setLanguage');
+    return redirect()->back();
+});
 
 // Homepage
 Route::get('/', [HomeController::class, 'index'])->name('home');
