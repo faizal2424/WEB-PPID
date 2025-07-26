@@ -23,6 +23,8 @@
     <script src="{{ asset('assets/js/jquery-3.7.1.min.js') }}"></script>
     <script src="{{ asset('assets/js/jquery.dataTables.min.js') }}"></script>
     <script src="{{ asset('assets/js/dataTables.responsive.min.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     <script src="https://cdn.userway.org/widget.js" data-account="0DTAPuWwiZ"></script>
 
 </head>
@@ -46,7 +48,6 @@
     <script src="{{ asset('assets/js/script.js') }}?v={{ app()->isLocal() ? time() : '1.0.0' }}"></script>
     <script src="{{ asset('assets/js/search.js') }}?v={{ app()->isLocal() ? time() : '1.0.0' }}"></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="{{ asset('assets/js/bootstrap.bundle.min.js') }}" async></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
     <script src="{{ asset('assets/js/lightbox.min.js') }}" defer></script>
