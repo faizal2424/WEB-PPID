@@ -27,7 +27,7 @@
                             <div class="prose lg:prose-xl max-w-none">
                                 {!! $highlight['isi'] !!}
                             </div>
-                            <p class="mt-4 text-sm italic">( <b>{{ $highlight['author'] }}</b> )</p>
+                            <!--<p class="mt-4 text-sm italic">( <b>{{ $highlight['author'] }}</b> )</p>-->
                         </div>
                     </div>
                 @endif
