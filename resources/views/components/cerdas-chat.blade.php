@@ -13,7 +13,7 @@
     </button>
 </div>
 
-<div id="arjuna-chat-box" style="
+<div id="arjuna-chat-box" class="arjuna-box"
     display: none; /* hanya ini */
     position: fixed;
     bottom: 20px;
