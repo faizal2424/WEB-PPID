@@ -619,7 +619,7 @@ class PageController extends Controller
 
         // Optional: pagination
         $page = max(1, (int) $request->input('page', 1));
-        $limit = max(1, (int) $request->input('limit', 10));
+        $limit = max(1, (int) $request->input('limit', 1000));
         $offset = ($page - 1) * $limit;
         $paginated = array_slice($data, $offset, $limit);
 
