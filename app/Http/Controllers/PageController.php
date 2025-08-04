@@ -14,7 +14,7 @@ class PageController extends Controller
     public function show($slug = 'home')
     {
         $beritaPPID = $this->getBeritaPPID();
-
+	
         // Ubah slug menjadi format path view
         $view = str_replace('-', '_', $slug);
         $viewPath = 'pages.' . str_replace('/', '.', $view);
@@ -49,7 +49,7 @@ class PageController extends Controller
         usort($berita, function ($a, $b) {
             return strtotime($b['modified'] ?? '1970-01-01') <=> strtotime($a['modified'] ?? '1970-01-01');
         });
-
+	
         return $berita;
     }
 

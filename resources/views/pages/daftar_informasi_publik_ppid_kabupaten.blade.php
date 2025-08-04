@@ -48,10 +48,11 @@
             const token = await fetchGuestToken();
 
             $('#dip-kabupaten-table').DataTable({
+                scrollCollapse: true,
+                scrollX: true,
                 processing: true,
                 serverSide: true,
-                responsive: true,
-                autoWidth: false,
+
                 ajax: {
                     url: '{{ route('dipinstansi.data') }}',
                     type: 'GET',

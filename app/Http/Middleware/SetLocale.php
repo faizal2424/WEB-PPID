@@ -16,7 +16,7 @@ class SetLocale
         App::setLocale($locale);
 
         // Tambahkan log ini
-        Log::info('Bahasa saat ini: ' . $locale);
+       // Log::info('Bahasa saat ini: ' . $locale);
 
         return $next($request);
     }

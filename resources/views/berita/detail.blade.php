@@ -31,7 +31,7 @@
                                 {!! $berita['isi'] !!}
                             </div>
 
-                            <p>( <b>{{ $berita['author'] }}</b> )</p>
+                             <!--<p>( <b>{{ $berita['author'] }}</b> )</p> -->
 
                         </div>
                     </div>

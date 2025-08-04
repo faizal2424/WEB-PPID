@@ -25,14 +25,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-	if (env('APP_ENV') === 'production') {
-        	URL::forceScheme('https');
-   	 }
-        // Pasang middleware SetLocale secara global untuk semua route web
-        Route::middleware('web')->group(function () {
-            // Tambahkan middleware SetLocale ke semua route 'web'
-            Route::pushMiddlewareToGroup('web', SetLocale::class);
-        });
+        if (env('APP_ENV') === 'production') {
+                URL::forceScheme('https');
+        }
+       // Langsung push middleware ke group web (tanpa Route::middleware())
+        Route::pushMiddlewareToGroup('web', SetLocale::class);
 
          Route::middleware('api')
         ->prefix('api')

@@ -23,3 +23,23 @@
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
 </IfModule>
+<IfModule mod_headers.c>
+    # Mencegah sniffing tipe konten
+    Header set X-Content-Type-Options "nosniff"
+
+    # Mencegah situs ditampilkan dalam iframe
+    Header always set X-Frame-Options "DENY"
+    Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cdn.userway.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cdn.userway.org; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.userway.org; base-uri 'self'; object-src 'none'; connect-src 'self' https://api.userway.org; frame-ancestors 'self' https://webppid.semarangkab.cloud; frame-src 'self' https://www.google.com https://cdn.userway.org;"
+#    Header set Referrer-Policy "no-referrer"
+#  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cdn.userway.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cdn.userway.org; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.userway.org; frame-src 'self' https://www.google.com https://cdn.userway.org;"
+
+    # Paksa HTTPS
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+
+    # Proteksi XSS untuk browser lama
+    Header set X-XSS-Protection "1; mode=block"
+
+    Header always set Permissions-Policy "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"
+    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+
+</IfModule>

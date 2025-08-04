@@ -16,7 +16,6 @@ use Illuminate\Support\Facades\Log;
 | Web Routes
 |--------------------------------------------------------------------------
 */
-
 // ✅ Route untuk mengubah bahasa
 Route::get('/set-language/{lang}', function ($lang) {
     Log::info("Route setLanguage dipanggil dengan: $lang");
