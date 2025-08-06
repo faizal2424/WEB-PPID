@@ -120,14 +120,14 @@
 
 <!-- Modal -->
 <div class="modal fade" id="laporanModal" tabindex="-1" aria-labelledby="laporanModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-lg modal-dialog-centered">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="laporanModalLabel">{{ __('laporan_ppid.modal_judul') }}</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('laporan_ppid.tutup') }}"></button>
       </div>
       <div class="modal-body p-0">
-        <iframe id="modalPdf" src="" width="100%" height="600px" style="border: none;"></iframe>
+        <iframe id="modalPdf" src="" width="100%" height="600px" style="border: none; display: block;"></iframe>
       </div>
     </div>
   </div>
@@ -144,4 +144,9 @@
     .container-ppid, .container-section {
         z-index: auto !important;
     }
+ .modal-content{ 
+        max-width: 100% !important;
+        }
+
+
 </style>
