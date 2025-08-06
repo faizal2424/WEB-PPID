@@ -132,3 +132,16 @@
     </div>
   </div>
 </div>
+<style>
+    .modal-backdrop {
+        z-index: 1040 !important;
+    }
+
+    .modal {
+        z-index: 1050 !important;
+    }
+
+    .container-ppid, .container-section {
+        z-index: auto !important;
+    }
+</style>

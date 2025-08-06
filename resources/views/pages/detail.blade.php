@@ -81,7 +81,9 @@
                                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                                     </div>
                                     <div class="modal-body">
-                                        <embed src="{{ env('API_BASE_URL').'/'.$file['file_path'] }}" type="application/pdf" width="100%" height="600px" />
+                                       <!-- <embed src="{{ env('API_BASE_URL').'/'.$file['file_path'] }}" type="application/pdf" width="100%" height="600px" /> -->
+					<iframe src="{{ env('API_BASE_URL').'/'.$file['file_path'] }}" width="100%" height="600px" style="border: none;"></iframe>
+
                                     </div>
                                 </div>
                             </div>
@@ -100,3 +102,16 @@
     </div>
 </main>
 @endsection
+<style>
+    .modal-backdrop {
+        z-index: 1040 !important;
+    }
+
+    .modal {
+        z-index: 1050 !important;
+    }
+
+    .container-ppid, .container-section {
+        z-index: auto !important;
+    }
+</style>
