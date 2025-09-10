@@ -9,7 +9,8 @@ class HomeController extends Controller
 {
     public function index(Request $request)
     {
-        $beritaPemkab = array_slice($this->fetchBeritaPemkab(), 1, 4);
+        $beritaPemkab = $this->fetchBeritaPemkab();
+        $beritaPemkab = !empty($beritaPemkab) ? array_slice($beritaPemkab, 1, 4) : [];
         $beritaPPID   = array_slice($this->fetchBeritaPPID(), 0, 4);
         $data_slider  = $this->fetchSlider();
         $agendaKegiatan = array_slice($this->fetchAgenda(), 0, 4);
@@ -47,20 +48,12 @@ class HomeController extends Controller
             ])->get('https://main.semarangkab.go.id/apiserasi/newsposts');
 
             if ($response->successful()) {
-                return $response->json();
+                return $response->json(); // kembalikan data array
             }
 
-            return response()->json([
-                'status'  => 'error',
-                'message' => 'Endpoint mengembalikan status tidak berhasil',
-                'code'    => $response->status(),
-            ], $response->status());
+            return []; // jika response gagal
         } catch (\Exception $e) {
-            return response()->json([
-                'status'  => 'error',
-                'message' => 'Gagal mengambil data',
-                'error'   => $e->getMessage(),
-            ], 500);
+            return []; // jika koneksi error
         }
     }
 
