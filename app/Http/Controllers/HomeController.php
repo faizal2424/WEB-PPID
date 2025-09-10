@@ -46,13 +46,24 @@ class HomeController extends Controller
                 'verify' => false,
             ])->get('https://main.semarangkab.go.id/apiserasi/newsposts');
 
-            return $response->successful() ? $response->json() : [];
-        } catch (\Exception $e) {
-            // Log error untuk debugging
-            return abort(500, 'Gagal mengambil data');
+            if ($response->successful()) {
+                return $response->json();
+            }
 
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Endpoint mengembalikan status tidak berhasil',
+                'code'    => $response->status(),
+            ], $response->status());
+        } catch (\Exception $e) {
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Gagal mengambil data',
+                'error'   => $e->getMessage(),
+            ], 500);
         }
     }
+
 
     private function fetchBeritaPPID()
     {
