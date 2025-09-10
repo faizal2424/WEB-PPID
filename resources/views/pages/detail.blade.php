@@ -74,14 +74,16 @@
 
                         <!-- Modal Bootstrap 5 -->
                         <div class="modal fade" id="fileModal{{ $index }}" tabindex="-1" aria-labelledby="fileModalLabel{{ $index }}" aria-hidden="true">
-                            <div class="modal-dialog modal-lg modal-dialog-scrollable">
+                            <div class="modal-dialog modal-xl modal-dialog-scrollable">
                                 <div class="modal-content">
                                     <div class="modal-header">
                                         <h5 class="modal-title" id="fileModalLabel{{ $index }}">{{ $file['nama_file'] }}</h5>
                                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                                     </div>
                                     <div class="modal-body">
-                                        <embed src="{{ env('API_BASE_URL').'/'.$file['file_path'] }}" type="application/pdf" width="100%" height="600px" />
+                                       <!-- <embed src="{{ env('API_BASE_URL').'/'.$file['file_path'] }}" type="application/pdf" width="100%" height="600px" /> -->
+					<iframe src="{{ env('API_BASE_URL').'/'.$file['file_path'] }}" width="100%" height="600px" style="border: none; display: block;"></iframe>
+
                                     </div>
                                 </div>
                             </div>
@@ -100,3 +102,21 @@
     </div>
 </main>
 @endsection
+<style>
+    .modal-backdrop {
+        z-index: 1040 !important;
+    }
+
+    .modal {
+        z-index: 1050 !important;
+    }
+
+    .container-ppid, .container-section {
+        z-index: auto !important;
+    }
+
+	.modal-content{
+	max-width: 100% !important;
+	}
+
+</style>
