@@ -1,3 +1,4 @@
+{{-- resource/views/partials/footer.blade.php --}}
 <footer role="contentinfo" aria-label="{{ __('messages.footer_info') }}">
     <div class="footer-partners">
         @php
@@ -99,49 +100,133 @@ $socials = [
     const chatBtn = document.getElementById("open-arjuna-chat");
     const messageList = document.getElementById("arjuna-messages");
     const textarea = document.getElementById('arjuna-input');
+    const sendBtn = document.getElementById('send-btn');
+    let isTyping = false;
 
-    textarea.addEventListener('keydown', function (e) {
-        // Jika Enter ditekan tanpa Shift
+    // Toggle chat window
+    function toggleChat() {
+        chatBox.classList.toggle('active');
+
+        if (chatBox.classList.contains('active')) {
+            textarea.focus();
+            chatBtn.classList.remove('pulse');
+            // Hide badge
+            const badge = chatBtn.querySelector('.chat-badge');
+            if (badge) badge.style.display = 'none';
+        }
+    }
+
+    chatBtn.addEventListener("click", toggleChat);
+
+    // Auto-resize textarea
+    textarea.addEventListener('input', function() {
+        this.style.height = 'auto';
+        this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+    });
+
+    // Enter to send (Shift+Enter for new line)
+    textarea.addEventListener('keydown', function(e) {
         if (e.key === 'Enter' && !e.shiftKey) {
-            e.preventDefault(); // Mencegah baris baru
-            document.querySelector('form').requestSubmit(); // Trigger submit form
+            e.preventDefault();
+            if (!isTyping && this.value.trim()) {
+                document.querySelector('form').requestSubmit();
+            }
         }
     });
 
-    function toggleChat() {
-        if (chatBox.style.display === 'none' || chatBox.style.display === '') {
-            chatBox.style.display = 'flex';
-            // appendMessage("Arjuna", "..."); ← bisa taruh greeting di sini kalau mau
-        } else {
-            chatBox.style.display = 'none';
+    // Append message with animation
+    function appendMessage(sender, text, animate = true) {
+        // Remove typing indicator if exists
+        const typingIndicator = messageList.querySelector('.typing-indicator');
+        if (typingIndicator) {
+            typingIndicator.remove();
         }
-    }
-    chatBtn.addEventListener("click", toggleChat);
 
-    function appendMessage(sender, text) {
         const msg = document.createElement("div");
         msg.classList.add("arjuna-message");
 
-        if (sender === "Anda") {
+        if (sender === "user") {
             msg.classList.add("arjuna-user");
+            msg.innerHTML = `${text}<div class="message-time">${getCurrentTime()}</div>`;
         } else {
             msg.classList.add("arjuna-bot");
+
+            if (animate) {
+                // Typing animation effect
+                msg.innerHTML = `<div class="message-time">${getCurrentTime()}</div>`;
+                messageList.appendChild(msg);
+                scrollToBottom();
+
+                typeWriter(msg, text, 0);
+            } else {
+                msg.innerHTML = `${text}<div class="message-time">${getCurrentTime()}</div>`;
+                messageList.appendChild(msg);
+                scrollToBottom();
+            }
+            return;
         }
 
-        // msg.innerHTML = `<strong>${sender}:</strong><br>${text}`;
-        msg.innerHTML = `${text}`;
         messageList.appendChild(msg);
+        scrollToBottom();
+    }
+
+    // Typewriter effect
+    function typeWriter(element, text, index) {
+        if (index < text.length) {
+            const currentText = element.innerHTML.split('<div class="message-time">')[0];
+            element.innerHTML = currentText + text.charAt(index) + `<div class="message-time">${getCurrentTime()}</div>`;
+
+            scrollToBottom();
+
+            // Random speed untuk efek lebih natural
+            const speed = Math.random() * 30 + 10;
+            setTimeout(() => typeWriter(element, text, index + 1), speed);
+        } else {
+            isTyping = false;
+            sendBtn.disabled = false;
+        }
+    }
+
+    // Show typing indicator
+    function showTypingIndicator() {
+        const typingDiv = document.createElement('div');
+        typingDiv.classList.add('typing-indicator');
+        typingDiv.innerHTML = '<span></span><span></span><span></span>';
+        messageList.appendChild(typingDiv);
+        scrollToBottom();
+    }
+
+    // Get current time
+    function getCurrentTime() {
+        const now = new Date();
+        return now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    // Scroll to bottom
+    function scrollToBottom() {
         messageList.scrollTop = messageList.scrollHeight;
     }
 
+    // Send message
     async function sendArjunaMessage(e) {
         e.preventDefault();
-        const input = document.getElementById("arjuna-input");
-        const text = input.value.trim();
+
+        if (isTyping) return;
+
+        const text = textarea.value.trim();
         if (!text) return;
 
-        appendMessage("Anda", text);
-        input.value = "";
+        // Disable input
+        isTyping = true;
+        sendBtn.disabled = true;
+
+        // Show user message
+        appendMessage("user", text, false);
+        textarea.value = "";
+        textarea.style.height = 'auto';
+
+        // Show typing indicator
+        showTypingIndicator();
 
         try {
             const res = await fetch("https://webppid.semarangkab.cloud/api/proxy/chat", {
@@ -151,17 +236,52 @@ $socials = [
             });
 
             const json = await res.json();
-            const reply = json.reply || json.output || "⚠️ Maaf, saya belum dapat memberikan jawaban yang sesuai. Maklum masih pengembangan !.";
-            appendMessage("Arjuna", reply);
+            const reply = json.reply || json.output || "⚠️ Maaf, saya belum dapat memberikan jawaban yang sesuai. Silakan coba pertanyaan lain atau hubungi petugas PPID.";
+
+            // Delay sebelum menampilkan response (simulasi typing)
+            setTimeout(() => {
+                appendMessage("bot", reply, true);
+            }, 800);
+
         } catch (err) {
             console.error("Error:", err);
-            appendMessage("Arjuna", "⚠️ Maaf, terjadi gangguan pada server. Silakan coba beberapa saat lagi.");
+            setTimeout(() => {
+                appendMessage("bot", "⚠️ Maaf, terjadi gangguan pada server. Silakan coba beberapa saat lagi atau hubungi petugas PPID.", true);
+            }, 800);
         }
     }
-      document.getElementById("arjuna-input").addEventListener("input", function () {
-            this.style.height = "auto";
-            this.style.height = (this.scrollHeight) + "px";
-        });
+
+    // Quick reply function
+    function sendQuickReply(text) {
+        textarea.value = text;
+        const form = textarea.closest('form');
+        form.requestSubmit();
+    }
+
+    // Show notification badge (optional - untuk notifikasi baru)
+    function showNotificationBadge() {
+        const badge = chatBtn.querySelector('.chat-badge');
+        if (badge && !chatBox.classList.contains('active')) {
+            badge.style.display = 'flex';
+            chatBtn.classList.add('pulse');
+        }
+    }
+
+    // Remove welcome message on first interaction
+    let firstInteraction = true;
+    textarea.addEventListener('focus', function() {
+        if (firstInteraction) {
+            const welcome = messageList.querySelector('.welcome-message');
+            const quickReplies = messageList.querySelector('.quick-replies');
+            if (welcome) {
+                setTimeout(() => {
+                    welcome.style.display = 'none';
+                    if (quickReplies) quickReplies.style.display = 'none';
+                }, 100);
+            }
+            firstInteraction = false;
+        }
+    });
 </script>
 
 
