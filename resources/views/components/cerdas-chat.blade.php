@@ -9,11 +9,11 @@
     }
 
     #open-arjuna-chat {
-        width: 60px;
-        height: 60px;
+        width: 80px;
+        height: 80px;
         border-radius: 50%;
         border: none;
-        background: linear-gradient(135deg, #800000 0%, #a00000 100%);
+        /* background: linear-gradient(135deg, #800000 0%, #a00000 100%); */
         box-shadow: 0 4px 20px rgba(128, 0, 0, 0.4);
         cursor: pointer;
         transition: all 0.3s ease;
