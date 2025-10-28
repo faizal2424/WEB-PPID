@@ -1,19 +1,27 @@
 {{-- Widget Chatbot CERDAS Professional --}}
 <style>
+    /* ===== Z-Index Hierarchy ===== */
+    /* Pastikan urutan layer yang benar:
+       - Scroll to top: 9997
+       - Chat box: 9998
+       - Chat button: 9999
+    */
+
     /* ===== Floating Button ===== */
     #arjuna-chat-bubble {
         position: fixed;
         bottom: 20px;
         right: 20px;
         z-index: 9999;
+        /* Paling atas */
     }
 
     #open-arjuna-chat {
-        width: 80px;
-        height: 80px;
+        width: 60px;
+        height: 60px;
         border-radius: 50%;
         border: none;
-        /* background: linear-gradient(135deg, #800000 0%, #a00000 100%); */
+        background: linear-gradient(135deg, #800000 0%, #a00000 100%);
         box-shadow: 0 4px 20px rgba(128, 0, 0, 0.4);
         cursor: pointer;
         transition: all 0.3s ease;
@@ -45,9 +53,11 @@
         0% {
             box-shadow: 0 0 0 0 rgba(128, 0, 0, 0.7);
         }
+
         70% {
             box-shadow: 0 0 0 15px rgba(128, 0, 0, 0);
         }
+
         100% {
             box-shadow: 0 0 0 0 rgba(128, 0, 0, 0);
         }
@@ -75,37 +85,40 @@
         border: 2px solid white;
     }
 
-    /* ===== Chat Box ===== */
+    /* ===== Chat Box - Positioned to LEFT of button ===== */
     .arjuna-box {
         position: fixed;
-        bottom: 95px;
-        right: 20px;
+        bottom: 20px;
+        right: 95px;
+        /* Disesuaikan: 20px (margin) + 60px (button width) + 15px (gap) */
         width: 380px;
-        max-width: calc(100vw - 40px);
+        max-width: calc(100vw - 120px);
         height: 550px;
-        max-height: calc(100vh - 120px);
+        max-height: calc(100vh - 50px);
         background: #ffffff;
         border-radius: 16px;
         box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
         z-index: 9998;
+        /* Di bawah button */
         display: none;
         flex-direction: column;
         overflow: hidden;
-        animation: slideUp 0.3s ease-out;
+        animation: slideInFromRight 0.3s ease-out;
     }
 
     .arjuna-box.active {
         display: flex;
     }
 
-    @keyframes slideUp {
+    @keyframes slideInFromRight {
         from {
             opacity: 0;
-            transform: translateY(20px);
+            transform: translateX(20px);
         }
+
         to {
             opacity: 1;
-            transform: translateY(0);
+            transform: translateX(0);
         }
     }
 
@@ -157,8 +170,15 @@
     }
 
     @keyframes blink {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.3; }
+
+        0%,
+        100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.3;
+        }
     }
 
     .chat-close-btn {
@@ -220,6 +240,7 @@
             opacity: 0;
             transform: translateY(10px);
         }
+
         to {
             opacity: 1;
             transform: translateY(0);
@@ -272,10 +293,14 @@
     }
 
     @keyframes typing {
-        0%, 60%, 100% {
+
+        0%,
+        60%,
+        100% {
             transform: translateY(0);
             opacity: 0.7;
         }
+
         30% {
             transform: translateY(-10px);
             opacity: 1;
@@ -421,17 +446,93 @@
         border-top: 1px solid #e2e8f0;
     }
 
-    /* ===== Responsive ===== */
-    @media (max-width: 480px) {
+    /* ===== Responsive Mobile ===== */
+    @media (max-width: 768px) {
+
+        /* Chat button tetap di kanan bawah */
+        #arjuna-chat-bubble {
+            bottom: 90px;
+            /* Naik agar tidak tertutup scroll-to-top */
+            right: 15px;
+        }
+
+        /* Chat box mengambil hampir full screen di mobile */
         .arjuna-box {
             width: calc(100vw - 20px);
-            height: calc(100vh - 100px);
+            height: calc(100vh - 180px);
             right: 10px;
-            bottom: 85px;
+            bottom: 160px;
+            /* Di atas button chat */
+            max-width: none;
+        }
+    }
+
+    @media (max-width: 480px) {
+        #arjuna-chat-bubble {
+            bottom: 80px;
+            right: 10px;
+        }
+
+        .arjuna-box {
+            width: calc(100vw - 16px);
+            height: calc(100vh - 170px);
+            right: 8px;
+            bottom: 150px;
+        }
+
+        #open-arjuna-chat {
+            width: 56px;
+            height: 56px;
+        }
+    }
+
+    /* ===== Tablet & Desktop - Chat box di sebelah kiri button ===== */
+    @media (min-width: 769px) {
+        .arjuna-box {
+            right: 95px;
+            /* 20px margin + 60px button + 15px gap */
+            bottom: 20px;
+        }
+    }
+
+    /* ===== Adjustments for very small screens ===== */
+    @media (max-width: 360px) {
+        .arjuna-box {
+            width: calc(100vw - 12px);
+            height: calc(100vh - 160px);
+            right: 6px;
+            bottom: 140px;
         }
 
         #arjuna-chat-bubble {
-            right: 10px;
+            bottom: 75px;
+            right: 6px;
+        }
+
+        #open-arjuna-chat {
+            width: 50px;
+            height: 50px;
+        }
+    }
+
+    /* ===== Ensure scroll-to-top button is visible ===== */
+    /* Jika Anda punya class .scroll-to-top, pastikan z-index nya lebih rendah */
+    .scroll-to-top,
+    #scroll-to-top,
+    .back-to-top {
+        z-index: 9997 !important;
+        /* Di bawah chat box */
+    }
+
+    /* ===== Landscape orientation adjustments ===== */
+    @media (max-height: 500px) and (orientation: landscape) {
+        .arjuna-box {
+            height: calc(100vh - 100px);
+            bottom: 80px;
+        }
+
+        #arjuna-chat-bubble {
+            bottom: 15px;
         }
     }
 </style>
@@ -470,7 +571,8 @@
         {{-- Quick Replies --}}
         <div class="quick-replies">
             <button class="quick-reply-btn" onclick="sendQuickReply('Apa itu PPID?')">Apa itu PPID?</button>
-            <button class="quick-reply-btn" onclick="sendQuickReply('Cara mengajukan permohonan informasi')">Cara ajukan informasi</button>
+            <button class="quick-reply-btn" onclick="sendQuickReply('Cara mengajukan permohonan informasi')">Cara ajukan
+                informasi</button>
             <button class="quick-reply-btn" onclick="sendQuickReply('Kontak PPID')">Kontak PPID</button>
         </div>
     </div>
@@ -479,13 +581,8 @@
     <div class="chat-input-area">
         <form onsubmit="sendArjunaMessage(event)">
             <div class="arjuna-chat-input">
-                <textarea
-                    id="arjuna-input"
-                    class="arjuna-chat-textarea"
-                    placeholder="Ketik pertanyaan Anda..."
-                    rows="1"
-                    required
-                ></textarea>
+                <textarea id="arjuna-input" class="arjuna-chat-textarea" placeholder="Ketik pertanyaan Anda..." rows="1"
+                    required></textarea>
                 <button type="submit" class="arjuna-send-button" id="send-btn">
                     <i class="fas fa-paper-plane"></i>
                 </button>

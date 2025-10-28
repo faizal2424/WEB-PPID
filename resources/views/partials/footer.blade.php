@@ -119,13 +119,13 @@ $socials = [
     chatBtn.addEventListener("click", toggleChat);
 
     // Auto-resize textarea
-    textarea.addEventListener('input', function() {
+    textarea.addEventListener('input', function () {
         this.style.height = 'auto';
         this.style.height = Math.min(this.scrollHeight, 100) + 'px';
     });
 
     // Enter to send (Shift+Enter for new line)
-    textarea.addEventListener('keydown', function(e) {
+    textarea.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' && !e.shiftKey) {
             e.preventDefault();
             if (!isTyping && this.value.trim()) {
@@ -269,7 +269,7 @@ $socials = [
 
     // Remove welcome message on first interaction
     let firstInteraction = true;
-    textarea.addEventListener('focus', function() {
+    textarea.addEventListener('focus', function () {
         if (firstInteraction) {
             const welcome = messageList.querySelector('.welcome-message');
             const quickReplies = messageList.querySelector('.quick-replies');
