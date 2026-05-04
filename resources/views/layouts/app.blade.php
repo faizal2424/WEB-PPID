@@ -24,9 +24,8 @@
     <script src="https://cdn.userway.org/widget.js" data-account="0DTAPuWwiZ"></script>
 </head>
 
-<x-layout.header />
-
 <body style="display: flex; flex-direction: column; min-height: 100vh;">
+    <x-layout.header />
 
     <main style="flex: 1; background-color: #e7e7e7">
         @yield('content')

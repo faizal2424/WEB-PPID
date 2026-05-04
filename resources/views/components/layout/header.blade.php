@@ -1,4 +1,4 @@
-<header role="banner">
+<header role="banner" class="sticky-top" style="top: 0; z-index: 1020;">
     <div class="logo">
         <a href="{{ url('/') }}">
             <img src="{{ asset('img/ppid_semarang.png') }}" alt="{{ __('messages.logo_alt') }}">
