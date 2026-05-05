@@ -10,7 +10,7 @@
 
         <div class="container-section">
             <section class="isi-section">
-                @if ($highlight)
+                @if ($ç)
                     <div class="rounded-xl shadow-md overflow-hidden bg-white hover:shadow-xl transition">
                         <div class="p-6">
                             <h2 class="text-2xl font-semibold mb-3">
@@ -69,6 +69,5 @@
             padding: 0.4rem 0.7rem;
             font-size: 0.9rem;
         }
-
-        </style>
+    </style>
 @endsection

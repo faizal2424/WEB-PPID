@@ -19,11 +19,21 @@ class PageController extends Controller
         $view = str_replace('-', '_', $slug);
         $viewPath = 'pages.' . str_replace('/', '.', $view);
 
+        $sopPpidList = [];
+        if ($slug === 'standar-layanan/sop-ppid') {
+            $baseUrl = config('api.base_url');
+            $response = Http::get("$baseUrl/api/sop-ppid/list");
+            if ($response->ok()) {
+                $sopPpidList = $response->json()['data'] ?? [];
+            }
+        }
+
         // $statuses = $this->getStatuses();
         // Jika view tersedia, kirimkan juga data berita ke view
         if (view()->exists($viewPath)) {
             return view($viewPath, [
                 'beritaPPID' => $beritaPPID,
+                'sopPpidList' => $sopPpidList,
                 // 'statuses' => $statuses,
             ]);
         }

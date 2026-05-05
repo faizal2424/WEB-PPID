@@ -34,7 +34,7 @@ return [
     'procedure_objection_submission' => 'Prosedur Pengajuan Keberatan',
     'procedure_dispute_resolution' => 'Prosedur Penyelesaian Sengketa',
     'procedure_dispute_handling' => 'Prosedur Penanganan Sengketa',
-    'sop_ppid' => 'SOP PPID',
+    'sop_ppid' => 'Regulasi PPID',
     'information_service_channel' => 'Kanal Layanan Informasi',
     'service_time_cost' => 'Waktu dan Biaya Layanan',
     'service_information_declaration' => 'Maklumat Pelayanan Informasi',
